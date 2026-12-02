@@ -1,0 +1,423 @@
+'use client';
+
+import React, { useState } from 'react';
+import {
+  AlertTriangle,
+  Check,
+  Download,
+  LogOut,
+  Save,
+  Settings,
+} from 'lucide-react';
+import { useApp } from '@/context/AppContext';
+import {
+  ACTIVITY_LABELS,
+  calculateNutritionTargets,
+  GOAL_LABELS,
+} from '@/lib/nutrition';
+import { toDisplayWeightValue, toKgFromUnit } from '@/lib/utils';
+import { Badge, Button, Input, Select } from '@/components/ui/primitives';
+import { HeroPersonalizerSection } from '@/components/settings/HeroPersonalizerSection';
+import type {
+  ActivityLevel,
+  DietaryPreference,
+  PrimaryGoal,
+  WeightUnit,
+} from '@/types/cuttrack';
+
+export function SettingsView() {
+  const { state, authMode, updateProfile, exportHistoryCSV, signOut } = useApp();
+  const profile = state.profile!;
+  const targets = state.targets!;
+
+  const [fullName, setFullName] = useState(profile.fullName);
+  const [age, setAge] = useState(profile.age);
+  const [heightCm, setHeightCm] = useState(profile.heightCm);
+  const [unit, setUnit] = useState<WeightUnit>(profile.preferredWeightUnit);
+  const [currentWeightInput, setCurrentWeightInput] = useState(() =>
+    toDisplayWeightValue(profile.currentWeightKg, profile.preferredWeightUnit)
+  );
+  const [targetWeightInput, setTargetWeightInput] = useState(() =>
+    toDisplayWeightValue(profile.targetWeightKg, profile.preferredWeightUnit)
+  );
+  const [activityLevel, setActivityLevel] = useState<ActivityLevel>(
+    profile.activityLevel
+  );
+  const [primaryGoal, setPrimaryGoal] = useState<PrimaryGoal>(profile.primaryGoal);
+  const [weeklyRate, setWeeklyRate] = useState(profile.weeklyWeightChangeKg);
+  const [dietaryPreference, setDietaryPreference] = useState<DietaryPreference>(
+    profile.dietaryPreference
+  );
+  const [allergies, setAllergies] = useState(profile.allergies);
+  const [gymDaysPerWeek, setGymDaysPerWeek] = useState(profile.gymDaysPerWeek);
+
+  const [customCalories, setCustomCalories] = useState(targets.dailyCalorieTarget);
+  const [customProtein, setCustomProtein] = useState(targets.proteinGrams);
+  const [customCarbs, setCustomCarbs] = useState(targets.carbsGrams);
+  const [customFat, setCustomFat] = useState(targets.fatGrams);
+  const [customWater, setCustomWater] = useState(targets.waterMl);
+  const [savedBanner, setSavedBanner] = useState(false);
+
+  const handleRecalculateScientific = () => {
+    const currentWeightKg = toKgFromUnit(currentWeightInput, unit);
+    const targetWeightKg = toKgFromUnit(targetWeightInput, unit);
+    const next = calculateNutritionTargets({
+      age,
+      gender: profile.gender,
+      heightCm,
+      currentWeightKg,
+      targetWeightKg,
+      activityLevel,
+      primaryGoal,
+      weeklyWeightChangeKg: weeklyRate,
+      gymDaysPerWeek,
+    });
+    setCustomCalories(next.dailyCalorieTarget);
+    setCustomProtein(next.proteinGrams);
+    setCustomCarbs(next.carbsGrams);
+    setCustomFat(next.fatGrams);
+    setCustomWater(next.waterMl);
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const currentWeightKg = toKgFromUnit(currentWeightInput, unit);
+    const targetWeightKg = toKgFromUnit(targetWeightInput, unit);
+
+    await updateProfile(
+      {
+        fullName: fullName.trim() || profile.fullName,
+        age,
+        heightCm,
+        preferredWeightUnit: unit,
+        currentWeightKg,
+        targetWeightKg,
+        activityLevel,
+        primaryGoal,
+        weeklyWeightChangeKg: weeklyRate,
+        dietaryPreference,
+        allergies: allergies.trim() || 'None',
+        gymDaysPerWeek,
+      },
+      {
+        dailyCalorieTarget: Math.max(1200, customCalories),
+        proteinGrams: customProtein,
+        carbsGrams: customCarbs,
+        fatGrams: customFat,
+        waterMl: customWater,
+      }
+    );
+    setSavedBanner(true);
+    setTimeout(() => setSavedBanner(false), 3000);
+  };
+
+  return (
+    <div className="space-y-10 max-w-4xl">
+      <section className="flex flex-wrap items-end justify-between gap-6 border-b border-[#282828] pb-8">
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#949494]">
+            Athlete Profile
+          </p>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase leading-[0.95] text-[#F5F5F5] mt-2">
+            YOUR <span className="text-[#93FC04]">SETTINGS.</span>
+          </h1>
+          <p className="text-sm text-[#949494] mt-3">
+            Update goals, nutrition targets, preferred units, and export your CSV
+            logs.
+          </p>
+        </div>
+        <div className="flex items-center gap-3">
+          <Button variant="secondary" size="sm" onClick={exportHistoryCSV}>
+            <Download className="h-4 w-4 text-[#93FC04]" />
+            Export CSV
+          </Button>
+          <Button variant="danger" size="sm" onClick={() => void signOut()}>
+            <LogOut className="h-4 w-4" />
+            Sign Out ({authMode})
+          </Button>
+        </div>
+      </section>
+
+      {targets.safetyWarnings.length > 0 && (
+        <div className="rounded-sm border border-amber-500/30 bg-amber-500/10 p-4 space-y-1.5">
+          {targets.safetyWarnings.map((w, i) => (
+            <div key={i} className="flex items-start gap-2 text-xs text-amber-300">
+              <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+              <span>{w}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <HeroPersonalizerSection />
+
+      <form onSubmit={handleSave} className="space-y-10">
+        <section className="space-y-5 border-b border-[#282828] pb-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 font-display text-xl font-bold uppercase text-[#F5F5F5]">
+              <Settings className="h-5 w-5 text-[#93FC04]" />
+              Personal &amp; Goal Settings
+            </div>
+            <Badge variant="muted">
+              BMI {targets.bmi} · BMR {targets.bmr} · TDEE {targets.tdee}
+            </Badge>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Full Name
+              </label>
+              <Input
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Age
+              </label>
+              <Input
+                type="number"
+                value={age}
+                onChange={(e) => setAge(Number(e.target.value) || 25)}
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Height (cm)
+              </label>
+              <Input
+                type="number"
+                value={heightCm}
+                onChange={(e) => setHeightCm(Number(e.target.value) || 175)}
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Preferred Unit
+              </label>
+              <Select
+                value={unit}
+                onChange={(e) => {
+                  const nextUnit = e.target.value as WeightUnit;
+                  if (nextUnit !== unit) {
+                    const curKg = toKgFromUnit(currentWeightInput, unit);
+                    const tgtKg = toKgFromUnit(targetWeightInput, unit);
+                    setUnit(nextUnit);
+                    setCurrentWeightInput(toDisplayWeightValue(curKg, nextUnit));
+                    setTargetWeightInput(toDisplayWeightValue(tgtKg, nextUnit));
+                  }
+                }}
+              >
+                <option value="kg">Kilograms (kg)</option>
+                <option value="lbs">Pounds (lbs)</option>
+              </Select>
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Current Weight ({unit})
+              </label>
+              <Input
+                type="number"
+                step="0.1"
+                value={currentWeightInput}
+                onChange={(e) =>
+                  setCurrentWeightInput(Number(e.target.value) || 0)
+                }
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Target Weight ({unit})
+              </label>
+              <Input
+                type="number"
+                step="0.1"
+                value={targetWeightInput}
+                onChange={(e) =>
+                  setTargetWeightInput(Number(e.target.value) || 0)
+                }
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Primary Goal
+              </label>
+              <Select
+                value={primaryGoal}
+                onChange={(e) => setPrimaryGoal(e.target.value as PrimaryGoal)}
+              >
+                {Object.entries(GOAL_LABELS).map(([k, v]) => (
+                  <option key={k} value={k}>
+                    {v}
+                  </option>
+                ))}
+              </Select>
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Activity Level
+              </label>
+              <Select
+                value={activityLevel}
+                onChange={(e) =>
+                  setActivityLevel(e.target.value as ActivityLevel)
+                }
+              >
+                {Object.entries(ACTIVITY_LABELS).map(([k, v]) => (
+                  <option key={k} value={k}>
+                    {v.label}
+                  </option>
+                ))}
+              </Select>
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Weekly Rate (kg/wk)
+              </label>
+              <Input
+                type="number"
+                step="0.05"
+                value={weeklyRate}
+                onChange={(e) => setWeeklyRate(Number(e.target.value) || 0.5)}
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Dietary Preference
+              </label>
+              <Select
+                value={dietaryPreference}
+                onChange={(e) =>
+                  setDietaryPreference(e.target.value as DietaryPreference)
+                }
+              >
+                <option value="non_vegetarian">Non-Vegetarian</option>
+                <option value="eggetarian">Eggetarian</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+              </Select>
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Gym Days / Week
+              </label>
+              <Input
+                type="number"
+                min={0}
+                max={7}
+                value={gymDaysPerWeek}
+                onChange={(e) => setGymDaysPerWeek(Number(e.target.value) || 0)}
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Allergies / Notes
+              </label>
+              <Input
+                value={allergies}
+                onChange={(e) => setAllergies(e.target.value)}
+              />
+            </div>
+          </div>
+        </section>
+
+        <section className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-xl font-bold uppercase text-[#F5F5F5]">
+                Daily Calorie &amp; Macro Targets
+              </h2>
+              <p className="text-xs text-[#949494] mt-0.5">
+                Adjust manually or recalculate scientifically from your profile.
+              </p>
+            </div>
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              onClick={handleRecalculateScientific}
+            >
+              Recalculate Scientific Targets
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Calories
+              </label>
+              <Input
+                type="number"
+                min={1200}
+                value={customCalories}
+                onChange={(e) =>
+                  setCustomCalories(Number(e.target.value) || 1500)
+                }
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Protein (g)
+              </label>
+              <Input
+                type="number"
+                value={customProtein}
+                onChange={(e) => setCustomProtein(Number(e.target.value) || 100)}
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Carbs (g)
+              </label>
+              <Input
+                type="number"
+                value={customCarbs}
+                onChange={(e) => setCustomCarbs(Number(e.target.value) || 150)}
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Fat (g)
+              </label>
+              <Input
+                type="number"
+                value={customFat}
+                onChange={(e) => setCustomFat(Number(e.target.value) || 50)}
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                Water (ml)
+              </label>
+              <Input
+                type="number"
+                step={100}
+                value={customWater}
+                onChange={(e) => setCustomWater(Number(e.target.value) || 2500)}
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between pt-4">
+            {savedBanner ? (
+              <span className="text-xs text-[#93FC04] font-bold flex items-center gap-1.5">
+                <Check className="h-4 w-4" /> Changes saved
+              </span>
+            ) : (
+              <span />
+            )}
+            <Button type="submit">
+              <Save className="h-4 w-4" />
+              Save Settings
+            </Button>
+          </div>
+        </section>
+      </form>
+    </div>
+  );
+}

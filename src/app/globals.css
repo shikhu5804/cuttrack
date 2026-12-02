@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #111111;
+  --surface: #181818;
+  --surface-elevated: #1f1f1f;
+  --foreground: #f5f5f5;
+  --muted-foreground: #949494;
+  --border-subtle: #282828;
+  --accent-volt: #93FC04;
+  --accent-volt-hover: #93FC04;
+  --accent-green: #93FC04;
+  --accent-tint: #1f2916;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-display: "DIN Condensed", "Impact", "Oswald", "Helvetica Neue Condensed Bold", "Space Grotesk", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #111111;
+  color: #f5f5f5;
+  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "DIN Condensed", "Impact", "Oswald", "Helvetica Neue Condensed Bold", "Space Grotesk", sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.font-hero-condensed {
+  font-family: var(--font-anton), "Impact", sans-serif;
+}
+
+.font-hero-wide {
+  font-family: var(--font-archivo-black), "Montserrat", sans-serif;
+}
+
+.font-hero-serif {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e2e2e;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #93FC04;
+}
+
+.card-surface {
+  background: #181818;
+  border: 1px solid #282828;
 }
