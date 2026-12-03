@@ -53,12 +53,16 @@ export function FoodSearchDropdown({
   const [query, setQuery] = useState('');
   const [openDropdown, setOpenDropdown] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+
+  // Immutable base item (at template default quantity/unit) prevents cumulative rounding drift
+  const [baseItem, setBaseItem] = useState<FoodItem | null>(null);
   const [selectedItem, setSelectedItem] = useState<FoodItem | null>(null);
+  const [quantityInput, setQuantityInput] = useState('');
   const [showMicros, setShowMicros] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const results = useMemo(
-    () => searchIndianFoods(query, state.customFoods, 14),
+    () => searchIndianFoods(query, state.customFoods, 20),
     [query, state.customFoods]
   );
 
@@ -81,14 +85,28 @@ export function FoodSearchDropdown({
         ? mappedUnit
         : undefined;
 
-    const item = templateToFoodItem(
+    const templateBase = templateToFoodItem(
       opt.template,
-      parsedQty && parsedQty > 0 ? parsedQty : undefined,
-      unitSupported,
+      undefined,
+      undefined,
       opt.isCustom
     );
-    setSelectedItem(item);
+    const initialSelected =
+      parsedQty && parsedQty > 0
+        ? scaleFoodItem(templateBase, parsedQty, unitSupported)
+        : templateBase;
+
+    setBaseItem(templateBase);
+    setSelectedItem(initialSelected);
+    setQuantityInput(String(initialSelected.quantity));
     setOpenDropdown(false);
+    setShowMicros(false);
+  };
+
+  const handleCancelCurrentSelection = () => {
+    setSelectedItem(null);
+    setBaseItem(null);
+    setQuantityInput('');
     setShowMicros(false);
   };
 
@@ -107,23 +125,56 @@ export function FoodSearchDropdown({
       e.preventDefault();
       handleSelectOption(results[activeIndex]);
     } else if (e.key === 'Escape') {
-      setOpenDropdown(false);
+      e.stopPropagation();
+      if (openDropdown) {
+        setOpenDropdown(false);
+      } else if (selectedItem) {
+        handleCancelCurrentSelection();
+      }
     }
+  };
+
+  const applyQuantity = (nextQty: number, nextUnit?: string) => {
+    const source = baseItem || selectedItem;
+    if (!source || !selectedItem) return;
+    const unitToUse = nextUnit ?? selectedItem.unit;
+    const scaled = scaleFoodItem(source, nextQty, unitToUse);
+    setSelectedItem(scaled);
+    setQuantityInput(String(scaled.quantity));
   };
 
   const adjustQuantity = (delta: number) => {
     if (!selectedItem) return;
     const step = selectedItem.unit === 'g' || selectedItem.unit === 'ml' ? 25 : 0.5;
+    const minQty = selectedItem.unit === 'g' || selectedItem.unit === 'ml' ? 5 : 0.5;
     const nextQty = Math.max(
-      selectedItem.unit === 'g' || selectedItem.unit === 'ml' ? 5 : 0.5,
+      minQty,
       Number((selectedItem.quantity + delta * step).toFixed(2))
     );
-    setSelectedItem(scaleFoodItem(selectedItem, nextQty));
+    applyQuantity(nextQty);
+  };
+
+  const handleManualQuantityChange = (raw: string) => {
+    setQuantityInput(raw);
+    const val = parseFloat(raw);
+    if (!Number.isFinite(val) || val <= 0 || !selectedItem) return;
+    const source = baseItem || selectedItem;
+    setSelectedItem(scaleFoodItem(source, val, selectedItem.unit));
+  };
+
+  const handleManualQuantityBlur = () => {
+    if (!selectedItem) return;
+    const val = parseFloat(quantityInput);
+    if (!Number.isFinite(val) || val <= 0) {
+      setQuantityInput(String(selectedItem.quantity));
+    } else {
+      applyQuantity(val);
+    }
   };
 
   return (
     <div className="space-y-3">
-      {/* Search Input + Dropdown */}
+      {/* Pinned Search Input */}
       <div className="relative">
         <div className="relative flex items-center">
           <Search className="h-4 w-4 text-[#949494] absolute left-3.5 pointer-events-none" />
@@ -139,19 +190,24 @@ export function FoodSearchDropdown({
             }}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="w-full rounded-xl bg-[#181818] border border-[#282828] pl-10 pr-24 py-2.5 text-sm text-[#F5F5F5] placeholder:text-neutral-400 focus:outline-none focus:border-[#93FC04] focus:ring-2 focus:ring-[#93FC04]/15 transition"
+            className="w-full rounded-xl bg-[#181818] border border-[#282828] pl-10 pr-28 py-2.5 text-sm text-[#F5F5F5] placeholder:text-neutral-400 focus:outline-none focus:border-[#93FC04] focus:ring-2 focus:ring-[#93FC04]/15 transition"
           />
           <div className="absolute right-2 flex items-center gap-1">
-            {query && (
+            {(query || openDropdown) && (
               <button
                 type="button"
                 onClick={() => {
-                  setQuery('');
-                  setActiveIndex(0);
-                  inputRef.current?.focus();
+                  if (query) {
+                    setQuery('');
+                    setActiveIndex(0);
+                    inputRef.current?.focus();
+                  } else {
+                    setOpenDropdown(false);
+                  }
                 }}
                 className="p-1 rounded-lg text-[#949494] hover:bg-[#1F1F1F] hover:text-[#F5F5F5] cursor-pointer"
-                aria-label="Clear search"
+                aria-label="Clear or close search"
+                title={query ? 'Clear search' : 'Close search results'}
               >
                 <X className="h-4 w-4" />
               </button>
@@ -166,9 +222,13 @@ export function FoodSearchDropdown({
           </div>
         </div>
 
-        {/* Instant Dropdown Results */}
+        {/* In-flow Scrollable Results Container (avoids modal clipping, keeps search bar visible) */}
         {openDropdown && (
-          <div className="absolute left-0 right-0 mt-1.5 z-40 rounded-2xl bg-[#181818] border border-[#282828] shadow-xl max-h-72 overflow-y-auto divide-y divide-[#F3F4F6]">
+          <div
+            role="listbox"
+            aria-label="Food search results"
+            className="mt-2 rounded-xl bg-[#141414] border border-[#282828] shadow-xl max-h-72 sm:max-h-80 overflow-y-auto divide-y divide-[#242424]"
+          >
             {results.length === 0 ? (
               <div className="p-4 text-center space-y-2">
                 <div className="text-xs text-[#949494]">
@@ -181,17 +241,16 @@ export function FoodSearchDropdown({
               </div>
             ) : (
               results.map((opt, idx) => (
-                <button
+                <div
                   key={opt.template.id}
-                  type="button"
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => handleSelectOption(opt)}
                   className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 transition cursor-pointer ${
-                    idx === activeIndex ? 'bg-[#93FC04]/12' : 'hover:bg-[#161616]'
+                    idx === activeIndex ? 'bg-[#93FC04]/12' : 'hover:bg-[#1A1A1A]'
                   }`}
                 >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-medium text-[#F5F5F5] truncate">
                         {opt.template.name}
                       </span>
@@ -201,19 +260,30 @@ export function FoodSearchDropdown({
                         <Badge variant="muted">Est.</Badge>
                       ) : null}
                     </div>
-                    <div className="text-xs text-[#949494] mt-0.5">
-                      {opt.previewLabel} · {opt.template.category}
+                    <div className="text-xs text-[#949494] mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <span>{opt.previewLabel}</span>
+                      <span>·</span>
+                      <span className="text-[#93FC04] font-semibold">
+                        {opt.previewCalories} kcal
+                      </span>
+                      <span>·</span>
+                      <span>P {opt.previewProtein}g</span>
+                      <span>C {opt.previewCarbs}g</span>
+                      <span>F {opt.previewFat}g</span>
                     </div>
                   </div>
-                  <div className="text-right shrink-0">
-                    <div className="text-xs font-semibold text-[#93FC04]">
-                      {opt.previewCalories} kcal
-                    </div>
-                    <div className="text-[11px] text-[#949494]">
-                      P {opt.previewProtein}g
-                    </div>
-                  </div>
-                </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleSelectOption(opt);
+                    }}
+                    className="shrink-0 inline-flex items-center gap-1 rounded-sm bg-[#93FC04] hover:bg-[#a6ff2e] text-[#111111] font-bold text-[11px] uppercase tracking-wider px-2.5 py-1.5 transition cursor-pointer"
+                  >
+                    <Plus className="h-3 w-3 stroke-[2.5]" />
+                    Add
+                  </button>
+                </div>
               ))
             )}
           </div>
@@ -241,10 +311,13 @@ export function FoodSearchDropdown({
             </div>
             <button
               type="button"
-              onClick={() => setSelectedItem(null)}
-              className="text-xs text-[#949494] hover:text-[#F5F5F5] cursor-pointer"
+              onClick={handleCancelCurrentSelection}
+              aria-label="Cancel current food selection"
+              title="Cancel this food selection"
+              className="inline-flex items-center gap-1 text-xs text-[#949494] hover:text-[#F5F5F5] cursor-pointer px-1.5 py-0.5 rounded-sm hover:bg-[#1F1F1F] transition"
             >
-              Cancel
+              <X className="h-3.5 w-3.5" />
+              <span>Cancel</span>
             </button>
           </div>
 
@@ -264,13 +337,11 @@ export function FoodSearchDropdown({
                 type="number"
                 step="0.5"
                 min="0.1"
-                value={selectedItem.quantity}
-                onChange={(e) => {
-                  const val = parseFloat(e.target.value);
-                  if (!val || val <= 0) return;
-                  setSelectedItem(scaleFoodItem(selectedItem, val));
-                }}
-                className="w-16 h-8 rounded-lg bg-[#181818] border border-[#282828] text-center text-sm font-semibold text-[#F5F5F5]"
+                value={quantityInput}
+                onChange={(e) => handleManualQuantityChange(e.target.value)}
+                onBlur={handleManualQuantityBlur}
+                aria-label="Food quantity"
+                className="w-20 h-8 rounded-lg bg-[#181818] border border-[#282828] text-center text-sm font-semibold text-[#F5F5F5] focus:outline-none focus:border-[#93FC04]"
               />
               <button
                 type="button"
@@ -290,9 +361,7 @@ export function FoodSearchDropdown({
                     const nextUnit = e.target.value;
                     const defaultQty =
                       nextUnit === 'g' || nextUnit === 'ml' ? 100 : 1;
-                    setSelectedItem(
-                      scaleFoodItem(selectedItem, defaultQty, nextUnit)
-                    );
+                    applyQuantity(defaultQty, nextUnit);
                   }}
                   className="py-1.5 text-xs"
                 >
@@ -385,7 +454,7 @@ export function FoodSearchDropdown({
               size="sm"
               onClick={() => {
                 onAddFoodItem(selectedItem);
-                setSelectedItem(null);
+                handleCancelCurrentSelection();
                 setQuery('');
               }}
             >

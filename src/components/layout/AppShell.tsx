@@ -8,6 +8,7 @@ import {
   Activity,
   BarChart3,
   CalendarDays,
+  Coffee,
   Dumbbell,
   LayoutDashboard,
   Search,
@@ -18,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { cn } from '@/lib/utils';
+import { SUPPORT_PAYMENT_URL } from '@/components/ui/BuyMeACoffeeSection';
 
 export const TOP_NAV_ITEMS = [
   { href: '/', label: 'Today' },
@@ -87,8 +89,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
-          {/* Right: Minimal Action Icons (Search Food, Calendar, Profile/Settings) */}
-          <div className="flex items-center gap-4 text-[#111111]">
+          {/* Right: Support CTA + Minimal Action Icons */}
+          <div className="flex items-center gap-3 text-[#111111]">
+            <a
+              href={SUPPORT_PAYMENT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Buy Me a Coffee"
+              className="inline-flex items-center gap-1.5 bg-[#111111] hover:bg-[#000000] text-[#93FC04] px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-bold uppercase tracking-wider transition shrink-0"
+            >
+              <Coffee className="h-3.5 w-3.5 stroke-[2.25]" />
+              <span className="hidden sm:inline">Buy Me a Coffee</span>
+            </a>
             <Link
               href="/food"
               className="p-1.5 hover:opacity-65 transition"
@@ -146,6 +158,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {children}
         </motion.div>
       </main>
+
+      {/* Subtle Site Footer */}
+      <footer className="hidden md:block border-t border-[#222222] bg-[#111111]">
+        <div className="max-w-[1260px] mx-auto px-4 sm:px-8 py-5 flex items-center justify-between text-xs text-[#777777]">
+          <span className="font-bold uppercase tracking-[0.14em] text-[#949494]">
+            CUTTRACK · Discipline Over Excuses
+          </span>
+          <a
+            href={SUPPORT_PAYMENT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.12em] text-[#93FC04] hover:underline"
+          >
+            <Coffee className="h-3.5 w-3.5" />
+            <span>Buy Me a Coffee</span>
+          </a>
+        </div>
+      </footer>
 
       {/* Mobile Bottom Navigation */}
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#141414]/95 backdrop-blur-sm border-t border-[#282828] px-2 py-2 flex items-center justify-around">

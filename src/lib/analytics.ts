@@ -1,4 +1,5 @@
 import { addDaysISO, getTodayISO } from '@/lib/utils';
+import { estimateStepCalories } from '@/lib/exercise-library';
 import { getDayOfWeekKey, sumMicronutrients } from '@/lib/nutrition';
 import type {
   AppState,
@@ -17,6 +18,8 @@ export interface DailySummary {
   micronutrients: Micronutrients;
   workoutCaloriesBurned: number;
   runningCaloriesBurned: number;
+  stepsCount: number;
+  stepCaloriesBurned: number;
   totalExerciseCalories: number;
   /**
    * Remaining calorie budget is calculated from the user's daily calorie target
@@ -82,6 +85,27 @@ export function computeDailySummary(
     (sum, r) => sum + r.estimatedCaloriesBurned,
     0
   );
+
+  const sortedWeights = [...state.weightEntries].sort((a, b) =>
+    a.date.localeCompare(b.date)
+  );
+  const effectiveWeightKg =
+    dayWeight?.weightKg ??
+    sortedWeights[sortedWeights.length - 1]?.weightKg ??
+    profile?.currentWeightKg ??
+    null;
+
+  const stepEntriesForDay = dayLog?.stepEntries ?? [];
+  const stepsCount =
+    stepEntriesForDay.length > 0
+      ? stepEntriesForDay.reduce((sum, s) => sum + s.steps, 0)
+      : dayLog?.steps ?? 0;
+  const stepCaloriesBurned =
+    stepsCount > 0
+      ? estimateStepCalories(stepsCount, effectiveWeightKg).calories
+      : 0;
+
+  // Keep gym + running exercise calories separate from walking step estimate
   const totalExerciseCalories = workoutCaloriesBurned + runningCaloriesBurned;
   const runningDistanceKm = Number(
     dayRuns.reduce((sum, r) => sum + r.distanceKm, 0).toFixed(2)
@@ -103,6 +127,7 @@ export function computeDailySummary(
     dayMeals.length > 0 ||
     dayWorkouts.length > 0 ||
     dayRuns.length > 0 ||
+    stepsCount > 0 ||
     loggedWeightKg !== null ||
     waterMl > 0;
 
@@ -184,6 +209,8 @@ export function computeDailySummary(
     micronutrients,
     workoutCaloriesBurned,
     runningCaloriesBurned,
+    stepsCount,
+    stepCaloriesBurned,
     totalExerciseCalories,
     remainingCalorieBudget,
     netEnergyVsTarget,

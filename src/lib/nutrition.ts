@@ -204,21 +204,17 @@ export function scaleFoodItem(
   newUnit?: string
 ): FoodItem {
   const safeBaseQty = item.quantity > 0 ? item.quantity : 1;
-  let ratio = Math.max(0.05, newQuantity) / safeBaseQty;
+  const clampedQty = Math.max(0.05, newQuantity);
+  let ratio = clampedQty / safeBaseQty;
   let nextGrams = item.gramsEquivalent ? item.gramsEquivalent * ratio : undefined;
   const targetUnit = newUnit ?? item.unit;
 
-  if (
-    newUnit &&
-    newUnit !== item.unit &&
-    item.supportedUnits &&
-    item.gramsEquivalent
-  ) {
+  if (newUnit && newUnit !== item.unit && item.supportedUnits) {
     const oldOpt = item.supportedUnits.find((u) => u.unit === item.unit);
     const newOpt = item.supportedUnits.find((u) => u.unit === newUnit);
     if (oldOpt && newOpt && oldOpt.grams > 0) {
       const baseTotalGrams = safeBaseQty * oldOpt.grams;
-      const targetTotalGrams = Math.max(0.05, newQuantity) * newOpt.grams;
+      const targetTotalGrams = clampedQty * newOpt.grams;
       ratio = targetTotalGrams / baseTotalGrams;
       nextGrams = targetTotalGrams;
     }

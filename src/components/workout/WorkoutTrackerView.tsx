@@ -3,9 +3,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Activity,
+  AlertTriangle,
   ArrowLeft,
   Check,
   Dumbbell,
+  Footprints,
+  Pencil,
   Play,
   Plus,
   Trash2,
@@ -23,9 +26,11 @@ import { useApp } from '@/context/AppContext';
 import {
   estimateMuscleWorkoutCalories,
   estimateRunningCalories,
+  estimateStepCalories,
   estimateWorkoutCalories,
   EXERCISE_LIBRARY,
 } from '@/lib/exercise-library';
+import { computeDailySummary } from '@/lib/analytics';
 import { getDayOfWeekKey } from '@/lib/nutrition';
 import { addDaysISO, formatDateDisplay, formatPace, generateId } from '@/lib/utils';
 import { Badge, Button, Input, Select } from '@/components/ui/primitives';
@@ -58,6 +63,9 @@ export function WorkoutTrackerView() {
     deleteWorkout,
     addRunningSession,
     deleteRunningSession,
+    addStepEntry,
+    updateStepEntry,
+    deleteStepEntry,
   } = useApp();
 
   useEffect(() => {
@@ -70,8 +78,15 @@ export function WorkoutTrackerView() {
     [state.customExercises]
   );
 
-  // Clean section switcher: GYM vs RUNNING
-  const [section, setSection] = useState<'gym' | 'running'>('gym');
+  // Clean section switcher: GYM vs RUNNING vs STEPS / WALKING
+  const [section, setSection] = useState<'gym' | 'running' | 'steps'>('gym');
+
+  // Steps / Walking state
+  const [stepCountInput, setStepCountInput] = useState(8000);
+  const [stepNote, setStepNote] = useState('');
+  const [editingStepId, setEditingStepId] = useState<string | null>(null);
+  const [editingStepCount, setEditingStepCount] = useState(0);
+  const [editingStepNote, setEditingStepNote] = useState('');
 
   // Dedicated Gym Logging Interface toggle (hidden until user clicks "Start Workout")
   const [workoutActive, setWorkoutActive] = useState(false);
@@ -274,6 +289,57 @@ export function WorkoutTrackerView() {
     setRunLoggingOpen(false);
   };
 
+  const dailySummary = useMemo(
+    () => computeDailySummary(state, selectedDate),
+    [state, selectedDate]
+  );
+  const dayWorkouts = useMemo(
+    () => state.workouts.filter((w) => w.date === selectedDate),
+    [state.workouts, selectedDate]
+  );
+  const dayRuns = useMemo(
+    () => state.runningSessions.filter((r) => r.date === selectedDate),
+    [state.runningSessions, selectedDate]
+  );
+  const dayGymMinutes = dayWorkouts.reduce((s, w) => s + w.durationMinutes, 0);
+  const dayRunMinutes = dayRuns.reduce((s, r) => s + r.durationMinutes, 0);
+
+  const latestWeightKg = useMemo(() => {
+    const forDay = state.weightEntries.find((w) => w.date === selectedDate);
+    if (forDay?.weightKg) return forDay.weightKg;
+    const latest = [...state.weightEntries].sort((a, b) =>
+      b.date.localeCompare(a.date)
+    )[0];
+    return latest?.weightKg ?? profile.currentWeightKg ?? null;
+  }, [state.weightEntries, selectedDate, profile.currentWeightKg]);
+
+  const stepPreview = useMemo(
+    () => estimateStepCalories(stepCountInput, latestWeightKg),
+    [stepCountInput, latestWeightKg]
+  );
+
+  const dayStepEntries = useMemo(
+    () => state.dailyLogs[selectedDate]?.stepEntries ?? [],
+    [state.dailyLogs, selectedDate]
+  );
+
+  const stepHistoryLogs = useMemo(() => {
+    return Object.values(state.dailyLogs)
+      .filter((l) => (l.steps ?? 0) > 0 || (l.stepEntries?.length ?? 0) > 0)
+      .sort((a, b) => b.date.localeCompare(a.date));
+  }, [state.dailyLogs]);
+
+  const handleSaveSteps = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (stepCountInput <= 0) return;
+    await addStepEntry({
+      date: selectedDate,
+      steps: stepCountInput,
+      note: stepNote,
+    });
+    setStepNote('');
+  };
+
   return (
     <div className="space-y-10">
       {/* Editorial Hero */}
@@ -292,7 +358,7 @@ export function WorkoutTrackerView() {
           </p>
         </div>
 
-        {/* Clean GYM / RUNNING Switcher */}
+        {/* Clean GYM / RUNNING / STEPS Switcher */}
         <div className="flex items-center border-b border-[#282828] gap-6">
           <button
             type="button"
@@ -316,7 +382,86 @@ export function WorkoutTrackerView() {
           >
             RUNNING
           </button>
+          <button
+            type="button"
+            onClick={() => setSection('steps')}
+            className={`pb-2.5 text-xs font-bold uppercase tracking-[0.16em] border-b-2 transition cursor-pointer ${
+              section === 'steps'
+                ? 'border-[#93FC04] text-[#F5F5F5]'
+                : 'border-transparent text-[#949494] hover:text-[#F5F5F5]'
+            }`}
+          >
+            STEPS / WALKING
+          </button>
         </div>
+      </section>
+
+      {/* Daily Activity Summary across Gym, Running, and Steps / Walking */}
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <button
+          type="button"
+          onClick={() => setSection('gym')}
+          className={`text-left rounded-xl border p-4 transition cursor-pointer ${
+            section === 'gym'
+              ? 'border-[#93FC04] bg-[#181818]'
+              : 'border-[#282828] bg-[#141414] hover:border-[#3A3A3A]'
+          }`}
+        >
+          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+            <span>1. Gym</span>
+            <Dumbbell className="h-3.5 w-3.5 text-[#93FC04]" />
+          </div>
+          <div className="font-display text-2xl font-bold text-[#F5F5F5] mt-1.5">
+            {dayWorkouts.length > 0 ? `${dayGymMinutes} min` : 'No session'}
+          </div>
+          <div className="text-xs text-[#93FC04] mt-0.5">
+            ~{dailySummary.workoutCaloriesBurned} kcal burned (est.)
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setSection('running')}
+          className={`text-left rounded-xl border p-4 transition cursor-pointer ${
+            section === 'running'
+              ? 'border-[#93FC04] bg-[#181818]'
+              : 'border-[#282828] bg-[#141414] hover:border-[#3A3A3A]'
+          }`}
+        >
+          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+            <span>2. Running</span>
+            <Activity className="h-3.5 w-3.5 text-[#93FC04]" />
+          </div>
+          <div className="font-display text-2xl font-bold text-[#F5F5F5] mt-1.5">
+            {dayRuns.length > 0
+              ? `${dailySummary.runningDistanceKm} km · ${dayRunMinutes} min`
+              : 'No run logged'}
+          </div>
+          <div className="text-xs text-[#93FC04] mt-0.5">
+            ~{dailySummary.runningCaloriesBurned} kcal burned (est.)
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setSection('steps')}
+          className={`text-left rounded-xl border p-4 transition cursor-pointer ${
+            section === 'steps'
+              ? 'border-[#93FC04] bg-[#181818]'
+              : 'border-[#282828] bg-[#141414] hover:border-[#3A3A3A]'
+          }`}
+        >
+          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+            <span>3. Steps / Walking</span>
+            <Footprints className="h-3.5 w-3.5 text-[#93FC04]" />
+          </div>
+          <div className="font-display text-2xl font-bold text-[#F5F5F5] mt-1.5">
+            {dailySummary.stepsCount.toLocaleString()} steps
+          </div>
+          <div className="text-xs text-[#93FC04] mt-0.5">
+            ~{dailySummary.stepCaloriesBurned} kcal burned (est.)
+          </div>
+        </button>
       </section>
 
       {/* SECTION 1: GYM */}
@@ -950,6 +1095,249 @@ export function WorkoutTrackerView() {
                       </button>
                     </div>
                   ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+      {/* SECTION 3: STEPS / WALKING */}
+      {section === 'steps' && (
+        <div className="space-y-10">
+          {/* Steps Overview & Logger */}
+          <form
+            onSubmit={handleSaveSteps}
+            className="rounded-2xl border border-[#282828] bg-[#181818] p-6 sm:p-8 space-y-6"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93FC04]">
+                  DAILY STEPS · {selectedDate}
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#F5F5F5] mt-1">
+                  Steps / Walking Tracker
+                </h2>
+                <p className="text-xs text-[#949494] mt-0.5">
+                  Tracked separately from gym and running sessions so activity calories are never double-counted.
+                </p>
+              </div>
+              <Badge variant="green">
+                ~{stepPreview.calories} kcal (est. @ {stepPreview.weightKgUsed} kg)
+              </Badge>
+            </div>
+
+            {stepPreview.usedFallbackWeight && (
+              <div className="rounded-sm border border-amber-500/30 bg-amber-500/10 p-3 flex items-start gap-2.5 text-xs text-amber-300">
+                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-400" />
+                <span>
+                  Body weight is unavailable in your profile — using a {stepPreview.weightKgUsed} kg fallback for step calorie estimates. Update your weight in Profile/Settings for a personalized estimate.
+                </span>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+              <div className="md:col-span-5">
+                <label className="block text-xs text-[#949494] mb-1">
+                  Step Count
+                </label>
+                <Input
+                  type="number"
+                  min={1}
+                  step={100}
+                  value={stepCountInput}
+                  onChange={(e) =>
+                    setStepCountInput(Math.max(0, Number(e.target.value) || 0))
+                  }
+                  aria-label="Daily step count"
+                />
+              </div>
+
+              <div className="md:col-span-7 flex flex-wrap items-center gap-2">
+                {[-1000, -500, 500, 1000].map((delta) => (
+                  <Button
+                    key={delta}
+                    type="button"
+                    size="sm"
+                    variant="secondary"
+                    onClick={() =>
+                      setStepCountInput((prev) => Math.max(0, prev + delta))
+                    }
+                  >
+                    {delta > 0 ? `+${delta}` : delta}
+                  </Button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+              <Input
+                value={stepNote}
+                onChange={(e) => setStepNote(e.target.value)}
+                placeholder="Note (e.g. Morning walk, evening stroll)..."
+                className="flex-1"
+              />
+              <Button type="submit" disabled={stepCountInput <= 0}>
+                <Check className="h-4 w-4" />
+                Save Steps
+              </Button>
+            </div>
+          </form>
+
+          {/* Recorded Steps for Selected Date */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#949494]">
+                RECORDED STEPS FOR {selectedDate}
+              </div>
+              <span className="text-xs font-bold text-[#93FC04]">
+                Total: {dailySummary.stepsCount.toLocaleString()} steps · ~{dailySummary.stepCaloriesBurned} kcal (est.)
+              </span>
+            </div>
+
+            {dayStepEntries.length === 0 ? (
+              <p className="text-sm text-[#949494]">
+                No step entries logged for {selectedDate} yet.
+              </p>
+            ) : (
+              <div className="divide-y divide-[#282828] border-t border-[#282828]">
+                {dayStepEntries.map((entry) => {
+                  const isEditing = editingStepId === entry.id;
+                  return (
+                    <div
+                      key={entry.id}
+                      className="py-4 flex flex-wrap items-center justify-between gap-4"
+                    >
+                      {isEditing ? (
+                        <div className="flex flex-wrap items-center gap-2 flex-1">
+                          <Input
+                            type="number"
+                            min={1}
+                            step={100}
+                            value={editingStepCount}
+                            onChange={(e) =>
+                              setEditingStepCount(
+                                Math.max(0, Number(e.target.value) || 0)
+                              )
+                            }
+                            className="w-36"
+                            aria-label="Edit step count"
+                          />
+                          <Input
+                            value={editingStepNote}
+                            onChange={(e) => setEditingStepNote(e.target.value)}
+                            placeholder="Note..."
+                            className="w-48"
+                          />
+                          <Button
+                            type="button"
+                            size="sm"
+                            onClick={async () => {
+                              if (editingStepCount <= 0) return;
+                              await updateStepEntry(selectedDate, entry.id, {
+                                steps: editingStepCount,
+                                note: editingStepNote,
+                              });
+                              setEditingStepId(null);
+                            }}
+                          >
+                            <Check className="h-3.5 w-3.5" />
+                            Save
+                          </Button>
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => setEditingStepId(null)}
+                          >
+                            Cancel
+                          </Button>
+                        </div>
+                      ) : (
+                        <>
+                          <div>
+                            <div className="flex items-center gap-2.5">
+                              <Footprints className="h-4 w-4 text-[#93FC04]" />
+                              <span className="font-display text-lg font-bold text-[#F5F5F5]">
+                                {entry.steps.toLocaleString()} STEPS
+                              </span>
+                              <Badge variant="muted">
+                                ~{entry.estimatedCaloriesBurned} kcal (est.)
+                              </Badge>
+                            </div>
+                            <div className="text-xs text-[#949494] mt-0.5">
+                              {entry.date}
+                              {entry.weightKgUsed
+                                ? ` · Estimated at ${entry.weightKgUsed} kg`
+                                : ''}
+                              {entry.note ? ` · ${entry.note}` : ''}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingStepId(entry.id);
+                                setEditingStepCount(entry.steps);
+                                setEditingStepNote(entry.note || '');
+                              }}
+                              className="p-1.5 text-[#949494] hover:text-[#93FC04] cursor-pointer"
+                              aria-label="Edit step entry"
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                void deleteStepEntry(selectedDate, entry.id)
+                              }
+                              className="p-1.5 text-[#949494] hover:text-rose-600 cursor-pointer"
+                              aria-label="Delete step entry"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Step History across Logged Days */}
+          <div className="space-y-3">
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#949494]">
+              STEP HISTORY
+            </div>
+            {stepHistoryLogs.length === 0 ? (
+              <p className="text-sm text-[#949494]">No step history yet.</p>
+            ) : (
+              <div className="divide-y divide-[#282828] border-t border-[#282828]">
+                {stepHistoryLogs.map((log) => {
+                  const total =
+                    log.stepEntries?.reduce((s, e) => s + e.steps, 0) ??
+                    log.steps ??
+                    0;
+                  const estCals = estimateStepCalories(total, latestWeightKg).calories;
+                  return (
+                    <div
+                      key={log.date}
+                      className="py-3 flex items-center justify-between gap-4 text-sm"
+                    >
+                      <span className="text-[#F5F5F5] font-medium">
+                        {log.date}
+                      </span>
+                      <div className="flex items-center gap-4">
+                        <span className="font-bold text-[#F5F5F5]">
+                          {total.toLocaleString()} steps
+                        </span>
+                        <span className="text-xs text-[#93FC04]">
+                          ~{estCals} kcal (est.)
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>

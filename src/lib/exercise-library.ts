@@ -97,3 +97,25 @@ export function estimateRunningCalories(
   return Math.round(Math.max(timeFloor, baseKcal * inclineMultiplier));
 }
 
+export const STEP_FALLBACK_WEIGHT_KG = 70;
+
+export function estimateStepCalories(
+  steps: number,
+  weightKg?: number | null
+): {
+  calories: number;
+  weightKgUsed: number;
+  usedFallbackWeight: boolean;
+} {
+  const safeSteps = Math.max(0, Math.round(steps));
+  const hasWeight = typeof weightKg === 'number' && Number.isFinite(weightKg) && weightKg > 0;
+  const weightKgUsed = hasWeight ? weightKg : STEP_FALLBACK_WEIGHT_KG;
+  // Walking energy expenditure scales linearly with body weight (~0.0005 kcal per step per kg)
+  const calories = Math.round(safeSteps * weightKgUsed * 0.0005);
+  return {
+    calories,
+    weightKgUsed,
+    usedFallbackWeight: !hasWeight,
+  };
+}
+

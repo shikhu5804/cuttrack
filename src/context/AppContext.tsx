@@ -51,6 +51,7 @@ import {
   saveLocalHeroPreview,
   uploadHeroImageToStorage,
 } from '@/lib/hero-storage';
+import { estimateStepCalories } from '@/lib/exercise-library';
 import type {
   AppState,
   CustomFoodItem,
@@ -63,6 +64,7 @@ import type {
   NutritionTargets,
   RunningSession,
   SavedFoodOrRecipe,
+  StepEntry,
   UserProfile,
   WeightEntry,
   WorkoutLog,
@@ -174,6 +176,19 @@ interface AppContextValue {
   ) => Promise<void>;
   deleteRunningSession: (id: string) => Promise<void>;
 
+  // Steps / Walking
+  addStepEntry: (input: {
+    date: string;
+    steps: number;
+    note?: string;
+  }) => Promise<void>;
+  updateStepEntry: (
+    date: string,
+    id: string,
+    updates: { steps: number; note?: string }
+  ) => Promise<void>;
+  deleteStepEntry: (date: string, id: string) => Promise<void>;
+
   // Weight
   logWeight: (
     entry: Omit<WeightEntry, 'id' | 'userId' | 'createdAt'>
@@ -228,6 +243,13 @@ function buildUpdatedDailyLog(
     userId: uid,
     date,
     waterMl: existing?.waterMl ?? 0,
+    ...(existing?.steps !== undefined ? { steps: existing.steps } : {}),
+    ...(existing?.stepCaloriesBurned !== undefined
+      ? { stepCaloriesBurned: existing.stepCaloriesBurned }
+      : {}),
+    ...(existing?.stepEntries !== undefined
+      ? { stepEntries: existing.stepEntries }
+      : {}),
     caloriesConsumed,
     proteinConsumed,
     carbsConsumed,
@@ -1524,6 +1546,156 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  // Steps / Walking (persisted inside dailyLogs/{date} for zero-rule-friction sync)
+  const getEffectiveWeightKg = (date: string): number | null => {
+    const curr = stateRef.current;
+    const forDate = curr.weightEntries.find((w) => w.date === date);
+    if (forDate?.weightKg) return forDate.weightKg;
+    const latest = [...curr.weightEntries].sort((a, b) =>
+      b.date.localeCompare(a.date)
+    )[0];
+    return latest?.weightKg ?? curr.profile?.currentWeightKg ?? null;
+  };
+
+  const addStepEntry = async (input: {
+    date: string;
+    steps: number;
+    note?: string;
+  }) => {
+    const safeSteps = Math.max(1, Math.round(input.steps));
+    const uid =
+      firebaseUserRef.current?.uid || stateRef.current.profile?.uid || activeUid;
+    const est = estimateStepCalories(safeSteps, getEffectiveWeightKg(input.date));
+    const now = new Date().toISOString();
+    const newEntry: StepEntry = {
+      id: generateId('step'),
+      date: input.date,
+      steps: safeSteps,
+      estimatedCaloriesBurned: est.calories,
+      isEstimated: true,
+      weightKgUsed: est.weightKgUsed,
+      usedFallbackWeight: est.usedFallbackWeight,
+      ...(input.note?.trim() ? { note: input.note.trim() } : {}),
+      createdAt: now,
+      updatedAt: now,
+    };
+
+    const nextState = commitState(
+      (prev) => {
+        const existingLog =
+          prev.dailyLogs[input.date] || buildUpdatedDailyLog(uid, input.date, prev);
+        const nextEntries = [...(existingLog.stepEntries || []), newEntry];
+        const totalSteps = nextEntries.reduce((s, e) => s + e.steps, 0);
+        const totalCals = nextEntries.reduce(
+          (s, e) => s + e.estimatedCaloriesBurned,
+          0
+        );
+        return {
+          ...prev,
+          dailyLogs: {
+            ...prev.dailyLogs,
+            [input.date]: {
+              ...existingLog,
+              steps: totalSteps,
+              stepCaloriesBurned: totalCals,
+              stepEntries: nextEntries,
+              updatedAt: now,
+            },
+          },
+        };
+      },
+      20,
+      `Logged ${safeSteps.toLocaleString()} steps`,
+      input.date
+    );
+
+    await persistDailyLog(input.date, nextState);
+  };
+
+  const updateStepEntry = async (
+    date: string,
+    id: string,
+    updates: { steps: number; note?: string }
+  ) => {
+    const safeSteps = Math.max(1, Math.round(updates.steps));
+    const uid =
+      firebaseUserRef.current?.uid || stateRef.current.profile?.uid || activeUid;
+    const est = estimateStepCalories(safeSteps, getEffectiveWeightKg(date));
+    const now = new Date().toISOString();
+
+    const nextState = commitState((prev) => {
+      const existingLog =
+        prev.dailyLogs[date] || buildUpdatedDailyLog(uid, date, prev);
+      const nextEntries = (existingLog.stepEntries || []).map((e) =>
+        e.id === id
+          ? {
+              ...e,
+              steps: safeSteps,
+              estimatedCaloriesBurned: est.calories,
+              weightKgUsed: est.weightKgUsed,
+              usedFallbackWeight: est.usedFallbackWeight,
+              ...(updates.note?.trim() ? { note: updates.note.trim() } : {}),
+              updatedAt: now,
+            }
+          : e
+      );
+      const totalSteps = nextEntries.reduce((s, e) => s + e.steps, 0);
+      const totalCals = nextEntries.reduce(
+        (s, e) => s + e.estimatedCaloriesBurned,
+        0
+      );
+      return {
+        ...prev,
+        dailyLogs: {
+          ...prev.dailyLogs,
+          [date]: {
+            ...existingLog,
+            steps: totalSteps,
+            stepCaloriesBurned: totalCals,
+            stepEntries: nextEntries,
+            updatedAt: now,
+          },
+        },
+      };
+    });
+
+    await persistDailyLog(date, nextState);
+  };
+
+  const deleteStepEntry = async (date: string, id: string) => {
+    const uid =
+      firebaseUserRef.current?.uid || stateRef.current.profile?.uid || activeUid;
+    const now = new Date().toISOString();
+
+    const nextState = commitState((prev) => {
+      const existingLog =
+        prev.dailyLogs[date] || buildUpdatedDailyLog(uid, date, prev);
+      const nextEntries = (existingLog.stepEntries || []).filter(
+        (e) => e.id !== id
+      );
+      const totalSteps = nextEntries.reduce((s, e) => s + e.steps, 0);
+      const totalCals = nextEntries.reduce(
+        (s, e) => s + e.estimatedCaloriesBurned,
+        0
+      );
+      return {
+        ...prev,
+        dailyLogs: {
+          ...prev.dailyLogs,
+          [date]: {
+            ...existingLog,
+            steps: totalSteps,
+            stepCaloriesBurned: totalCals,
+            stepEntries: nextEntries,
+            updatedAt: now,
+          },
+        },
+      };
+    });
+
+    await persistDailyLog(date, nextState);
+  };
+
   // Weight
   const logWeight = async (
     entryInput: Omit<WeightEntry, 'id' | 'userId' | 'createdAt'>
@@ -1719,6 +1891,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         addCustomExercise,
         addRunningSession,
         deleteRunningSession,
+        addStepEntry,
+        updateStepEntry,
+        deleteStepEntry,
         logWeight,
         deleteWeightEntry,
         exportHistoryCSV,

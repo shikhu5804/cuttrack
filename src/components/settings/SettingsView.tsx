@@ -17,6 +17,7 @@ import {
 } from '@/lib/nutrition';
 import { toDisplayWeightValue, toKgFromUnit } from '@/lib/utils';
 import { Badge, Button, Input, Select } from '@/components/ui/primitives';
+import { BuyMeACoffeeSection } from '@/components/ui/BuyMeACoffeeSection';
 import { HeroPersonalizerSection } from '@/components/settings/HeroPersonalizerSection';
 import type {
   ActivityLevel,
@@ -418,6 +419,8 @@ export function SettingsView() {
           </div>
         </section>
       </form>
+
+      <BuyMeACoffeeSection />
     </div>
   );
 }

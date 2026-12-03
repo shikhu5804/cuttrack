@@ -4029,6 +4029,78 @@
     },
     "dataSource": "USDA FoodData Central",
     "isEstimated": false
-  }
+  },
+  
+{
+  "id": "raisins",
+  "name": "Kishmish / Raisins",
+  "aliases": [
+    "kishmish",
+    "raisins",
+    "dried grapes",
+    "dry grapes",
+    "munakka"
+  ],
+  "category": "Fruits",
+  "preparation": "dried",
+  "defaultQuantity": 30,
+  "unit": "g",
+  "gramsPerUnit": 1,
+  "servingLabel": "30g serving",
+  "supportedUnits": [
+    { "unit": "g", "grams": 1 },
+    { "unit": "tbsp", "grams": 9 },
+    { "unit": "handful", "grams": 30 }
+  ],
+  "calories": 299,
+  "protein": 3.3,
+  "carbs": 79.3,
+  "fat": 0.25,
+  "micronutrients": {
+    "saturatedFat": 0.09,
+    "fiber": 4.5,
+    "sugar": 65.2,
+    "sodium": 26,
+    "potassium": 744,
+    "calcium": 62,
+    "iron": 1.8,
+    "magnesium": 36,
+    "vitaminC": 2.3,
+    "vitaminD": 0,
+    "vitaminB12": 0
+  },
+  "dataSource": "USDA FoodData Central",
+  "isEstimated": false
+},
+
+{
+  "id": "buffalo-milk",
+  "name": "Buffalo Milk (Full Cream)",
+  "aliases": ["buffalo milk", "bhains ka doodh", "full fat buffalo milk"],
+  "category": "Dairy",
+  "preparation": "prepared",
+  "defaultQuantity": 100,
+  "unit": "ml",
+  "gramsPerUnit": 1.03,
+  "servingLabel": "100ml",
+  "supportedUnits": [
+    { "unit": "ml", "grams": 1.03 },
+    { "unit": "glass", "grams": 200 }
+  ],
+  "calories": 107,
+  "protein": 3.68,
+  "carbs": 8.39,
+  "fat": 6.58,
+  "micronutrients": {
+    "saturatedFat": 4.3,
+    "fiber": 0,
+    "sugar": 8.39,
+    "calcium": 121,
+    "iron": 0.16,
+    "phosphorus": 86.94
+  },
+  "dataSource": "ICMR-NIN Indian Food Composition Tables 2017",
+  "isEstimated": false
+}
 ]
 

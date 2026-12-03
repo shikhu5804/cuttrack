@@ -300,11 +300,27 @@ export type DailyGoalKey =
   | 'log_weight'
   | 'complete_diary';
 
+export interface StepEntry {
+  id: string;
+  date: string; // YYYY-MM-DD
+  steps: number;
+  estimatedCaloriesBurned: number;
+  isEstimated: true;
+  weightKgUsed?: number;
+  usedFallbackWeight?: boolean;
+  note?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface DailyLog {
   id: string; // `${userId}_${date}`
   userId: string;
   date: string; // YYYY-MM-DD
   waterMl: number;
+  steps?: number;
+  stepCaloriesBurned?: number;
+  stepEntries?: StepEntry[];
   caloriesConsumed?: number;
   proteinConsumed?: number;
   carbsConsumed?: number;

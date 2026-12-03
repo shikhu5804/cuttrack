@@ -135,6 +135,8 @@ export interface SearchFoodOption {
   isCustom: boolean;
   previewCalories: number;
   previewProtein: number;
+  previewCarbs: number;
+  previewFat: number;
   previewLabel: string;
 }
 
@@ -145,7 +147,7 @@ export interface SearchFoodOption {
 export function searchIndianFoods(
   rawQuery: string,
   customFoods: CustomFoodItem[] = [],
-  limit = 15
+  limit = 20
 ): SearchFoodOption[] {
   const customTemplates = customFoods.map((cf) => ({
     tpl: customFoodToTemplate(cf),
@@ -164,6 +166,8 @@ export function searchIndianFoods(
       isCustom,
       previewCalories: tpl.calories,
       previewProtein: tpl.protein,
+      previewCarbs: tpl.carbs,
+      previewFat: tpl.fat,
       previewLabel: tpl.servingLabel,
     }));
   }
@@ -207,6 +211,8 @@ export function searchIndianFoods(
     isCustom,
     previewCalories: tpl.calories,
     previewProtein: tpl.protein,
+    previewCarbs: tpl.carbs,
+    previewFat: tpl.fat,
     previewLabel: tpl.servingLabel,
   }));
 }
