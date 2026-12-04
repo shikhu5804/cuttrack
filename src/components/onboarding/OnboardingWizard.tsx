@@ -104,7 +104,7 @@ export function OnboardingWizard() {
 
   return (
     <div className="min-h-screen bg-[#111111] text-[#F5F5F5] flex flex-col justify-between px-4 sm:px-8 py-6">
-      <div className="max-w-3xl w-full mx-auto bg-[#93FC04] text-[#111111] h-12 px-5 flex items-center justify-between">
+      <div className="max-w-[1440px] w-full mx-auto bg-[#93FC04] text-[#111111] h-12 sm:h-14 px-5 sm:px-7 flex items-center justify-between">
         <span className="font-hero-wide text-xl font-black uppercase tracking-[-0.04em] leading-none">
           CUTTRACK
         </span>

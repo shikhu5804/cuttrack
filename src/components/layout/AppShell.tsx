@@ -49,7 +49,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-[#111111] text-[#F5F5F5] flex flex-col">
       {/* Inset Neon Volt-Lime Top Navigation Bar */}
       <header className="sticky top-3 sm:top-4 z-30 px-4 sm:px-8 pointer-events-none">
-        <div className="max-w-[1260px] mx-auto bg-[#93FC04] text-[#111111] h-12 sm:h-14 px-5 sm:px-7 flex items-center justify-between gap-6 pointer-events-auto shadow-lg">
+        <div className="max-w-[1440px] mx-auto bg-[#93FC04] text-[#111111] h-12 sm:h-14 px-5 sm:px-7 flex items-center justify-between gap-6 pointer-events-auto shadow-lg">
           {/* Left: Extra-Bold Brand Wordmark */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <span className="font-hero-wide text-xl sm:text-[23px] font-black uppercase tracking-[-0.04em] leading-none text-[#111111]">
@@ -130,7 +130,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main Content Container */}
-      <main className="flex-1 w-full max-w-[1260px] mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-28 md:pb-16">
+      <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-28 md:pb-16">
         {dataLoading && (
           <div className="mb-4 text-[11px] font-bold uppercase tracking-[0.16em] text-[#93FC04]">
             Syncing cloud records...
@@ -161,7 +161,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Subtle Site Footer */}
       <footer className="hidden md:block border-t border-[#222222] bg-[#111111]">
-        <div className="max-w-[1260px] mx-auto px-4 sm:px-8 py-5 flex items-center justify-between text-xs text-[#777777]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 flex items-center justify-between text-xs text-[#777777]">
           <span className="font-bold uppercase tracking-[0.14em] text-[#949494]">
             CUTTRACK · Discipline Over Excuses
           </span>

@@ -165,6 +165,10 @@ interface AppContextValue {
   addWorkout: (
     workout: Omit<WorkoutLog, 'id' | 'userId' | 'createdAt'>
   ) => Promise<void>;
+  updateWorkout: (
+    id: string,
+    updates: Partial<Omit<WorkoutLog, 'id' | 'userId' | 'createdAt'>>
+  ) => Promise<void>;
   deleteWorkout: (id: string) => Promise<void>;
   addCustomExercise: (
     exercise: Omit<ExerciseDefinition, 'id' | 'isCustom'>
@@ -173,6 +177,10 @@ interface AppContextValue {
   // Running
   addRunningSession: (
     run: Omit<RunningSession, 'id' | 'userId' | 'createdAt'>
+  ) => Promise<void>;
+  updateRunningSession: (
+    id: string,
+    updates: Partial<Omit<RunningSession, 'id' | 'userId' | 'createdAt'>>
   ) => Promise<void>;
   deleteRunningSession: (id: string) => Promise<void>;
 
@@ -782,6 +790,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setAuthMode('firebase');
       authModeRef.current = 'firebase';
       await hydrateFirebaseUserSession(cred.user, selectedDate);
+    } catch (err: unknown) {
+      const code =
+        typeof err === 'object' && err && 'code' in err
+          ? String((err as { code?: unknown }).code)
+          : '';
+      if (code === 'auth/unauthorized-domain') {
+        const host =
+          typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+        throw new Error(
+          `Google Sign-In is blocked for "${host}" (auth/unauthorized-domain). Add "${host}" in Firebase Console → Authentication → Settings → Authorized domains, or open the app via http://localhost:3000.`
+        );
+      }
+      if (code === 'auth/operation-not-allowed') {
+        throw new Error(
+          'Google Sign-In is not enabled yet. Enable Google under Firebase Console → Authentication → Sign-in method.'
+        );
+      }
+      throw err;
     } finally {
       setupResolve();
       pendingAuthSetupRef.current = null;
@@ -1439,6 +1465,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     await persistDailyLog(entry.date, nextState);
   };
 
+  const updateWorkout = async (
+    id: string,
+    updates: Partial<Omit<WorkoutLog, 'id' | 'userId' | 'createdAt'>>
+  ) => {
+    const existing = stateRef.current.workouts.find((w) => w.id === id);
+    if (!existing) return;
+    const updated: WorkoutLog = { ...existing, ...updates };
+    const nextState = commitState((prev) => ({
+      ...prev,
+      workouts: prev.workouts.map((w) => (w.id === id ? updated : w)),
+    }));
+    await persistSubdoc('workouts', id, { ...updated }, 'Updating workout');
+    await persistDailyLog(updated.date, nextState);
+  };
+
   const deleteWorkout = async (id: string) => {
     const existing = stateRef.current.workouts.find((w) => w.id === id);
     const nextState = commitState(
@@ -1516,6 +1557,28 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       'Saving running session'
     );
     await persistDailyLog(entry.date, nextState);
+  };
+
+  const updateRunningSession = async (
+    id: string,
+    updates: Partial<Omit<RunningSession, 'id' | 'userId' | 'createdAt'>>
+  ) => {
+    const existing = stateRef.current.runningSessions.find((r) => r.id === id);
+    if (!existing) return;
+    const updated: RunningSession = { ...existing, ...updates };
+    const nextState = commitState((prev) => ({
+      ...prev,
+      runningSessions: prev.runningSessions.map((r) =>
+        r.id === id ? updated : r
+      ),
+    }));
+    await persistSubdoc(
+      'runningSessions',
+      id,
+      { ...updated },
+      'Updating running session'
+    );
+    await persistDailyLog(updated.date, nextState);
   };
 
   const deleteRunningSession = async (id: string) => {
@@ -1887,9 +1950,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         deleteCustomFood,
         addWater,
         addWorkout,
+        updateWorkout,
         deleteWorkout,
         addCustomExercise,
         addRunningSession,
+        updateRunningSession,
         deleteRunningSession,
         addStepEntry,
         updateStepEntry,

@@ -60,8 +60,10 @@ export function WorkoutTrackerView() {
     selectedDate,
     ensureHistoryLoaded,
     addWorkout,
+    updateWorkout,
     deleteWorkout,
     addRunningSession,
+    updateRunningSession,
     deleteRunningSession,
     addStepEntry,
     updateStepEntry,
@@ -90,6 +92,7 @@ export function WorkoutTrackerView() {
 
   // Dedicated Gym Logging Interface toggle (hidden until user clicks "Start Workout")
   const [workoutActive, setWorkoutActive] = useState(false);
+  const [editingWorkoutId, setEditingWorkoutId] = useState<string | null>(null);
   const [selectedMuscles, setSelectedMuscles] = useState<MuscleGroup[]>([
     'Chest',
     'Triceps',
@@ -102,8 +105,9 @@ export function WorkoutTrackerView() {
 
   // Running Logger State
   const [runLoggingOpen, setRunLoggingOpen] = useState(false);
+  const [editingRunId, setEditingRunId] = useState<string | null>(null);
   const [runType, setRunType] = useState<RunningType>('outdoor');
-  const [distanceKm, setDistanceKm] = useState(5.0);
+  const [distanceInput, setDistanceInput] = useState('5');
   const [runDuration, setRunDuration] = useState(28);
   const [treadmillSpeed, setTreadmillSpeed] = useState(10.5);
   const [inclinePercent, setInclinePercent] = useState(1.0);
@@ -196,44 +200,69 @@ export function WorkoutTrackerView() {
         ? selectedMuscles
         : Array.from(new Set(loggedExercises.map((e) => e.muscleGroup)));
 
-    await addWorkout({
-      date: selectedDate,
+    const payload = {
       title: workoutTitle.trim() || derivedMuscles.join(' + ') || 'Gym Session',
       musclesTrained: derivedMuscles,
       exercises: loggedExercises,
       durationMinutes: Math.max(5, durationMinutes),
       estimatedCaloriesBurned: estimatedGymCalories,
-      isApproximateCalories: true,
+      isApproximateCalories: true as const,
       notes: workoutNotes.trim() || undefined,
-    });
+    };
+
+    if (editingWorkoutId) {
+      await updateWorkout(editingWorkoutId, payload);
+    } else {
+      await addWorkout({
+        date: selectedDate,
+        ...payload,
+      });
+    }
 
     setWorkoutActive(false);
+    setEditingWorkoutId(null);
     setLoggedExercises([]);
     setWorkoutTitle('');
     setWorkoutNotes('');
   };
 
-  // Running derived values
+  // Running derived values: on treadmill, auto-calculate distance from speed * duration when km is omitted
+  const parsedDistanceKm = parseFloat(distanceInput);
+  const effectiveDistanceKm = useMemo(() => {
+    if (Number.isFinite(parsedDistanceKm) && parsedDistanceKm > 0) {
+      return Number(parsedDistanceKm.toFixed(2));
+    }
+    if (runType === 'treadmill' && treadmillSpeed > 0 && runDuration > 0) {
+      return Number(((treadmillSpeed * runDuration) / 60).toFixed(2));
+    }
+    return 0;
+  }, [parsedDistanceKm, runType, treadmillSpeed, runDuration]);
+
   const runPace = useMemo(
-    () => (distanceKm > 0 ? Number((runDuration / distanceKm).toFixed(2)) : 0),
-    [distanceKm, runDuration]
-  );
-  const runSpeed = useMemo(
     () =>
-      runDuration > 0
-        ? Number((distanceKm / (runDuration / 60)).toFixed(2))
+      effectiveDistanceKm > 0
+        ? Number((runDuration / effectiveDistanceKm).toFixed(2))
         : 0,
-    [distanceKm, runDuration]
+    [effectiveDistanceKm, runDuration]
   );
+  const runSpeed = useMemo(() => {
+    if (runType === 'treadmill' && (!Number.isFinite(parsedDistanceKm) || parsedDistanceKm <= 0)) {
+      return Number(treadmillSpeed.toFixed(2));
+    }
+    return runDuration > 0
+      ? Number((effectiveDistanceKm / (runDuration / 60)).toFixed(2))
+      : 0;
+  }, [runType, parsedDistanceKm, treadmillSpeed, runDuration, effectiveDistanceKm]);
+
   const runCalories = useMemo(
     () =>
       estimateRunningCalories(
-        distanceKm,
+        effectiveDistanceKm,
         runDuration,
         profile.currentWeightKg,
         runType === 'treadmill' ? inclinePercent : 0
       ),
-    [distanceKm, runDuration, profile.currentWeightKg, runType, inclinePercent]
+    [effectiveDistanceKm, runDuration, profile.currentWeightKg, runType, inclinePercent]
   );
 
   const weeklyRunKm = useMemo(
@@ -268,12 +297,11 @@ export function WorkoutTrackerView() {
 
   const handleSaveRun = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (distanceKm <= 0 || runDuration <= 0) return;
-    await addRunningSession({
-      date: selectedDate,
+    if (runDuration <= 0 || effectiveDistanceKm <= 0) return;
+    const payload = {
       time: '07:00',
       runningType: runType,
-      distanceKm,
+      distanceKm: effectiveDistanceKm,
       durationMinutes: runDuration,
       paceMinPerKm: runPace,
       speedKmh: runSpeed,
@@ -282,9 +310,20 @@ export function WorkoutTrackerView() {
       treadmillSpeedKmh:
         runType === 'treadmill' ? treadmillSpeed : undefined,
       estimatedCaloriesBurned: runCalories,
-      isApproximateCalories: true,
+      isApproximateCalories: true as const,
       notes: runNotes.trim() || undefined,
-    });
+    };
+
+    if (editingRunId) {
+      await updateRunningSession(editingRunId, payload);
+    } else {
+      await addRunningSession({
+        date: selectedDate,
+        ...payload,
+      });
+    }
+
+    setEditingRunId(null);
     setRunNotes('');
     setRunLoggingOpen(false);
   };
@@ -502,7 +541,18 @@ export function WorkoutTrackerView() {
                   </div>
                 </div>
 
-                <Button size="lg" onClick={() => setWorkoutActive(true)}>
+                <Button
+                  size="lg"
+                  onClick={() => {
+                    setEditingWorkoutId(null);
+                    setWorkoutTitle('');
+                    setWorkoutNotes('');
+                    setLoggedExercises([]);
+                    setDurationMinutes(50);
+                    setSelectedMuscles(['Chest', 'Triceps']);
+                    setWorkoutActive(true);
+                  }}
+                >
                   <Play className="h-4 w-4" />
                   Start Workout
                 </Button>
@@ -561,13 +611,38 @@ export function WorkoutTrackerView() {
                             )}
                           </div>
 
-                          <button
-                            onClick={() => void deleteWorkout(wo.id)}
-                            className="p-1.5 text-[#949494] hover:text-rose-600 cursor-pointer"
-                            title="Delete workout"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingWorkoutId(wo.id);
+                                setWorkoutTitle(wo.title || '');
+                                setSelectedMuscles(
+                                  wo.musclesTrained?.length
+                                    ? wo.musclesTrained
+                                    : ['Chest']
+                                );
+                                setDurationMinutes(wo.durationMinutes);
+                                setLoggedExercises(wo.exercises || []);
+                                setWorkoutNotes(wo.notes || '');
+                                setWorkoutActive(true);
+                              }}
+                              className="p-1.5 text-[#949494] hover:text-[#93FC04] cursor-pointer"
+                              title="Edit workout"
+                              aria-label="Edit workout"
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => void deleteWorkout(wo.id)}
+                              className="p-1.5 text-[#949494] hover:text-rose-600 cursor-pointer"
+                              title="Delete workout"
+                              aria-label="Delete workout"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
                         </div>
                       ))}
                   </div>
@@ -591,7 +666,7 @@ export function WorkoutTrackerView() {
                       ACTIVE SESSION · {selectedDate}
                     </div>
                     <h2 className="font-display text-2xl font-bold uppercase text-[#F5F5F5]">
-                      LOG YOUR WORKOUT
+                      {editingRunId ? 'EDIT RUNNING' : editingWorkoutId ? 'EDIT WORKOUT' : 'LOG YOUR WORKOUT'}
                     </h2>
                   </div>
                 </div>
@@ -848,12 +923,18 @@ export function WorkoutTrackerView() {
               </div>
 
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#282828]">
-                <Button variant="ghost" onClick={() => setWorkoutActive(false)}>
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    setWorkoutActive(false);
+                    setEditingWorkoutId(null);
+                  }}
+                >
                   Cancel
                 </Button>
                 <Button size="lg" onClick={() => void handleSaveWorkout()}>
                   <Check className="h-4 w-4" />
-                  Save Gym Session
+                  {editingWorkoutId ? 'Save Changes' : 'Save Gym Session'}
                 </Button>
               </div>
             </div>
@@ -910,7 +991,9 @@ export function WorkoutTrackerView() {
             >
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-xl font-bold uppercase text-[#F5F5F5]">
-                  LOG RUNNING SESSION ({selectedDate})
+                  {editingRunId
+                    ? 'EDIT RUNNING SESSION'
+                    : `LOG RUNNING SESSION (${selectedDate})`}
                 </h2>
                 <Badge variant="green">
                   {formatPace(runPace)} · {runSpeed} km/h · ~{runCalories} kcal
@@ -934,14 +1017,21 @@ export function WorkoutTrackerView() {
                 </div>
                 <div>
                   <label className="block text-xs text-[#949494] mb-1">
-                    Distance (km)
+                    {runType === 'treadmill'
+                      ? 'Distance (km, optional — auto from speed × duration)'
+                      : 'Distance (km)'}
                   </label>
                   <Input
                     type="number"
                     step="0.1"
-                    min="0.1"
-                    value={distanceKm}
-                    onChange={(e) => setDistanceKm(Number(e.target.value) || 0)}
+                    min={runType === 'treadmill' ? '0' : '0.1'}
+                    value={distanceInput}
+                    placeholder={
+                      runType === 'treadmill'
+                        ? `Auto (${effectiveDistanceKm} km)`
+                        : '5.0'
+                    }
+                    onChange={(e) => setDistanceInput(e.target.value)}
                   />
                 </div>
                 <div>
@@ -999,13 +1089,16 @@ export function WorkoutTrackerView() {
                 <Button
                   type="button"
                   variant="ghost"
-                  onClick={() => setRunLoggingOpen(false)}
+                  onClick={() => {
+                    setRunLoggingOpen(false);
+                    setEditingRunId(null);
+                  }}
                 >
                   Cancel
                 </Button>
                 <Button type="submit">
                   <Check className="h-4 w-4" />
-                  Save Run
+                  {editingRunId ? 'Save Changes' : 'Save Run'}
                 </Button>
               </div>
             </form>
@@ -1087,12 +1180,35 @@ export function WorkoutTrackerView() {
                             ` · Incline ${r.treadmillInclinePercent}%`}
                         </div>
                       </div>
-                      <button
-                        onClick={() => void deleteRunningSession(r.id)}
-                        className="p-1.5 text-[#949494] hover:text-rose-600 cursor-pointer"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingRunId(r.id);
+                            setRunType(r.runningType);
+                            setDistanceInput(String(r.distanceKm));
+                            setRunDuration(r.durationMinutes);
+                            setTreadmillSpeed(r.treadmillSpeedKmh ?? r.speedKmh ?? 10);
+                            setInclinePercent(r.treadmillInclinePercent ?? 1);
+                            setRunNotes(r.notes || '');
+                            setRunLoggingOpen(true);
+                          }}
+                          className="p-1.5 text-[#949494] hover:text-[#93FC04] cursor-pointer"
+                          title="Edit run"
+                          aria-label="Edit run"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void deleteRunningSession(r.id)}
+                          className="p-1.5 text-[#949494] hover:text-rose-600 cursor-pointer"
+                          title="Delete run"
+                          aria-label="Delete run"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>
                   ))}
               </div>
@@ -1142,7 +1258,7 @@ export function WorkoutTrackerView() {
                 <Input
                   type="number"
                   min={1}
-                  step={100}
+                  step={1}
                   value={stepCountInput}
                   onChange={(e) =>
                     setStepCountInput(Math.max(0, Number(e.target.value) || 0))
@@ -1211,7 +1327,7 @@ export function WorkoutTrackerView() {
                           <Input
                             type="number"
                             min={1}
-                            step={100}
+                            step={1}
                             value={editingStepCount}
                             onChange={(e) =>
                               setEditingStepCount(

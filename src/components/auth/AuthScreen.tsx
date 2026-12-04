@@ -24,7 +24,7 @@ export function AuthScreen() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [activeUsers, setActiveUsers] = useState<number>(200_000);
+  const [activeUsers, setActiveUsers] = useState<number | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -37,7 +37,7 @@ export function AuthScreen() {
           setActiveUsers(data.count);
         }
       } catch {
-        // keep default baseline if offline
+        // ignore network error
       }
     };
     void loadStats();
@@ -96,7 +96,7 @@ export function AuthScreen() {
 
       {/* Inset Volt-Lime Top Bar */}
       <header className="relative z-10 px-4 sm:px-8 pt-4 sm:pt-6">
-        <div className="max-w-[1260px] mx-auto bg-[#93FC04] text-[#111111] h-12 sm:h-14 px-5 sm:px-7 flex items-center justify-between">
+        <div className="max-w-[1440px] mx-auto bg-[#93FC04] text-[#111111] h-12 sm:h-14 px-5 sm:px-7 flex items-center justify-between">
           <span className="font-hero-wide text-xl sm:text-[23px] font-black uppercase tracking-[-0.04em] leading-none">
             CUTTRACK
           </span>
@@ -141,7 +141,11 @@ export function AuthScreen() {
             </div>
             <div>
               <div className="font-display text-3xl font-bold text-[#F5F5F5]">
-                {activeUsers.toLocaleString()}+
+                {activeUsers !== null ? (
+                  `${activeUsers.toLocaleString()}+`
+                ) : (
+                  <span className="inline-block h-7 w-24 bg-[#222222] animate-pulse rounded-sm align-middle" />
+                )}
               </div>
               <div className="text-xs text-[#9E9E9E] mt-0.5">Active users</div>
             </div>
