@@ -4101,6 +4101,307 @@
   },
   "dataSource": "ICMR-NIN Indian Food Composition Tables 2017",
   "isEstimated": false
+},
+{
+  "id": "beef-sirloin-grilled",
+  "name": "Beef Steak (Sirloin, Grilled)",
+  "aliases": ["beef", "steak", "sirloin", "beef steak", "grilled beef"],
+  "category": "Global Meats & Proteins",
+  "preparation": "cooked",
+  "defaultQuantity": 100,
+  "unit": "g",
+  "gramsPerUnit": 1,
+  "servingLabel": "100g grilled",
+  "supportedUnits": [
+    { "unit": "g", "grams": 1 },
+    { "unit": "serving", "grams": 170 }
+  ],
+  "calories": 212,
+  "protein": 27.1,
+  "carbs": 0,
+  "fat": 10.7,
+  "micronutrients": {
+    "saturatedFat": 4.2,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 56,
+    "potassium": 360,
+    "iron": 2.1,
+    "zinc": 4.9,
+    "vitaminB12": 1.6
+  },
+  "dataSource": "USDA FoodData Central",
+  "isEstimated": false
+},
+{
+  "id": "ground-beef-85-cooked",
+  "name": "Ground Beef (85% Lean, Cooked)",
+  "aliases": ["ground beef", "minced beef", "beef mince", "keema beef"],
+  "category": "Global Meats & Proteins",
+  "preparation": "cooked",
+  "defaultQuantity": 100,
+  "unit": "g",
+  "gramsPerUnit": 1,
+  "servingLabel": "100g cooked",
+  "supportedUnits": [
+    { "unit": "g", "grams": 1 },
+    { "unit": "serving", "grams": 115 }
+  ],
+  "calories": 250,
+  "protein": 25.9,
+  "carbs": 0,
+  "fat": 15.4,
+  "micronutrients": {
+    "saturatedFat": 5.9,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 72,
+    "potassium": 318,
+    "iron": 2.6,
+    "zinc": 5.8,
+    "vitaminB12": 2.5
+  },
+  "dataSource": "USDA FoodData Central",
+  "isEstimated": false
+},
+{
+  "id": "pork-chop-grilled",
+  "name": "Pork Chop (Boneless, Grilled)",
+  "aliases": ["pork", "pork chop", "grilled pork", "pork loin"],
+  "category": "Global Meats & Proteins",
+  "preparation": "cooked",
+  "defaultQuantity": 100,
+  "unit": "g",
+  "gramsPerUnit": 1,
+  "servingLabel": "100g grilled",
+  "supportedUnits": [
+    { "unit": "g", "grams": 1 },
+    { "unit": "piece", "grams": 140 }
+  ],
+  "calories": 196,
+  "protein": 26.8,
+  "carbs": 0,
+  "fat": 9.1,
+  "micronutrients": {
+    "saturatedFat": 3.1,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 58,
+    "potassium": 389,
+    "iron": 0.9,
+    "zinc": 2.3,
+    "vitaminB12": 0.7
+  },
+  "dataSource": "USDA FoodData Central",
+  "isEstimated": false
+},
+{
+  "id": "pork-belly-roasted",
+  "name": "Pork Belly (Roasted)",
+  "aliases": ["pork belly", "roasted pork", "pork"],
+  "category": "Global Meats & Proteins",
+  "preparation": "cooked",
+  "defaultQuantity": 100,
+  "unit": "g",
+  "gramsPerUnit": 1,
+  "servingLabel": "100g roasted",
+  "supportedUnits": [
+    { "unit": "g", "grams": 1 },
+    { "unit": "slice", "grams": 50 }
+  ],
+  "calories": 518,
+  "protein": 9.3,
+  "carbs": 0,
+  "fat": 53.0,
+  "micronutrients": {
+    "saturatedFat": 19.3,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 32,
+    "potassium": 185,
+    "iron": 0.5,
+    "vitaminB12": 0.8
+  },
+  "dataSource": "USDA FoodData Central",
+  "isEstimated": false
+},
+{
+  "id": "bacon-pan-fried",
+  "name": "Bacon (Pan-Fried)",
+  "aliases": ["bacon", "pork bacon", "crispy bacon"],
+  "category": "Global Meats & Proteins",
+  "preparation": "cooked",
+  "defaultQuantity": 2,
+  "unit": "slice",
+  "gramsPerUnit": 16,
+  "servingLabel": "2 slices (32g)",
+  "supportedUnits": [
+    { "unit": "slice", "grams": 16 },
+    { "unit": "g", "grams": 1 }
+  ],
+  "calories": 173,
+  "protein": 11.8,
+  "carbs": 0.4,
+  "fat": 13.4,
+  "micronutrients": {
+    "saturatedFat": 4.4,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 548,
+    "potassium": 162,
+    "iron": 0.4,
+    "vitaminB12": 0.4
+  },
+  "dataSource": "USDA FoodData Central",
+  "isEstimated": false
+},
+{
+  "id": "classic-beef-burger",
+  "name": "Classic Beef Burger",
+  "aliases": ["burger", "beef burger", "hamburger", "patty burger"],
+  "category": "Global Meals",
+  "preparation": "prepared",
+  "defaultQuantity": 1,
+  "unit": "piece",
+  "gramsPerUnit": 180,
+  "servingLabel": "1 burger (180g)",
+  "supportedUnits": [
+    { "unit": "piece", "grams": 180 },
+    { "unit": "g", "grams": 1 }
+  ],
+  "calories": 445,
+  "protein": 24.5,
+  "carbs": 35.0,
+  "fat": 22.8,
+  "micronutrients": {
+    "saturatedFat": 8.4,
+    "fiber": 2.0,
+    "sugar": 5.5,
+    "sodium": 680,
+    "potassium": 365,
+    "calcium": 75,
+    "iron": 3.4
+  },
+  "dataSource": "USDA FoodData Central",
+  "isEstimated": true
+},
+{
+  "id": "cheeseburger",
+  "name": "Cheeseburger (Single Patty)",
+  "aliases": ["cheeseburger", "cheese burger", "burger"],
+  "category": "Global Meals",
+  "preparation": "prepared",
+  "defaultQuantity": 1,
+  "unit": "piece",
+  "gramsPerUnit": 195,
+  "servingLabel": "1 cheeseburger (195g)",
+  "supportedUnits": [
+    { "unit": "piece", "grams": 195 },
+    { "unit": "g", "grams": 1 }
+  ],
+  "calories": 510,
+  "protein": 28.0,
+  "carbs": 36.2,
+  "fat": 27.6,
+  "micronutrients": {
+    "saturatedFat": 11.8,
+    "fiber": 2.0,
+    "sugar": 6.0,
+    "sodium": 890,
+    "potassium": 385,
+    "calcium": 195,
+    "iron": 3.5
+  },
+  "dataSource": "USDA FoodData Central",
+  "isEstimated": true
+},
+{
+  "id": "salmon-fillet-grilled",
+  "name": "Salmon Fillet (Grilled)",
+  "aliases": ["salmon", "grilled salmon", "atlantic salmon", "fish"],
+  "category": "Global Meats & Proteins",
+  "preparation": "cooked",
+  "defaultQuantity": 100,
+  "unit": "g",
+  "gramsPerUnit": 1,
+  "servingLabel": "100g grilled",
+  "supportedUnits": [
+    { "unit": "g", "grams": 1 },
+    { "unit": "serving", "grams": 150 }
+  ],
+  "calories": 206,
+  "protein": 22.1,
+  "carbs": 0,
+  "fat": 12.4,
+  "micronutrients": {
+    "saturatedFat": 2.5,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 61,
+    "potassium": 384,
+    "vitaminD": 11.1,
+    "vitaminB12": 2.8
+  },
+  "dataSource": "USDA FoodData Central",
+  "isEstimated": false
+},
+{
+  "id": "turkey-breast-roasted",
+  "name": "Turkey Breast (Roasted)",
+  "aliases": ["turkey", "turkey breast", "roast turkey"],
+  "category": "Global Meats & Proteins",
+  "preparation": "cooked",
+  "defaultQuantity": 100,
+  "unit": "g",
+  "gramsPerUnit": 1,
+  "servingLabel": "100g roasted",
+  "supportedUnits": [
+    { "unit": "g", "grams": 1 },
+    { "unit": "serving", "grams": 140 }
+  ],
+  "calories": 147,
+  "protein": 30.1,
+  "carbs": 0,
+  "fat": 2.1,
+  "micronutrients": {
+    "saturatedFat": 0.6,
+    "fiber": 0,
+    "sugar": 0,
+    "sodium": 68,
+    "potassium": 302,
+    "iron": 1.3,
+    "vitaminB12": 0.4
+  },
+  "dataSource": "USDA FoodData Central",
+  "isEstimated": false
+},
+{
+  "id": "avocado-toast",
+  "name": "Avocado Toast (Whole Grain)",
+  "aliases": ["avocado toast", "avocado", "toast"],
+  "category": "Global Meals",
+  "preparation": "prepared",
+  "defaultQuantity": 1,
+  "unit": "slice",
+  "gramsPerUnit": 110,
+  "servingLabel": "1 slice (110g)",
+  "supportedUnits": [
+    { "unit": "slice", "grams": 110 },
+    { "unit": "g", "grams": 1 }
+  ],
+  "calories": 225,
+  "protein": 5.8,
+  "carbs": 21.4,
+  "fat": 13.5,
+  "micronutrients": {
+    "saturatedFat": 2.0,
+    "fiber": 6.8,
+    "sugar": 1.8,
+    "sodium": 215,
+    "potassium": 410
+  },
+  "dataSource": "USDA FoodData Central",
+  "isEstimated": true
 }
 ]
 

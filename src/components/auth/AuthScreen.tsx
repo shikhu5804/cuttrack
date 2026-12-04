@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Lock, Mail, Play, UserCheck } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
@@ -24,6 +24,29 @@ export function AuthScreen() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [activeUsers, setActiveUsers] = useState<number>(200_000);
+
+  useEffect(() => {
+    let active = true;
+    const loadStats = async () => {
+      try {
+        const res = await fetch('/api/stats/users', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = (await res.json()) as { count?: number };
+        if (active && typeof data.count === 'number') {
+          setActiveUsers(data.count);
+        }
+      } catch {
+        // keep default baseline if offline
+      }
+    };
+    void loadStats();
+    const timer = setInterval(() => void loadStats(), 10 * 60 * 1000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, []);
 
   const redirectToDashboard = () => {
     if (pathname !== '/') {
@@ -78,7 +101,7 @@ export function AuthScreen() {
             CUTTRACK
           </span>
           <div className="hidden sm:flex items-center gap-7 text-[13px] font-medium text-[#111111]/80">
-            <span>Indian Nutrition</span>
+            <span>Global Nutrition</span>
             <span>Strength &amp; Split</span>
             <span>Run Pace</span>
             <span>Weight Trend</span>
@@ -105,22 +128,22 @@ export function AuthScreen() {
 
           <p className="text-sm sm:text-base text-[#D4D4D4] max-w-md leading-relaxed">
             Training isn&apos;t about being the best on day one — it&apos;s about
-            showing up daily. Track Indian meals, macros, gym sets, and pace without
+            showing up daily. Track global meals, macros, gym sets, and pace without
             clutter.
           </p>
 
           <div className="grid grid-cols-3 gap-6 pt-5 border-t border-white/15 max-w-md">
             <div>
               <div className="font-display text-3xl font-bold text-[#F5F5F5]">
-                128+
+                138+
               </div>
-              <div className="text-xs text-[#9E9E9E] mt-0.5">Indian foods</div>
+              <div className="text-xs text-[#9E9E9E] mt-0.5">Global foods</div>
             </div>
             <div>
               <div className="font-display text-3xl font-bold text-[#F5F5F5]">
-                0MS
+                {activeUsers.toLocaleString()}+
               </div>
-              <div className="text-xs text-[#9E9E9E] mt-0.5">Instant search</div>
+              <div className="text-xs text-[#9E9E9E] mt-0.5">Active users</div>
             </div>
             <div>
               <div className="font-display text-3xl font-bold text-[#93FC04]">
