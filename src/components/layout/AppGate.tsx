@@ -6,7 +6,13 @@ import { AuthScreen } from '@/components/auth/AuthScreen';
 import { OnboardingWizard } from '@/components/onboarding/OnboardingWizard';
 import { AppShell } from '@/components/layout/AppShell';
 
-export function AppGate({ children }: { children: React.ReactNode }) {
+export function AppGate({
+  children,
+  initialActiveUsers,
+}: {
+  children: React.ReactNode;
+  initialActiveUsers?: number;
+}) {
   const { ready, authMode, state } = useApp();
 
   if (!ready) {
@@ -31,7 +37,7 @@ export function AppGate({ children }: { children: React.ReactNode }) {
           </div>
 
           <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#7A7A7A]">
-            Syncing Performance Workspace
+            Loading Workspace
           </span>
         </div>
 
@@ -46,12 +52,12 @@ export function AppGate({ children }: { children: React.ReactNode }) {
   }
 
   if (!authMode) {
-    return <AuthScreen />;
+    return <AuthScreen initialActiveUsers={initialActiveUsers} />;
   }
 
   if (!state.profile || !state.profile.onboardingCompleted) {
     return <OnboardingWizard />;
   }
 
-  return <AppShell>{children}</AppShell>;
+  return <AppShell initialActiveUsers={initialActiveUsers}>{children}</AppShell>;
 }

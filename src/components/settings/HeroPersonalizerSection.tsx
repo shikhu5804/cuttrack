@@ -22,7 +22,7 @@ import { Button } from '@/components/ui/primitives';
 import type { HeroBannerConfig } from '@/types/cuttrack';
 
 export function HeroPersonalizerSection() {
-  const { state, authMode, saveHeroPersonalization, resetHeroPersonalization } =
+  const { state, saveHeroPersonalization, resetHeroPersonalization } =
     useApp();
   const profile = state.profile!;
   const existing = profile.heroBanner;
@@ -337,14 +337,6 @@ export function HeroPersonalizerSection() {
               />
             </div>
           </div>
-
-          {authMode === 'firebase' && (
-            <p className="text-[11px] text-[#949494] leading-relaxed">
-              Photos are stored privately at{' '}
-              <code className="text-[#93FC04]">users/{profile.uid}/hero/</code> in
-              Firebase Storage with automatic B&amp;W conversion applied before upload.
-            </p>
-          )}
         </div>
 
         {/* Right: Motivational Headlines */}

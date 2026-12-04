@@ -98,6 +98,12 @@ export function EditorialHeroBanner({
   const posX = active.objectPositionX ?? 50;
   const posY = active.objectPositionY ?? 22;
   const zoom = active.zoom ?? 1;
+  // Combine object-position with subtle CSS pan + edge-safe scale so horizontal
+  // adjustments visibly shift portrait framing even when image width matches container.
+  const panX = ((50 - posX) / 50) * 14;
+  const effectiveZoom = Number(
+    Math.max(zoom, 1 + (Math.abs(50 - posX) / 50) * 0.28).toFixed(3)
+  );
 
   return (
     <section className="relative bg-[#000000] p-2 sm:p-3 border border-[#1E1E1E]">
@@ -116,10 +122,10 @@ export function EditorialHeroBanner({
               <img
                 src={active.imageUrl}
                 alt="Personalized athlete hero"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-300"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-150"
                 style={{
                   objectPosition: `${posX}% ${posY}%`,
-                  transform: `scale(${zoom})`,
+                  transform: `translateX(${panX}%) scale(${effectiveZoom})`,
                   transformOrigin: `${posX}% ${posY}%`,
                   filter: 'grayscale(100%) contrast(1.28) brightness(0.94)',
                 }}

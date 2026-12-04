@@ -4,10 +4,13 @@ import React, { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Lock, Mail, Play, UserCheck } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { AsphaltBackdrop } from '@/components/ui/AsphaltBackdrop';
 import { Button, Input } from '@/components/ui/primitives';
 
-export function AuthScreen() {
+export function AuthScreen({
+  initialActiveUsers,
+}: {
+  initialActiveUsers?: number;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const {
@@ -24,7 +27,9 @@ export function AuthScreen() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [activeUsers, setActiveUsers] = useState<number | null>(null);
+  const [activeUsers, setActiveUsers] = useState<number | null>(
+    initialActiveUsers ?? null
+  );
 
   useEffect(() => {
     let active = true;
@@ -91,8 +96,27 @@ export function AuthScreen() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#111111] text-[#F5F5F5] flex flex-col justify-between overflow-hidden">
-      <AsphaltBackdrop />
+    <div className="relative min-h-screen bg-[#000000] text-[#F5F5F5] flex flex-col justify-between overflow-hidden">
+      {/* Full-bleed B&W Editorial Athletic Backdrop + Contrast Vignette */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/auth-hero-bg.jpg"
+          alt="Athlete preparing for heavy barbell deadlift"
+          className="h-full w-full object-cover object-center opacity-95"
+          style={{
+            transform: 'translateX(14%) scaleX(-1) scale(1.06)',
+            filter: 'grayscale(100%) contrast(1.16) brightness(1.06)',
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.68) 28%, rgba(0,0,0,0.08) 48%, rgba(0,0,0,0.45) 75%, rgba(0,0,0,0.82) 100%), linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.05) 48%, rgba(0,0,0,0.82) 100%)',
+          }}
+        />
+      </div>
 
       {/* Inset Volt-Lime Top Bar */}
       <header className="relative z-10 px-4 sm:px-8 pt-4 sm:pt-6">
@@ -112,15 +136,15 @@ export function AuthScreen() {
         </div>
       </header>
 
-      {/* Editorial Split Over Asphalt Canvas */}
-      <div className="relative z-10 max-w-[1260px] w-full mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end py-10 sm:py-16">
+      {/* Editorial Split Over Cinematic Athletic Backdrop */}
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end py-10 sm:py-16">
         {/* Bottom-Left: Oversized Neon Volt-Lime Condensed Headline */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-5 space-y-6">
           <div className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#93FC04]">
             PERFORMANCE · NUTRITION · DISCIPLINE
           </div>
 
-          <h1 className="font-display text-6xl sm:text-7xl lg:text-[88px] font-bold uppercase leading-[0.88] text-[#93FC04]">
+          <h1 className="font-display text-5xl sm:text-7xl lg:text-[78px] font-bold uppercase leading-[0.88] text-[#93FC04]">
             AS WE TRAIN,
             <br />
             WE BECOME.
@@ -141,11 +165,7 @@ export function AuthScreen() {
             </div>
             <div>
               <div className="font-display text-3xl font-bold text-[#F5F5F5]">
-                {activeUsers !== null ? (
-                  `${activeUsers.toLocaleString()}+`
-                ) : (
-                  <span className="inline-block h-7 w-24 bg-[#222222] animate-pulse rounded-sm align-middle" />
-                )}
+                {activeUsers !== null ? `${activeUsers.toLocaleString()}+` : '200,000+'}
               </div>
               <div className="text-xs text-[#9E9E9E] mt-0.5">Active users</div>
             </div>
@@ -159,7 +179,7 @@ export function AuthScreen() {
         </div>
 
         {/* Bottom-Right: Clean Sharp Matte Dark Auth Panel */}
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-4 lg:col-start-9">
           <div className="rounded-sm border border-[#2C2C2C] bg-[#141414]/95 backdrop-blur-md p-6 sm:p-8 space-y-5">
             <div>
               <h2 className="font-display text-3xl font-bold uppercase text-[#F5F5F5]">

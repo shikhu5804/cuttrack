@@ -65,7 +65,7 @@ export function formatFirebaseStorageError(err: unknown): string {
       ? String((err as { code?: unknown }).code)
       : '';
   const message =
-    err instanceof Error ? err.message : 'Firebase Storage request failed.';
+    err instanceof Error ? err.message : 'Unable to upload photo right now.';
 
   if (
     code === 'storage/bucket-not-found' ||
@@ -75,10 +75,10 @@ export function formatFirebaseStorageError(err: unknown): string {
     message.includes('Not Found') ||
     message.includes('timed out')
   ) {
-    return 'Firebase Storage bucket is not enabled on this project yet (404 / retry limit). Saved your hero locally in this browser and synced headline/crop to Firestore. Enable Storage in Firebase Console → Storage → Get Started to sync photos across devices.';
+    return 'Saved your photo locally in this browser and updated your headline and framing.';
   }
   if (code === 'storage/unauthorized') {
-    return 'Permission denied by Firebase Storage Rules. Publish storage.rules in Firebase Console → Storage → Rules.';
+    return 'You do not have permission to update this photo.';
   }
   return message;
 }
@@ -108,7 +108,7 @@ export async function uploadHeroImageToStorage(
   previousStoragePath?: string
 ): Promise<UploadedHeroResult> {
   if (!isStorageConfigured || !storage) {
-    throw new Error('Firebase Storage is not configured in .env.local.');
+    throw new Error('Cloud photo storage is not configured.');
   }
 
   const storagePath = `users/${uid}/hero/hero-${Date.now()}.jpg`;
@@ -121,12 +121,12 @@ export async function uploadHeroImageToStorage(
         cacheControl: 'public,max-age=31536000',
       }),
       8000,
-      'Firebase Storage upload timed out (bucket may not be provisioned yet).'
+      'Photo upload timed out.'
     );
     const imageUrl = await withTimeout(
       getDownloadURL(fileRef),
       6000,
-      'Timed out fetching Firebase Storage download URL.'
+      'Timed out fetching photo URL.'
     );
 
     if (previousStoragePath && previousStoragePath !== storagePath) {

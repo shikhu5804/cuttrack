@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -29,10 +29,43 @@ export const TOP_NAV_ITEMS = [
   { href: '/calendar', label: 'Calendar' },
 ];
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({
+  children,
+  initialActiveUsers,
+}: {
+  children: React.ReactNode;
+  initialActiveUsers?: number;
+}) {
   const pathname = usePathname();
-  const { authMode, dataLoading, syncError, clearSyncError, toasts, dismissToast } =
+  const { authMode, syncError, clearSyncError, toasts, dismissToast } =
     useApp();
+  const [activeUsers, setActiveUsers] = useState<number | null>(
+    initialActiveUsers ?? null
+  );
+
+  useEffect(() => {
+    let active = true;
+    const loadStats = async () => {
+      try {
+        const res = await fetch('/api/stats/users', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = (await res.json()) as { count?: number };
+        if (active && typeof data.count === 'number') {
+          setActiveUsers(data.count);
+        }
+      } catch {
+        // ignore
+      }
+    };
+    if (activeUsers === null) {
+      void loadStats();
+    }
+    const timer = setInterval(() => void loadStats(), 10 * 60 * 1000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, [activeUsers]);
 
   const isRouteActive = (href: string) => {
     if (href === '/') return pathname === '/';
@@ -131,11 +164,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Container */}
       <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-28 md:pb-16">
-        {dataLoading && (
-          <div className="mb-4 text-[11px] font-bold uppercase tracking-[0.16em] text-[#93FC04]">
-            Syncing cloud records...
-          </div>
-        )}
         {syncError && (
           <div className="mb-4 rounded-sm border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-rose-300">
             <span>{syncError}</span>
@@ -162,9 +190,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Subtle Site Footer */}
       <footer className="hidden md:block border-t border-[#222222] bg-[#111111]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 flex items-center justify-between text-xs text-[#777777]">
-          <span className="font-bold uppercase tracking-[0.14em] text-[#949494]">
-            CUTTRACK · Discipline Over Excuses
-          </span>
+          <div className="flex items-center gap-4">
+            <span className="font-bold uppercase tracking-[0.14em] text-[#949494]">
+              CUTTRACK · Discipline Over Excuses
+            </span>
+            {activeUsers !== null && (
+              <span className="text-[11px] text-[#7A7A7A]">
+                · {activeUsers.toLocaleString()}+ active users
+              </span>
+            )}
+          </div>
           <a
             href={SUPPORT_PAYMENT_URL}
             target="_blank"

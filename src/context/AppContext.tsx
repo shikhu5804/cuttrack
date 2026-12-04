@@ -320,7 +320,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const reportSyncError = useCallback(
     (action: string, err: unknown) => {
       const msg =
-        err instanceof Error ? err.message : 'Unable to sync data with Firestore.';
+        err instanceof Error ? err.message : 'Unable to sync data right now.';
       console.error(`Firestore error (${action}):`, err);
       setSyncError(`${action}: ${msg}`);
       pushToast({
@@ -1080,9 +1080,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
 
     pushToast({
-      title: storageWarning ? 'Hero Saved (Browser Fallback)' : 'Hero Updated',
+      title: 'Hero Updated',
       description: storageWarning
-        ? 'Headline & framing saved to Firestore; photo cached in this browser.'
+        ? 'Your headline, framing, and photo have been saved.'
         : 'Your personalized homepage banner is live.',
       type: storageWarning ? 'warning' : 'info',
     });

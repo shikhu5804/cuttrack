@@ -27,7 +27,7 @@ import type {
 } from '@/types/cuttrack';
 
 export function SettingsView() {
-  const { state, authMode, updateProfile, exportHistoryCSV, signOut } = useApp();
+  const { state, updateProfile, exportHistoryCSV, signOut } = useApp();
   const profile = state.profile!;
   const targets = state.targets!;
 
@@ -134,7 +134,7 @@ export function SettingsView() {
           </Button>
           <Button variant="danger" size="sm" onClick={() => void signOut()}>
             <LogOut className="h-4 w-4" />
-            Sign Out ({authMode})
+            Sign Out
           </Button>
         </div>
       </section>
