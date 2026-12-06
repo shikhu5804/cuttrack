@@ -13,9 +13,9 @@ export function AppGate({
   children: React.ReactNode;
   initialActiveUsers?: number;
 }) {
-  const { ready, authMode, state } = useApp();
+  const { ready, dataLoading, authMode, state } = useApp();
 
-  if (!ready) {
+  if (!ready || (authMode === 'firebase' && dataLoading && !state.profile)) {
     return (
       <div className="min-h-screen bg-[#000000] text-[#F5F5F5] flex flex-col items-center justify-center px-6 select-none">
         <div className="w-full max-w-xs flex flex-col items-center gap-5">

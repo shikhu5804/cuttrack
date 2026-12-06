@@ -407,6 +407,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
       const unsub = onAuthStateChanged(auth, async (user) => {
         if (user) {
+          setDataLoading(true);
           setFirebaseUser(user);
           firebaseUserRef.current = user;
           setAuthMode('firebase');
@@ -738,6 +739,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const signInWithEmail = async (email: string, password: string) => {
     if (!auth) throw new Error('Firebase Auth is not configured.');
     const cred = await signInWithEmailAndPassword(auth, email, password);
+    setDataLoading(true);
     setFirebaseUser(cred.user);
     firebaseUserRef.current = cred.user;
     setStoredSessionMode('firebase');
@@ -783,7 +785,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
     try {
       const cred = await signInWithPopup(auth, googleProvider);
+      setDataLoading(true);
       await ensureUserDocumentInFirestore(cred.user.uid, cred.user.email);
+      setupResolve();
+      pendingAuthSetupRef.current = null;
       setFirebaseUser(cred.user);
       firebaseUserRef.current = cred.user;
       setStoredSessionMode('firebase');

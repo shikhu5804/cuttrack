@@ -226,9 +226,17 @@ export async function loadInitialFirestoreSession(
 
   const userData = userDocSnap.data() as {
     profile?: UserProfile | null;
+    onboardingCompleted?: boolean;
     recentFoodIds?: string[];
   };
-  const rawProfile = userData.profile ?? null;
+  const rawProfile = userData.profile
+    ? {
+        ...userData.profile,
+        onboardingCompleted:
+          userData.profile.onboardingCompleted ??
+          Boolean(userData.onboardingCompleted),
+      }
+    : null;
   const localHeroImg = rawProfile ? loadLocalHeroPreview(uid) : undefined;
   const profile =
     rawProfile && rawProfile.heroBanner && !rawProfile.heroBanner.imageUrl && localHeroImg
