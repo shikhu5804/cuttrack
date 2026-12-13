@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -11,8 +11,10 @@ import {
   Coffee,
   Dumbbell,
   LayoutDashboard,
+  Moon,
   Search,
   Settings,
+  Sun,
   User,
   Utensils,
   X,
@@ -42,6 +44,46 @@ export function AppShell({
   const [activeUsers, setActiveUsers] = useState<number | null>(
     initialActiveUsers ?? null
   );
+  const [scrolled, setScrolled] = useState(false);
+
+  const theme = useSyncExternalStore<'light' | 'dark'>(
+    (onStoreChange) => {
+      window.addEventListener('cuttrack-theme-change', onStoreChange);
+      window.addEventListener('storage', onStoreChange);
+      return () => {
+        window.removeEventListener('cuttrack-theme-change', onStoreChange);
+        window.removeEventListener('storage', onStoreChange);
+      };
+    },
+    () => (localStorage.getItem('cuttrack-theme') === 'dark' ? 'dark' : 'light'),
+    () => 'light'
+  );
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    const next = theme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('cuttrack-theme', next);
+    window.dispatchEvent(new Event('cuttrack-theme-change'));
+  };
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [pathname]);
+
+  const isHome = pathname === '/';
+  const isTransparentHeader = isHome && !scrolled;
 
   useEffect(() => {
     let active = true;
@@ -79,24 +121,45 @@ export function AppShell({
   };
 
   return (
-    <div className="min-h-screen bg-[#111111] text-[#F5F5F5] flex flex-col">
-      {/* Inset Neon Volt-Lime Top Navigation Bar */}
-      <header className="sticky top-3 sm:top-4 z-30 px-4 sm:px-8 pointer-events-none">
-        <div className="max-w-[1440px] mx-auto bg-[#93FC04] text-[#111111] h-12 sm:h-14 px-5 sm:px-7 flex items-center justify-between gap-6 pointer-events-auto shadow-lg">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] flex flex-col transition-colors duration-200">
+      {/* Top Navigation Bar: transparent over home hero, theme-aware on scroll or inner pages */}
+      <header
+        className={cn(
+          'z-30 px-4 sm:px-8 pointer-events-none transition-all duration-300',
+          isHome
+            ? 'fixed top-3 sm:top-4 left-0 right-0'
+            : 'sticky top-3 sm:top-4'
+        )}
+      >
+        <div
+          className={cn(
+            'max-w-[1440px] mx-auto h-12 sm:h-14 px-5 sm:px-7 flex items-center justify-between gap-6 pointer-events-auto transition-all duration-300',
+            isTransparentHeader
+              ? 'bg-transparent text-white shadow-none'
+              : 'bg-[var(--surface)]/95 backdrop-blur-md text-[var(--foreground)] border border-[var(--border-subtle)] shadow-sm'
+          )}
+        >
           {/* Left: Extra-Bold Brand Wordmark */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <span className="font-hero-wide text-xl sm:text-[23px] font-black uppercase tracking-[-0.04em] leading-none text-[#111111]">
+            <span
+              className={cn(
+                'font-hero-wide text-xl sm:text-[23px] font-black uppercase tracking-[-0.04em] leading-none transition-colors duration-300',
+                isTransparentHeader ? 'text-white' : 'text-[var(--foreground)]'
+              )}
+            >
               CUTTRACK
             </span>
             {authMode === 'demo' && (
-              <span className="text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 bg-[#111111] text-[#93FC04]">
+              <span
+                className="text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 bg-[var(--accent-cta)] text-[var(--accent-cta-fg)]"
+              >
                 DEMO
               </span>
             )}
           </Link>
 
-          {/* Center: Clean Editorial Nav Links */}
-          <nav className="hidden md:flex items-center gap-8">
+          {/* Center: Clean Display Nav Links */}
+          <nav className="hidden md:flex items-center gap-6">
             {TOP_NAV_ITEMS.map((item) => {
               const active = isRouteActive(item.href);
               return (
@@ -104,36 +167,57 @@ export function AppShell({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'relative py-1 text-[13px] transition-opacity',
-                    active
-                      ? 'font-bold text-[#111111]'
-                      : 'font-medium text-[#111111]/70 hover:text-[#111111]'
+                    'py-1 text-[11px] uppercase tracking-[0.14em] transition-colors duration-300',
+                    isTransparentHeader
+                      ? active
+                        ? 'font-semibold text-white'
+                        : 'font-normal text-white/70 hover:text-white'
+                      : active
+                      ? 'font-bold text-[var(--accent-brand)]'
+                      : 'font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                   )}
                 >
                   {item.label}
-                  {active && (
-                    <motion.span
-                      layoutId="topNavActiveBar"
-                      className="absolute -bottom-0.5 left-0 right-0 h-[2px] bg-[#111111]"
-                    />
-                  )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right: Support CTA + Minimal Action Icons */}
-          <div className="flex items-center gap-3 text-[#111111]">
+          {/* Right: Support CTA + Theme Switch + Minimal Action Icons */}
+          <div
+            className={cn(
+              'flex items-center gap-2.5 transition-colors duration-300',
+              isTransparentHeader ? 'text-white' : 'text-[var(--foreground)]'
+            )}
+          >
             <a
               href={SUPPORT_PAYMENT_URL}
               target="_blank"
               rel="noopener noreferrer"
               title="Buy Me a Coffee"
-              className="inline-flex items-center gap-1.5 bg-[#111111] hover:bg-[#000000] text-[#93FC04] px-2.5 sm:px-3 py-1.5 rounded-sm text-[11px] font-bold uppercase tracking-wider transition shrink-0"
+              className={cn(
+                'inline-flex items-center gap-1.5 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition-all shrink-0',
+                isTransparentHeader
+                  ? 'bg-transparent hover:bg-white/10 text-white border border-white/30 hover:border-white'
+                  : 'bg-[var(--accent-cta)] hover:bg-[var(--accent-cta-hover)] text-[var(--accent-cta-fg)]'
+              )}
             >
               <Coffee className="h-3.5 w-3.5 stroke-[2.25]" />
               <span className="hidden sm:inline">Buy Me a Coffee</span>
             </a>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+              aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+              className="p-1.5 hover:opacity-65 transition cursor-pointer"
+            >
+              {theme === 'light' ? (
+                <Moon className="h-[18px] w-[18px] stroke-[2]" />
+              ) : (
+                <Sun className="h-[18px] w-[18px] stroke-[2]" />
+              )}
+            </button>
             <Link
               href="/food"
               className="p-1.5 hover:opacity-65 transition"
@@ -188,14 +272,14 @@ export function AppShell({
       </main>
 
       {/* Subtle Site Footer */}
-      <footer className="hidden md:block border-t border-[#222222] bg-[#111111]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 flex items-center justify-between text-xs text-[#777777]">
+      <footer className="hidden md:block border-t border-[var(--border-subtle)] bg-[var(--background)]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 flex items-center justify-between text-xs text-[var(--muted-foreground)]">
           <div className="flex items-center gap-4">
-            <span className="font-bold uppercase tracking-[0.14em] text-[#949494]">
+            <span className="font-bold uppercase tracking-[0.14em] text-[var(--foreground)]">
               CUTTRACK · Discipline Over Excuses
             </span>
             {activeUsers !== null && (
-              <span className="text-[11px] text-[#7A7A7A]">
+              <span className="text-[11px] text-[var(--muted-foreground)]">
                 · {activeUsers.toLocaleString()}+ active users
               </span>
             )}
@@ -204,7 +288,7 @@ export function AppShell({
             href={SUPPORT_PAYMENT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.12em] text-[#93FC04] hover:underline"
+            className="inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.12em] text-[var(--foreground)] hover:underline"
           >
             <Coffee className="h-3.5 w-3.5" />
             <span>Buy Me a Coffee</span>
@@ -213,7 +297,7 @@ export function AppShell({
       </footer>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#141414]/95 backdrop-blur-sm border-t border-[#282828] px-2 py-2 flex items-center justify-around">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface)]/95 backdrop-blur-sm border-t border-[var(--border-subtle)] px-2 py-2 flex items-center justify-around">
         {[
           { href: '/', label: 'Today', icon: LayoutDashboard },
           { href: '/food', label: 'Food', icon: Utensils },
@@ -230,7 +314,7 @@ export function AppShell({
               href={item.href}
               className={cn(
                 'flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-semibold tracking-wide transition',
-                active ? 'text-[#93FC04]' : 'text-[#8E8E8E]'
+                active ? 'text-[var(--accent-brand)]' : 'text-[var(--muted-foreground)]'
               )}
             >
               <Icon className="h-4 w-4" />
@@ -249,22 +333,22 @@ export function AppShell({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
-              className="pointer-events-auto rounded-sm bg-[#181818] border border-[#2C2C2C] shadow-2xl p-3.5 flex items-start justify-between gap-3"
+              className="pointer-events-auto rounded-sm bg-[var(--surface)] border border-[var(--border-subtle)] shadow-xl p-3.5 flex items-start justify-between gap-3"
             >
               <div className="flex items-start gap-2.5">
-                <Activity className="h-4 w-4 text-[#93FC04] shrink-0 mt-0.5" />
+                <Activity className="h-4 w-4 text-[var(--accent-brand)] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-xs font-bold text-[#F5F5F5]">
+                  <div className="text-xs font-bold text-[var(--foreground)]">
                     {t.title}
                   </div>
-                  <div className="text-xs text-[#949494] mt-0.5">
+                  <div className="text-xs text-[var(--muted-foreground)] mt-0.5">
                     {t.description}
                   </div>
                 </div>
               </div>
               <button
                 onClick={() => dismissToast(t.id)}
-                className="text-[#949494] hover:text-[#F5F5F5] cursor-pointer"
+                className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
