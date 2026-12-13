@@ -50,7 +50,7 @@ export const DEFAULT_HERO_BANNER: HeroBannerConfig = {
 };
 
 /**
- * Splits a multi-line headline so earlier lines shine in volt lime (#93FC04)
+ * Splits a multi-line headline so earlier lines shine in volt lime (#A6FF2F)
  * while the final line pops in pure white (#FFFFFF) for campaign contrast.
  */
 export function splitHeadlineLines(headline: string): {

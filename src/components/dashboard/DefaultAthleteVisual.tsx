@@ -73,7 +73,7 @@ export function DefaultAthleteVisual() {
           />
 
           {/* Subtle vertical athletic singlet stripes */}
-          <g stroke="#FFFFFF" strokeOpacity="0.14" strokeWidth="3">
+          <g stroke="var(--surface)" strokeOpacity="0.14" strokeWidth="3">
             <line x1="280" y1="340" x2="255" y2="700" />
             <line x1="320" y1="322" x2="305" y2="700" />
             <line x1="360" y1="312" x2="352" y2="700" />
@@ -99,7 +99,7 @@ export function DefaultAthleteVisual() {
           <path
             d="M362 96 C388 74 432 82 448 112"
             fill="none"
-            stroke="#FFFFFF"
+            stroke="var(--surface)"
             strokeOpacity="0.65"
             strokeWidth="5"
             strokeLinecap="round"
