@@ -34,6 +34,12 @@ export function AuthScreen({
   );
 
   useEffect(() => {
+    if (pathname !== '/') {
+      router.replace('/');
+    }
+  }, [pathname, router]);
+
+  useEffect(() => {
     let active = true;
     const loadStats = async () => {
       try {

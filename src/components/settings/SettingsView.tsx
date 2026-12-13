@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   AlertTriangle,
   Check,
@@ -25,6 +26,7 @@ import type {
 } from '@/types/cuttrack';
 
 export function SettingsView() {
+  const router = useRouter();
   const { state, updateProfile, exportHistoryCSV, signOut } = useApp();
   const profile = state.profile!;
   const targets = state.targets!;
@@ -129,7 +131,13 @@ export function SettingsView() {
             <Download className="h-4 w-4 text-[var(--accent-brand)]" />
             Export CSV
           </Button>
-          <Button variant="danger" size="sm" onClick={() => void signOut()}>
+          <Button
+            variant="danger"
+            size="sm"
+            onClick={() => {
+              void signOut().then(() => router.replace('/'));
+            }}
+          >
             <LogOut className="h-4 w-4" />
             Sign Out
           </Button>
