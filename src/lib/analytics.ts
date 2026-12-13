@@ -105,8 +105,9 @@ export function computeDailySummary(
       ? estimateStepCalories(stepsCount, effectiveWeightKg).calories
       : 0;
 
-  // Keep gym + running exercise calories separate from walking step estimate
-  const totalExerciseCalories = workoutCaloriesBurned + runningCaloriesBurned;
+  // Combine gym, running, and walking step calories into total daily burn
+  const totalExerciseCalories =
+    workoutCaloriesBurned + runningCaloriesBurned + stepCaloriesBurned;
   const runningDistanceKm = Number(
     dayRuns.reduce((sum, r) => sum + r.distanceKm, 0).toFixed(2)
   );
