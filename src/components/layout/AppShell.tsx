@@ -167,7 +167,7 @@ export function AppShell({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    'py-1 text-[11px] uppercase tracking-[0.14em] transition-colors duration-300',
+                    'relative py-1 text-[11px] uppercase tracking-[0.14em] transition-colors duration-300',
                     isTransparentHeader
                       ? active
                         ? 'font-semibold text-white'
@@ -178,6 +178,16 @@ export function AppShell({
                   )}
                 >
                   {item.label}
+                  {active && (
+                    <span
+                      className={cn(
+                        'absolute -bottom-0.5 left-0 right-0 h-[2px]',
+                        isTransparentHeader
+                          ? 'bg-[#A3FF12]'
+                          : 'bg-[var(--accent-brand)]'
+                      )}
+                    />
+                  )}
                 </Link>
               );
             })}

@@ -104,14 +104,14 @@ export function OnboardingWizard() {
 
   return (
     <div className="min-h-screen bg-[var(--surface)] text-[var(--foreground)] flex flex-col justify-between px-4 sm:px-8 py-6">
-      <div className="max-w-[1440px] w-full mx-auto bg-[#111111] text-[#FFFFFF] h-12 sm:h-14 px-5 sm:px-7 flex items-center justify-between">
+      <div className="max-w-[1440px] w-full mx-auto bg-[var(--surface)] text-[var(--foreground)] border border-[var(--border-subtle)] h-12 sm:h-14 px-5 sm:px-7 flex items-center justify-between">
         <span className="font-hero-wide text-xl font-black uppercase tracking-[-0.04em] leading-none">
           CUTTRACK
         </span>
         <button
           type="button"
           onClick={() => void signOut()}
-          className="text-xs font-bold uppercase tracking-wider text-[var(--foreground)] hover:opacity-70 cursor-pointer"
+          className="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
         >
           Back
         </button>
