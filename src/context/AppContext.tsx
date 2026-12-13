@@ -215,7 +215,7 @@ function fireCelebration() {
       particleCount: 55,
       spread: 65,
       origin: { y: 0.72 },
-      colors: ['#93FC04', '#22d3ee', '#ffffff'],
+      colors: ['#A3FF12', '#22d3ee', '#ffffff'],
     });
   } catch {
     // ignore in non-browser

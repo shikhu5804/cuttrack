@@ -1,6 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="12" fill="#000000"/>
-  <path d="M18 16H46L39 27H25L20 37H35L29 48H12L18 16Z" fill="#93FC04"/>
-  <path d="M38 16H52L43 48H31L38 16Z" fill="#FFFFFF"/>
+  <rect width="64" height="64" rx="14" fill="#0A0A0A" />
+  <!-- Top C arm -->
+  <path d="M22.5 22.5L27.5 17.5C28.4 16.6 29.6 16 31 16H41.5L45.5 20L41.5 24H31.5L26.5 29L22.5 22.5Z" fill="#FFFFFF" />
+  <!-- Left C spine -->
+  <path d="M16 26.5L21 21.5L25 25.5V38.5L21 42.5L16 37.5V26.5Z" fill="#FFFFFF" />
+  <!-- Bottom C arm -->
+  <path d="M22.5 41.5L26.5 35L31.5 40H41.5L45.5 44L41.5 48H31C29.6 48 28.4 47.4 27.5 46.5L22.5 41.5Z" fill="#FFFFFF" />
+  <!-- Neon dumbbell -->
+  <rect x="28" y="28" width="2.8" height="8" rx="1.2" fill="#A3FF12" />
+  <rect x="32" y="26" width="3.6" height="12" rx="1.5" fill="#A3FF12" />
+  <rect x="35.6" y="30.6" width="8.8" height="2.8" rx="1" fill="#A3FF12" />
+  <rect x="44.4" y="26" width="3.6" height="12" rx="1.5" fill="#A3FF12" />
+  <rect x="49.2" y="28" width="2.8" height="8" rx="1.2" fill="#A3FF12" />
 </svg>
-

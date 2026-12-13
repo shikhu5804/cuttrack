@@ -1,50 +1,91 @@
 @import "tailwindcss";
 
 :root {
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f6;
+  --surface-hover: #ececef;
+  --surface-elevated: #e4e4e7;
+  --foreground: #111111;
+  --muted-foreground: #52525b;
+  --border-subtle: #d4d4d8;
+  --border-strong: #a1a1aa;
+  --track-muted: #e4e4e7;
+  --accent-cta: #4D7C0F;
+  --accent-cta-hover: #3F6212;
+  --accent-cta-fg: #FFFFFF;
+  --accent-brand: #4D7C0F;
+  --accent-volt: #4D7C0F;
+  --accent-volt-hover: #3f6212;
+  --accent-green: #4D7C0F;
+  --accent-tint: rgba(77, 124, 15, 0.1);
+  --accent-border: rgba(77, 124, 15, 0.35);
+}
+
+html.dark {
   --background: #111111;
   --surface: #181818;
+  --surface-muted: #141414;
+  --surface-hover: #222222;
   --surface-elevated: #1f1f1f;
   --foreground: #f5f5f5;
   --muted-foreground: #949494;
   --border-subtle: #282828;
-  --accent-volt: #93FC04;
-  --accent-volt-hover: #93FC04;
-  --accent-green: #93FC04;
-  --accent-tint: #1f2916;
+  --border-strong: #333333;
+  --track-muted: #282828;
+  --accent-cta: #A3FF12;
+  --accent-cta-hover: #b4ff3d;
+  --accent-cta-fg: #111111;
+  --accent-brand: #A3FF12;
+  --accent-volt: #A3FF12;
+  --accent-volt-hover: #b4ff3d;
+  --accent-green: #A3FF12;
+  --accent-tint: rgba(163, 255, 18, 0.12);
+  --accent-border: rgba(163, 255, 18, 0.35);
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  --font-display: "DIN Condensed", "Impact", "Oswald", "Helvetica Neue Condensed Bold", "Space Grotesk", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Nebulas Medium", "Nebulas", var(--font-space-grotesk), "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-display: "Nebulas Medium", "Nebulas", var(--font-space-grotesk), "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: "Nebulas Medium", "Nebulas", var(--font-space-grotesk), "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
 }
 
 html,
 body {
-  background-color: #111111;
-  color: #f5f5f5;
-  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  color-scheme: dark;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Nebulas Medium", "Nebulas", var(--font-space-grotesk), "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  color-scheme: light;
   -webkit-font-smoothing: antialiased;
 }
 
+html.dark body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
 .font-display {
-  font-family: "DIN Condensed", "Impact", "Oswald", "Helvetica Neue Condensed Bold", "Space Grotesk", sans-serif;
-  letter-spacing: -0.015em;
+  font-family: "Nebulas Medium", "Nebulas", var(--font-space-grotesk), "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  letter-spacing: -0.025em;
 }
 
 .font-hero-condensed {
-  font-family: var(--font-anton), "Impact", sans-serif;
+  font-family: var(--font-barlow-condensed, "Barlow Condensed"), var(--font-anton), "Impact", sans-serif;
 }
 
 .font-hero-wide {
-  font-family: var(--font-archivo-black), "Montserrat", sans-serif;
+  font-family: "Badnick Black", "Badnick", var(--font-archivo-black), "Montserrat", sans-serif;
 }
 
 .font-hero-serif {
-  font-family: var(--font-playfair), Georgia, serif;
+  font-family: var(--font-playfair, "Playfair Display"), "Playfair Display", "Playfair Display Fallback", Georgia, serif;
+}
+
+.font-instrument-serif {
+  font-family: var(--font-instrument-serif), "Times New Roman", Georgia, serif;
 }
 
 ::-webkit-scrollbar {
@@ -62,7 +103,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #93FC04;
+  background: var(--accent-brand);
 }
 
 .card-surface {

@@ -63,7 +63,7 @@ export function AsphaltBackdrop({ className = '' }: { className?: string }) {
           y1="470"
           x2="1200"
           y2="175"
-          stroke="#93FC04"
+          stroke="#A6FF2F"
           strokeOpacity="0.08"
           strokeWidth="1"
         />

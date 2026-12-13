@@ -18,8 +18,8 @@ export function ProgressRing({
   max,
   size = 112,
   strokeWidth = 9,
-  color = '#93FC04',
-  trackColor = '#EAEAEA',
+  color = 'var(--accent-brand)',
+  trackColor = 'var(--track-muted)',
   children,
 }: ProgressRingProps) {
   const radius = (size - strokeWidth) / 2;

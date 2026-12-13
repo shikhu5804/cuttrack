@@ -1,5 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Anton, Archivo_Black, Playfair_Display } from 'next/font/google';
+import {
+  Anton,
+  Archivo_Black,
+  Barlow_Condensed,
+  Instrument_Serif,
+  Playfair_Display,
+  Space_Grotesk,
+} from 'next/font/google';
 import './globals.css';
 import { AppProvider } from '@/context/AppContext';
 
@@ -17,6 +24,14 @@ const archivoBlack = Archivo_Black({
   display: 'swap',
 });
 
+const barlowCondensed = Barlow_Condensed({
+  weight: ['700', '800', '900'],
+  style: ['normal', 'italic'],
+  subsets: ['latin'],
+  variable: '--font-barlow-condensed',
+  display: 'swap',
+});
+
 const playfairDisplay = Playfair_Display({
   weight: ['600', '700'],
   style: ['normal', 'italic'],
@@ -25,17 +40,33 @@ const playfairDisplay = Playfair_Display({
   display: 'swap',
 });
 
+const spaceGrotesk = Space_Grotesk({
+  weight: ['500', '600', '700'],
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+  display: 'swap',
+});
+
+const instrumentSerif = Instrument_Serif({
+  weight: '400',
+  style: ['normal', 'italic'],
+  subsets: ['latin'],
+  variable: '--font-instrument-serif',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: 'CUTTRACK',
   description:
     'Discipline, consistency, and precision tracking for Indian nutrition, training, running, and body progress.',
   icons: {
-    icon: '/icon.svg',
+    icon: '/icon.svg?v=3',
+    shortcut: '/icon.svg?v=3',
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#111111',
+  themeColor: '#FFFFFF',
   width: 'device-width',
   initialScale: 1,
 };
@@ -48,9 +79,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full dark antialiased ${anton.variable} ${archivoBlack.variable} ${playfairDisplay.variable}`}
+      suppressHydrationWarning
+      className={`h-full antialiased ${anton.variable} ${archivoBlack.variable} ${barlowCondensed.variable} ${playfairDisplay.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable}`}
     >
-      <body className="min-h-full bg-[#111111] text-[#F5F5F5] selection:bg-[#93FC04] selection:text-[#111111]">
+      <body
+        suppressHydrationWarning
+        className="min-h-full bg-[#FFFFFF] text-[#111111] selection:bg-[#111111] selection:text-[#FFFFFF]"
+      >
         <AppProvider>{children}</AppProvider>
       </body>
     </html>
