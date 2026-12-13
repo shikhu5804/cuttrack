@@ -103,15 +103,15 @@ export function OnboardingWizard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#111111] text-[#F5F5F5] flex flex-col justify-between px-4 sm:px-8 py-6">
-      <div className="max-w-[1440px] w-full mx-auto bg-[#93FC04] text-[#111111] h-12 sm:h-14 px-5 sm:px-7 flex items-center justify-between">
+    <div className="min-h-screen bg-[var(--surface)] text-[var(--foreground)] flex flex-col justify-between px-4 sm:px-8 py-6">
+      <div className="max-w-[1440px] w-full mx-auto bg-[#111111] text-[#FFFFFF] h-12 sm:h-14 px-5 sm:px-7 flex items-center justify-between">
         <span className="font-hero-wide text-xl font-black uppercase tracking-[-0.04em] leading-none">
           CUTTRACK
         </span>
         <button
           type="button"
           onClick={() => void signOut()}
-          className="text-xs font-bold uppercase tracking-wider text-[#111111] hover:opacity-70 cursor-pointer"
+          className="text-xs font-bold uppercase tracking-wider text-[var(--foreground)] hover:opacity-70 cursor-pointer"
         >
           Back
         </button>
@@ -128,14 +128,14 @@ export function OnboardingWizard() {
               className="space-y-8"
             >
               <div>
-                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#93FC04]">
+                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-brand)]">
                   STEP 1 OF 2
                 </div>
-                <h1 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#F5F5F5] mt-2 leading-[0.98]">
+                <h1 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[var(--foreground)] mt-2 leading-[0.98]">
                   SET YOUR{' '}
-                  <span className="text-[#93FC04]">BASELINE.</span>
+                  <span className="text-[var(--accent-brand)]">BASELINE.</span>
                 </h1>
-                <p className="text-sm text-[#949494] mt-2">
+                <p className="text-sm text-[var(--muted-foreground)] mt-2">
                   Tell us where you are today. We&apos;ll calculate conservative,
                   science-backed targets.
                 </p>
@@ -143,7 +143,7 @@ export function OnboardingWizard() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#949494] mb-1">
+                  <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">
                     Your Name
                   </label>
                   <Input
@@ -153,7 +153,7 @@ export function OnboardingWizard() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#949494] mb-1">
+                  <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">
                     Primary Goal
                   </label>
                   <Select
@@ -169,7 +169,7 @@ export function OnboardingWizard() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#949494] mb-1">
+                  <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">
                     Age
                   </label>
                   <Input
@@ -181,7 +181,7 @@ export function OnboardingWizard() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#949494] mb-1">
+                  <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">
                     Gender
                   </label>
                   <Select
@@ -196,7 +196,7 @@ export function OnboardingWizard() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#949494] mb-1">
+                  <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">
                     Height (cm)
                   </label>
                   <Input
@@ -208,7 +208,7 @@ export function OnboardingWizard() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#949494] mb-1">
+                  <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">
                     Diet Preference
                   </label>
                   <Select
@@ -226,7 +226,7 @@ export function OnboardingWizard() {
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-xs font-medium text-[#949494]">
+                    <label className="text-xs font-medium text-[var(--muted-foreground)]">
                       Current Weight ({weightUnit})
                     </label>
                     <button
@@ -245,7 +245,7 @@ export function OnboardingWizard() {
                             : Number((targetWeightInput / 2.20462).toFixed(1))
                         );
                       }}
-                      className="text-[11px] font-medium text-[#93FC04] hover:underline cursor-pointer"
+                      className="text-[11px] font-medium text-[var(--accent-brand)] hover:underline cursor-pointer"
                     >
                       Switch to {weightUnit === 'kg' ? 'lbs' : 'kg'}
                     </button>
@@ -261,7 +261,7 @@ export function OnboardingWizard() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#949494] mb-1">
+                  <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">
                     Target Weight ({weightUnit})
                   </label>
                   <Input
@@ -275,7 +275,7 @@ export function OnboardingWizard() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-[#949494] mb-1">
+                  <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">
                     Activity Level
                   </label>
                   <Select
@@ -293,7 +293,7 @@ export function OnboardingWizard() {
                 </div>
               </div>
 
-              <div className="flex justify-end pt-4 border-t border-[#282828]">
+              <div className="flex justify-end pt-4 border-t border-[var(--border-subtle)]">
                 <Button size="lg" onClick={() => setStep(1)}>
                   Calculate My Plan
                   <ArrowRight className="h-4 w-4" />
@@ -309,54 +309,54 @@ export function OnboardingWizard() {
               className="space-y-8"
             >
               <div>
-                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#93FC04]">
+                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-brand)]">
                   STEP 2 OF 2 · {GOAL_LABELS[primaryGoal]}
                 </div>
-                <h1 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#F5F5F5] mt-2 leading-[0.98]">
+                <h1 className="font-display text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[var(--foreground)] mt-2 leading-[0.98]">
                   YOUR DAILY{' '}
-                  <span className="text-[#93FC04]">TARGETS.</span>
+                  <span className="text-[var(--accent-brand)]">TARGETS.</span>
                 </h1>
-                <p className="text-sm text-[#949494] mt-2">
+                <p className="text-sm text-[var(--muted-foreground)] mt-2">
                   BMI {previewTargets.bmi} ({previewTargets.bmiCategory}) · BMR{' '}
                   {previewTargets.bmr} · TDEE {previewTargets.tdee} kcal
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-6 border-y border-[#282828]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-6 border-y border-[var(--border-subtle)]">
                 <div>
-                  <div className="text-xs uppercase tracking-wider text-[#949494]">
+                  <div className="text-xs uppercase tracking-wider text-[var(--muted-foreground)]">
                     Daily Target
                   </div>
-                  <div className="font-display text-3xl font-extrabold text-[#93FC04] mt-1">
+                  <div className="font-display text-3xl font-extrabold text-[var(--accent-brand)] mt-1">
                     {previewTargets.dailyCalorieTarget}
                   </div>
-                  <div className="text-xs text-[#949494]">kcal / day</div>
+                  <div className="text-xs text-[var(--muted-foreground)]">kcal / day</div>
                 </div>
                 <div>
-                  <div className="text-xs uppercase tracking-wider text-[#949494]">
+                  <div className="text-xs uppercase tracking-wider text-[var(--muted-foreground)]">
                     Protein
                   </div>
-                  <div className="font-display text-3xl font-extrabold text-[#F5F5F5] mt-1">
+                  <div className="font-display text-3xl font-extrabold text-[var(--foreground)] mt-1">
                     {previewTargets.proteinGrams}g
                   </div>
-                  <div className="text-xs text-[#949494]">daily</div>
+                  <div className="text-xs text-[var(--muted-foreground)]">daily</div>
                 </div>
                 <div>
-                  <div className="text-xs uppercase tracking-wider text-[#949494]">
+                  <div className="text-xs uppercase tracking-wider text-[var(--muted-foreground)]">
                     Carbs / Fat
                   </div>
-                  <div className="font-display text-2xl font-bold text-[#F5F5F5] mt-2">
+                  <div className="font-display text-2xl font-bold text-[var(--foreground)] mt-2">
                     {previewTargets.carbsGrams}g / {previewTargets.fatGrams}g
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs uppercase tracking-wider text-[#949494]">
+                  <div className="text-xs uppercase tracking-wider text-[var(--muted-foreground)]">
                     Water
                   </div>
-                  <div className="font-display text-3xl font-extrabold text-[#F5F5F5] mt-1">
+                  <div className="font-display text-3xl font-extrabold text-[var(--foreground)] mt-1">
                     {(previewTargets.waterMl / 1000).toFixed(1)}L
                   </div>
-                  <div className="text-xs text-[#949494]">daily goal</div>
+                  <div className="text-xs text-[var(--muted-foreground)]">daily goal</div>
                 </div>
               </div>
 

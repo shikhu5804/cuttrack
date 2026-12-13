@@ -71,8 +71,8 @@ export function SimpleGymCard({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[#F5F5F5]">
-          <Dumbbell className="h-4 w-4 text-[#93FC04]" />
+        <div className="flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">
+          <Dumbbell className="h-4 w-4 text-[var(--accent-brand)]" />
           <span>{title}</span>
         </div>
         <Badge variant="green">
@@ -82,7 +82,7 @@ export function SimpleGymCard({
 
       <form onSubmit={handleSave} className="space-y-4">
         <div>
-          <label className="block text-xs text-[#949494] mb-2">
+          <label className="block text-xs text-[var(--muted-foreground)] mb-2">
             Muscles Trained ({date})
           </label>
           <div className="flex flex-wrap gap-1.5">
@@ -95,8 +95,8 @@ export function SimpleGymCard({
                   onClick={() => toggleMuscle(m)}
                   className={`px-3 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
                     active
-                      ? 'bg-[#93FC04] text-[#111111] border-[#93FC04]'
-                      : 'bg-[#181818] text-[#949494] border-[#282828] hover:border-[#93FC04] hover:text-[#F5F5F5]'
+                      ? 'bg-[#111111] text-[#FFFFFF] border-[#111111]'
+                      : 'bg-[var(--surface)] text-[var(--muted-foreground)] border-[var(--border-subtle)] hover:border-[var(--accent-brand)] hover:text-[var(--foreground)]'
                   }`}
                 >
                   {m}
@@ -108,7 +108,7 @@ export function SimpleGymCard({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs text-[#949494] mb-1.5">
+            <label className="block text-xs text-[var(--muted-foreground)] mb-1.5">
               Duration (minutes)
             </label>
             <Input
@@ -122,7 +122,7 @@ export function SimpleGymCard({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#949494] mb-1.5">
+            <label className="block text-xs text-[var(--muted-foreground)] mb-1.5">
               Notes (optional)
             </label>
             <Input

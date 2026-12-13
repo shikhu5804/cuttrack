@@ -143,8 +143,8 @@ export function AIAssistantView() {
     <div className="space-y-5 max-w-4xl mx-auto">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#F5F5F5]">Health Coach</h1>
-          <p className="text-xs text-[#949494] mt-0.5">
+          <h1 className="text-2xl font-bold text-[var(--foreground)]">Health Coach</h1>
+          <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
             Instant offline insights grounded strictly in your logged nutrition &amp; activity
           </p>
         </div>
@@ -160,7 +160,7 @@ export function AIAssistantView() {
             key={p}
             type="button"
             onClick={() => sendPrompt(p)}
-            className="rounded-full border border-[#282828] bg-[#181818] px-3 py-1.5 text-xs text-[#F5F5F5] hover:border-[#93FC04] hover:bg-[#93FC04]/12 transition cursor-pointer"
+            className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1.5 text-xs text-[var(--foreground)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-cta-hover)]/12 transition cursor-pointer"
           >
             {p}
           </button>
@@ -168,7 +168,7 @@ export function AIAssistantView() {
       </div>
 
       <Card className="p-0 overflow-hidden flex flex-col h-[500px]">
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#181818]">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[var(--surface)]">
           {messages.map((m) => (
             <div
               key={m.id}
@@ -177,21 +177,21 @@ export function AIAssistantView() {
               }`}
             >
               {m.role === 'assistant' && (
-                <div className="h-8 w-8 rounded-xl bg-[#93FC04]/12 border border-[#93FC04]/35 text-[#93FC04] flex items-center justify-center shrink-0">
+                <div className="h-8 w-8 rounded-xl bg-[var(--accent-tint)] border border-[var(--accent-border)] text-[var(--accent-brand)] flex items-center justify-center shrink-0">
                   <Bot className="h-4 w-4" />
                 </div>
               )}
               <div
                 className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm whitespace-pre-wrap leading-relaxed ${
                   m.role === 'user'
-                    ? 'bg-[#93FC04] text-[#111111] font-medium'
-                    : 'bg-[#141414] border border-[#282828] text-[#F5F5F5]'
+                    ? 'bg-[#111111] text-[#FFFFFF] font-medium'
+                    : 'bg-[var(--surface)] border border-[var(--border-subtle)] text-[var(--foreground)]'
                 }`}
               >
                 {m.content}
               </div>
               {m.role === 'user' && (
-                <div className="h-8 w-8 rounded-xl bg-[#1F1F1F] text-[#F5F5F5] flex items-center justify-center shrink-0">
+                <div className="h-8 w-8 rounded-xl bg-[var(--surface-hover)] text-[var(--foreground)] flex items-center justify-center shrink-0">
                   <User className="h-4 w-4" />
                 </div>
               )}
@@ -204,7 +204,7 @@ export function AIAssistantView() {
             e.preventDefault();
             sendPrompt(input);
           }}
-          className="border-t border-[#282828] p-3 sm:p-4 bg-[#141414] flex gap-2"
+          className="border-t border-[var(--border-subtle)] p-3 sm:p-4 bg-[var(--surface)] flex gap-2"
         >
           <Input
             value={input}

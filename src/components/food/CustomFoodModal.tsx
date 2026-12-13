@@ -128,7 +128,7 @@ function CustomFoodFormBody({
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs text-[#949494] mb-1">
+            <label className="block text-xs text-[var(--muted-foreground)] mb-1">
               Food Name *
             </label>
             <Input
@@ -139,7 +139,7 @@ function CustomFoodFormBody({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#949494] mb-1">
+            <label className="block text-xs text-[var(--muted-foreground)] mb-1">
               Category
             </label>
             <Select
@@ -158,7 +158,7 @@ function CustomFoodFormBody({
 
         <div className="grid grid-cols-3 gap-3">
           <div>
-            <label className="block text-xs text-[#949494] mb-1">
+            <label className="block text-xs text-[var(--muted-foreground)] mb-1">
               Serving Size
             </label>
             <Input
@@ -170,7 +170,7 @@ function CustomFoodFormBody({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#949494] mb-1">
+            <label className="block text-xs text-[var(--muted-foreground)] mb-1">
               Serving Unit
             </label>
             <Select
@@ -187,7 +187,7 @@ function CustomFoodFormBody({
             </Select>
           </div>
           <div>
-            <label className="block text-xs text-[#949494] mb-1">
+            <label className="block text-xs text-[var(--muted-foreground)] mb-1">
               Approx. Grams
             </label>
             <Input
@@ -206,7 +206,7 @@ function CustomFoodFormBody({
 
         <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
           <div>
-            <label className="block text-xs text-[#949494] mb-1">Calories</label>
+            <label className="block text-xs text-[var(--muted-foreground)] mb-1">Calories</label>
             <Input
               type="number"
               min="0"
@@ -216,7 +216,7 @@ function CustomFoodFormBody({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#949494] mb-1">Protein (g)</label>
+            <label className="block text-xs text-[var(--muted-foreground)] mb-1">Protein (g)</label>
             <Input
               type="number"
               step="0.1"
@@ -226,7 +226,7 @@ function CustomFoodFormBody({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#949494] mb-1">Carbs (g)</label>
+            <label className="block text-xs text-[var(--muted-foreground)] mb-1">Carbs (g)</label>
             <Input
               type="number"
               step="0.1"
@@ -236,7 +236,7 @@ function CustomFoodFormBody({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#949494] mb-1">Fat (g)</label>
+            <label className="block text-xs text-[var(--muted-foreground)] mb-1">Fat (g)</label>
             <Input
               type="number"
               step="0.1"
@@ -246,7 +246,7 @@ function CustomFoodFormBody({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#949494] mb-1">Fiber (g)</label>
+            <label className="block text-xs text-[var(--muted-foreground)] mb-1">Fiber (g)</label>
             <Input
               type="number"
               step="0.1"
@@ -257,7 +257,7 @@ function CustomFoodFormBody({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#949494] mb-1">Sugar (g)</label>
+            <label className="block text-xs text-[var(--muted-foreground)] mb-1">Sugar (g)</label>
             <Input
               type="number"
               step="0.1"
@@ -273,7 +273,7 @@ function CustomFoodFormBody({
           <button
             type="button"
             onClick={() => setShowMoreMicros((s) => !s)}
-            className="text-xs font-medium text-[#93FC04] hover:underline cursor-pointer"
+            className="text-xs font-medium text-[var(--accent-brand)] hover:underline cursor-pointer"
           >
             {showMoreMicros
               ? 'Hide optional micronutrients'
@@ -281,7 +281,7 @@ function CustomFoodFormBody({
           </button>
 
           {showMoreMicros && (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-3 p-3 rounded-xl bg-[#161616] border border-[#282828]">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-3 p-3 rounded-xl bg-[var(--surface-muted)] border border-[var(--border-subtle)]">
               <Input
                 type="number"
                 step="0.1"
@@ -370,19 +370,19 @@ function CustomFoodFormBody({
       </form>
 
       {state.customFoods.length > 0 && (
-        <div className="border-t border-[#282828] pt-4 space-y-2">
-          <div className="text-xs font-semibold text-[#F5F5F5]">
+        <div className="border-t border-[var(--border-subtle)] pt-4 space-y-2">
+          <div className="text-xs font-semibold text-[var(--foreground)]">
             Your Saved Custom Foods ({state.customFoods.length})
           </div>
           <div className="max-h-40 overflow-y-auto space-y-1.5">
             {state.customFoods.map((cf) => (
               <div
                 key={cf.id}
-                className="rounded-xl bg-[#161616] border border-[#282828] px-3 py-2 flex items-center justify-between text-xs"
+                className="rounded-xl bg-[var(--surface-muted)] border border-[var(--border-subtle)] px-3 py-2 flex items-center justify-between text-xs"
               >
                 <div>
-                  <span className="font-medium text-[#F5F5F5]">{cf.name}</span>
-                  <span className="text-[#949494] ml-2">
+                  <span className="font-medium text-[var(--foreground)]">{cf.name}</span>
+                  <span className="text-[var(--muted-foreground)] ml-2">
                     {cf.servingSize} {cf.servingUnit} · {cf.calories} kcal · P{' '}
                     {cf.protein}g
                   </span>
@@ -391,7 +391,7 @@ function CustomFoodFormBody({
                   <button
                     type="button"
                     onClick={() => onSelectEdit(cf)}
-                    className="p-1 text-[#949494] hover:text-[#F5F5F5] cursor-pointer"
+                    className="p-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
                     title="Edit custom food"
                   >
                     <Pencil className="h-3.5 w-3.5" />
@@ -399,7 +399,7 @@ function CustomFoodFormBody({
                   <button
                     type="button"
                     onClick={() => void deleteCustomFood(cf.id)}
-                    className="p-1 text-[#949494] hover:text-rose-600 cursor-pointer"
+                    className="p-1 text-[var(--muted-foreground)] hover:text-rose-600 cursor-pointer"
                     title="Delete custom food"
                   >
                     <Trash2 className="h-3.5 w-3.5" />

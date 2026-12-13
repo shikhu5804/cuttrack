@@ -104,8 +104,8 @@ export function SimpleMealCard({
     <Card className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Utensils className="h-4 w-4 text-[#93FC04]" />
-          <h2 className="text-base font-semibold text-[#F5F5F5]">{title}</h2>
+          <Utensils className="h-4 w-4 text-[var(--accent-brand)]" />
+          <h2 className="text-base font-semibold text-[var(--foreground)]">{title}</h2>
         </div>
         <div className="w-44">
           <Select
@@ -132,7 +132,7 @@ export function SimpleMealCard({
       {/* Recently Added Foods Quick Chips */}
       {recentFoods.length > 0 && (
         <div className="space-y-1.5">
-          <div className="text-[11px] font-medium text-[#949494] flex items-center gap-1">
+          <div className="text-[11px] font-medium text-[var(--muted-foreground)] flex items-center gap-1">
             <Clock className="h-3 w-3" />
             Recently Added
           </div>
@@ -147,9 +147,9 @@ export function SimpleMealCard({
                     templateToFoodItem(tpl, undefined, undefined, isCustom),
                   ])
                 }
-                className="inline-flex items-center gap-1 rounded-full border border-[#282828] bg-[#181818] px-2.5 py-1 text-[11px] text-[#F5F5F5] hover:border-[#93FC04] hover:bg-[#93FC04]/12 transition cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1 text-[11px] text-[var(--foreground)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-cta-hover)]/12 transition cursor-pointer"
               >
-                <Plus className="h-3 w-3 text-[#93FC04]" />
+                <Plus className="h-3 w-3 text-[var(--accent-brand)]" />
                 {tpl.name} ({tpl.calories} kcal)
               </button>
             ))}
@@ -159,13 +159,13 @@ export function SimpleMealCard({
 
       {/* Multi-item Meal Tray */}
       {draftItems.length > 0 && (
-        <div className="rounded-2xl bg-[#93FC04]/12 border border-[#93FC04]/35 p-4 space-y-3">
+        <div className="rounded-2xl bg-[var(--accent-tint)] border border-[var(--accent-border)] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="text-xs font-medium text-[#93FC04]">
+              <div className="text-xs font-medium text-[var(--accent-brand)]">
                 {MEAL_CATEGORY_LABELS[mealType]} · {draftItems.length} item(s)
               </div>
-              <div className="text-sm font-bold text-[#F5F5F5]">
+              <div className="text-sm font-bold text-[var(--foreground)]">
                 {totals.calories} kcal · P {totals.protein}g · C {totals.carbs}g · F{' '}
                 {totals.fat}g
                 {totals.micros.fiber !== undefined
@@ -189,14 +189,14 @@ export function SimpleMealCard({
             </div>
           </div>
 
-          <div className="space-y-1.5 pt-2 border-t border-[#93FC04]/35">
+          <div className="space-y-1.5 pt-2 border-t border-[var(--accent-border)]">
             {draftItems.map((it) => (
               <div
                 key={it.id}
-                className="rounded-xl bg-[#181818] border border-[#282828] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="rounded-xl bg-[var(--surface)] border border-[var(--border-subtle)] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-medium text-[#F5F5F5] truncate">
+                  <span className="font-medium text-[var(--foreground)] truncate">
                     {it.name}
                   </span>
                   {it.isEstimated && <Badge variant="muted">Est.</Badge>}
@@ -214,10 +214,10 @@ export function SimpleMealCard({
                         prev.map((x) => (x.id === it.id ? scaleFoodItem(x, q) : x))
                       );
                     }}
-                    className="w-14 rounded-lg bg-[#161616] border border-[#282828] px-1.5 py-0.5 text-right text-[#F5F5F5]"
+                    className="w-14 rounded-lg bg-[var(--surface-muted)] border border-[var(--border-subtle)] px-1.5 py-0.5 text-right text-[var(--foreground)]"
                   />
-                  <span className="text-[#949494] w-10">{it.unit}</span>
-                  <span className="font-semibold text-[#93FC04] w-16 text-right">
+                  <span className="text-[var(--muted-foreground)] w-10">{it.unit}</span>
+                  <span className="font-semibold text-[var(--accent-brand)] w-16 text-right">
                     {it.calories} kcal
                   </span>
                   <button
@@ -225,7 +225,7 @@ export function SimpleMealCard({
                     onClick={() =>
                       setDraftItems((prev) => prev.filter((x) => x.id !== it.id))
                     }
-                    className="text-[#949494] hover:text-rose-600 cursor-pointer"
+                    className="text-[var(--muted-foreground)] hover:text-rose-600 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -234,12 +234,12 @@ export function SimpleMealCard({
             ))}
           </div>
 
-          <label className="inline-flex items-center gap-2 text-xs text-[#93FC04] cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-xs text-[var(--accent-brand)] cursor-pointer">
             <input
               type="checkbox"
               checked={saveAsFavourite}
               onChange={(e) => setSaveAsFavourite(e.target.checked)}
-              className="accent-[#93FC04]"
+              className="accent-[var(--accent-brand)]"
             />
             Save as Favourite Meal
           </label>

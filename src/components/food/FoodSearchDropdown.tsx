@@ -177,7 +177,7 @@ export function FoodSearchDropdown({
       {/* Pinned Search Input */}
       <div className="relative">
         <div className="relative flex items-center">
-          <Search className="h-4 w-4 text-[#949494] absolute left-3.5 pointer-events-none" />
+          <Search className="h-4 w-4 text-[var(--muted-foreground)] absolute left-3.5 pointer-events-none" />
           <input
             ref={inputRef}
             type="text"
@@ -190,7 +190,7 @@ export function FoodSearchDropdown({
             }}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="w-full rounded-xl bg-[#181818] border border-[#282828] pl-10 pr-28 py-2.5 text-sm text-[#F5F5F5] placeholder:text-neutral-400 focus:outline-none focus:border-[#93FC04] focus:ring-2 focus:ring-[#93FC04]/15 transition"
+            className="w-full rounded-xl bg-[var(--surface)] border border-[var(--border-subtle)] pl-10 pr-28 py-2.5 text-sm text-[var(--foreground)] placeholder:text-neutral-400 focus:outline-none focus:border-[var(--accent-brand)] focus:ring-2 focus:ring-[var(--accent-tint)] transition"
           />
           <div className="absolute right-2 flex items-center gap-1">
             {(query || openDropdown) && (
@@ -205,7 +205,7 @@ export function FoodSearchDropdown({
                     setOpenDropdown(false);
                   }
                 }}
-                className="p-1 rounded-lg text-[#949494] hover:bg-[#1F1F1F] hover:text-[#F5F5F5] cursor-pointer"
+                className="p-1 rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)] cursor-pointer"
                 aria-label="Clear or close search"
                 title={query ? 'Clear search' : 'Close search results'}
               >
@@ -215,7 +215,7 @@ export function FoodSearchDropdown({
             <button
               type="button"
               onClick={onOpenCustomFood}
-              className="text-[11px] font-medium text-[#93FC04] hover:bg-[#93FC04]/12 px-2 py-1 rounded-lg cursor-pointer"
+              className="text-[11px] font-medium text-[var(--accent-brand)] hover:bg-[var(--accent-cta-hover)]/12 px-2 py-1 rounded-lg cursor-pointer"
             >
               + Custom
             </button>
@@ -227,11 +227,11 @@ export function FoodSearchDropdown({
           <div
             role="listbox"
             aria-label="Food search results"
-            className="mt-2 rounded-xl bg-[#141414] border border-[#282828] shadow-xl max-h-72 sm:max-h-80 overflow-y-auto divide-y divide-[#242424]"
+            className="mt-2 rounded-xl bg-[var(--surface)] border border-[var(--border-subtle)] shadow-xl max-h-72 sm:max-h-80 overflow-y-auto divide-y divide-[#242424]"
           >
             {results.length === 0 ? (
               <div className="p-4 text-center space-y-2">
-                <div className="text-xs text-[#949494]">
+                <div className="text-xs text-[var(--muted-foreground)]">
                   No matching foods found for &ldquo;{query}&rdquo;.
                 </div>
                 <Button size="sm" variant="secondary" onClick={onOpenCustomFood}>
@@ -246,12 +246,12 @@ export function FoodSearchDropdown({
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => handleSelectOption(opt)}
                   className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 transition cursor-pointer ${
-                    idx === activeIndex ? 'bg-[#93FC04]/12' : 'hover:bg-[#1A1A1A]'
+                    idx === activeIndex ? 'bg-[var(--accent-tint)]' : 'hover:bg-[var(--surface-muted)]'
                   }`}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-sm font-medium text-[#F5F5F5] truncate">
+                      <span className="text-sm font-medium text-[var(--foreground)] truncate">
                         {opt.template.name}
                       </span>
                       {opt.isCustom ? (
@@ -260,10 +260,10 @@ export function FoodSearchDropdown({
                         <Badge variant="muted">Est.</Badge>
                       ) : null}
                     </div>
-                    <div className="text-xs text-[#949494] mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <div className="text-xs text-[var(--muted-foreground)] mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span>{opt.previewLabel}</span>
                       <span>·</span>
-                      <span className="text-[#93FC04] font-semibold">
+                      <span className="text-[var(--accent-brand)] font-semibold">
                         {opt.previewCalories} kcal
                       </span>
                       <span>·</span>
@@ -278,7 +278,7 @@ export function FoodSearchDropdown({
                       e.stopPropagation();
                       handleSelectOption(opt);
                     }}
-                    className="shrink-0 inline-flex items-center gap-1 rounded-sm bg-[#93FC04] hover:bg-[#a6ff2e] text-[#111111] font-bold text-[11px] uppercase tracking-wider px-2.5 py-1.5 transition cursor-pointer"
+                    className="shrink-0 inline-flex items-center gap-1 rounded-sm bg-[var(--accent-cta)] hover:bg-[var(--accent-cta-hover)] text-[var(--accent-cta-fg)] font-bold text-[11px] uppercase tracking-wider px-2.5 py-1.5 transition cursor-pointer"
                   >
                     <Plus className="h-3 w-3 stroke-[2.5]" />
                     Add
@@ -292,11 +292,11 @@ export function FoodSearchDropdown({
 
       {/* Selected Food Quantity & Live Nutrition Card */}
       {selectedItem && (
-        <div className="rounded-sm bg-[#141414] border border-[#282828] p-4 space-y-3">
+        <div className="rounded-sm bg-[var(--surface)] border border-[var(--border-subtle)] p-4 space-y-3">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm font-semibold text-[#F5F5F5]">
+                <span className="text-sm font-semibold text-[var(--foreground)]">
                   {selectedItem.name}
                 </span>
                 <Badge variant={selectedItem.isEstimated ? 'warning' : 'green'}>
@@ -304,7 +304,7 @@ export function FoodSearchDropdown({
                 </Badge>
               </div>
               {selectedItem.gramsEquivalent !== undefined && (
-                <div className="text-[11px] text-[#949494] mt-0.5">
+                <div className="text-[11px] text-[var(--muted-foreground)] mt-0.5">
                   Approx. weight: {selectedItem.gramsEquivalent}g
                 </div>
               )}
@@ -314,7 +314,7 @@ export function FoodSearchDropdown({
               onClick={handleCancelCurrentSelection}
               aria-label="Cancel current food selection"
               title="Cancel this food selection"
-              className="inline-flex items-center gap-1 text-xs text-[#949494] hover:text-[#F5F5F5] cursor-pointer px-1.5 py-0.5 rounded-sm hover:bg-[#1F1F1F] transition"
+              className="inline-flex items-center gap-1 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer px-1.5 py-0.5 rounded-sm hover:bg-[var(--surface-hover)] transition"
             >
               <X className="h-3.5 w-3.5" />
               <span>Cancel</span>
@@ -324,11 +324,11 @@ export function FoodSearchDropdown({
           {/* Quantity Stepper & Unit Selector */}
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs text-[#949494] mr-1">Quantity:</span>
+              <span className="text-xs text-[var(--muted-foreground)] mr-1">Quantity:</span>
               <button
                 type="button"
                 onClick={() => adjustQuantity(-1)}
-                className="h-8 w-8 rounded-lg bg-[#181818] border border-[#282828] flex items-center justify-center text-[#F5F5F5] hover:bg-[#1F1F1F] cursor-pointer"
+                className="h-8 w-8 rounded-lg bg-[var(--surface)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--surface-hover)] cursor-pointer"
                 aria-label="Decrease quantity"
               >
                 <Minus className="h-3.5 w-3.5" />
@@ -341,12 +341,12 @@ export function FoodSearchDropdown({
                 onChange={(e) => handleManualQuantityChange(e.target.value)}
                 onBlur={handleManualQuantityBlur}
                 aria-label="Food quantity"
-                className="w-20 h-8 rounded-lg bg-[#181818] border border-[#282828] text-center text-sm font-semibold text-[#F5F5F5] focus:outline-none focus:border-[#93FC04]"
+                className="w-20 h-8 rounded-lg bg-[var(--surface)] border border-[var(--border-subtle)] text-center text-sm font-semibold text-[var(--foreground)] focus:outline-none focus:border-[var(--accent-brand)]"
               />
               <button
                 type="button"
                 onClick={() => adjustQuantity(1)}
-                className="h-8 w-8 rounded-lg bg-[#181818] border border-[#282828] flex items-center justify-center text-[#F5F5F5] hover:bg-[#1F1F1F] cursor-pointer"
+                className="h-8 w-8 rounded-lg bg-[var(--surface)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--surface-hover)] cursor-pointer"
                 aria-label="Increase quantity"
               >
                 <Plus className="h-3.5 w-3.5" />
@@ -376,34 +376,34 @@ export function FoodSearchDropdown({
           </div>
 
           {/* Instant Calculated Macros */}
-          <div className="grid grid-cols-5 gap-2 rounded-xl bg-[#181818] border border-[#282828] p-3 text-center">
+          <div className="grid grid-cols-5 gap-2 rounded-xl bg-[var(--surface)] border border-[var(--border-subtle)] p-3 text-center">
             <div>
-              <div className="text-[11px] text-[#949494]">Calories</div>
-              <div className="text-sm font-bold text-[#93FC04]">
+              <div className="text-[11px] text-[var(--muted-foreground)]">Calories</div>
+              <div className="text-sm font-bold text-[var(--accent-brand)]">
                 {selectedItem.calories}
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-[#949494]">Protein</div>
-              <div className="text-sm font-semibold text-[#F5F5F5]">
+              <div className="text-[11px] text-[var(--muted-foreground)]">Protein</div>
+              <div className="text-sm font-semibold text-[var(--foreground)]">
                 {selectedItem.protein}g
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-[#949494]">Carbs</div>
-              <div className="text-sm font-semibold text-[#F5F5F5]">
+              <div className="text-[11px] text-[var(--muted-foreground)]">Carbs</div>
+              <div className="text-sm font-semibold text-[var(--foreground)]">
                 {selectedItem.carbs}g
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-[#949494]">Fat</div>
-              <div className="text-sm font-semibold text-[#F5F5F5]">
+              <div className="text-[11px] text-[var(--muted-foreground)]">Fat</div>
+              <div className="text-sm font-semibold text-[var(--foreground)]">
                 {selectedItem.fat}g
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-[#949494]">Fiber</div>
-              <div className="text-sm font-semibold text-[#F5F5F5]">
+              <div className="text-[11px] text-[var(--muted-foreground)]">Fiber</div>
+              <div className="text-sm font-semibold text-[var(--foreground)]">
                 {selectedItem.micronutrients.fiber !== undefined
                   ? `${selectedItem.micronutrients.fiber}g`
                   : 'N/A'}
@@ -416,7 +416,7 @@ export function FoodSearchDropdown({
             <button
               type="button"
               onClick={() => setShowMicros((s) => !s)}
-              className="text-xs text-[#949494] hover:text-[#F5F5F5] inline-flex items-center gap-1 cursor-pointer"
+              className="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] inline-flex items-center gap-1 cursor-pointer"
             >
               {showMicros ? (
                 <ChevronUp className="h-3.5 w-3.5" />
@@ -427,16 +427,16 @@ export function FoodSearchDropdown({
             </button>
 
             {showMicros && (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 pt-2 border-t border-[#282828]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 pt-2 border-t border-[var(--border-subtle)]">
                 {MICRO_DISPLAY_KEYS.map((mk) => {
                   const val = selectedItem.micronutrients[mk.key];
                   return (
                     <div
                       key={mk.key}
-                      className="text-[11px] bg-[#181818] rounded-lg border border-[#282828] px-2.5 py-1.5"
+                      className="text-[11px] bg-[var(--surface)] rounded-lg border border-[var(--border-subtle)] px-2.5 py-1.5"
                     >
-                      <div className="text-[#949494]">{mk.label}</div>
-                      <div className="font-medium text-[#F5F5F5]">
+                      <div className="text-[var(--muted-foreground)]">{mk.label}</div>
+                      <div className="font-medium text-[var(--foreground)]">
                         {val !== undefined
                           ? `${val} ${mk.unit}`
                           : 'Data unavailable'}

@@ -141,65 +141,65 @@ export function RunningTrackerView() {
 
   return (
     <div className="space-y-10">
-      <section className="border-b border-[#282828] pb-8">
-        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#949494]">
+      <section className="border-b border-[var(--border-subtle)] pb-8">
+        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
           Cardio &amp; Endurance
         </p>
-        <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase leading-[0.95] text-[#F5F5F5] mt-2">
-          OWN EVERY <span className="text-[#93FC04]">MILE.</span>
+        <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase leading-[0.95] text-[var(--foreground)] mt-2">
+          OWN EVERY <span className="text-[var(--accent-brand)]">MILE.</span>
         </h1>
-        <p className="text-sm text-[#949494] mt-3">
+        <p className="text-sm text-[var(--muted-foreground)] mt-3">
           Outdoor runs, treadmill incline sessions, split pace &amp; weekly volume.
         </p>
       </section>
 
-      <section className="grid grid-cols-2 md:grid-cols-5 gap-6 border-b border-[#282828] pb-8">
+      <section className="grid grid-cols-2 md:grid-cols-5 gap-6 border-b border-[var(--border-subtle)] pb-8">
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             Weekly Distance
           </div>
-          <div className="font-display text-3xl font-bold text-[#93FC04] mt-1">
+          <div className="font-display text-3xl font-bold text-[var(--accent-brand)] mt-1">
             {stats.weeklyDistance} km
           </div>
         </div>
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             Monthly Distance
           </div>
-          <div className="font-display text-3xl font-bold text-[#F5F5F5] mt-1">
+          <div className="font-display text-3xl font-bold text-[var(--foreground)] mt-1">
             {stats.monthlyDistance} km
           </div>
         </div>
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             Total Run Time
           </div>
-          <div className="font-display text-3xl font-bold text-[#F5F5F5] mt-1">
+          <div className="font-display text-3xl font-bold text-[var(--foreground)] mt-1">
             {stats.totalTime} min
           </div>
         </div>
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             Average Pace
           </div>
-          <div className="font-display text-3xl font-bold text-[#F5F5F5] mt-1">
+          <div className="font-display text-3xl font-bold text-[var(--foreground)] mt-1">
             {formatPace(stats.avgPace)}
           </div>
         </div>
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             Best Pace
           </div>
-          <div className="font-display text-3xl font-bold text-[#93FC04] mt-1">
+          <div className="font-display text-3xl font-bold text-[var(--accent-brand)] mt-1">
             {formatPace(stats.bestPace)}
           </div>
         </div>
       </section>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-10">
-        <div className="xl:col-span-5 border border-[#282828] rounded-2xl p-6 bg-[#181818] space-y-4">
+        <div className="xl:col-span-5 border border-[var(--border-subtle)] rounded-2xl p-6 bg-[var(--surface)] space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-xl font-bold uppercase text-[#F5F5F5]">
+            <h2 className="font-display text-xl font-bold uppercase text-[var(--foreground)]">
               Log Run
             </h2>
             <Badge variant="muted">{selectedDate}</Badge>
@@ -208,7 +208,7 @@ export function RunningTrackerView() {
           <form onSubmit={handleLogRun} className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">
                   Running Type
                 </label>
                 <Select
@@ -222,7 +222,7 @@ export function RunningTrackerView() {
                 </Select>
               </div>
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">
                   Time
                 </label>
                 <Input
@@ -235,7 +235,7 @@ export function RunningTrackerView() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">
                   Distance (km)
                 </label>
                 <Input
@@ -248,7 +248,7 @@ export function RunningTrackerView() {
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494] mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">
                   Duration (min)
                 </label>
                 <Input
@@ -265,9 +265,9 @@ export function RunningTrackerView() {
             </div>
 
             {runningType === 'treadmill' && (
-              <div className="grid grid-cols-2 gap-3 rounded-2xl bg-[#93FC04]/12 border border-[#93FC04]/35 p-3.5">
+              <div className="grid grid-cols-2 gap-3 rounded-2xl bg-[var(--accent-tint)] border border-[var(--accent-border)] p-3.5">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#93FC04] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--accent-brand)] mb-1">
                     Incline (%)
                   </label>
                   <Input
@@ -282,7 +282,7 @@ export function RunningTrackerView() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#93FC04] mb-1">
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--accent-brand)] mb-1">
                     Speed (km/h)
                   </label>
                   <Input
@@ -299,28 +299,28 @@ export function RunningTrackerView() {
               </div>
             )}
 
-            <div className="grid grid-cols-3 gap-2 border-y border-[#282828] py-3 text-center">
+            <div className="grid grid-cols-3 gap-2 border-y border-[var(--border-subtle)] py-3 text-center">
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#949494] flex items-center justify-center gap-1">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] flex items-center justify-center gap-1">
                   <Clock className="h-3 w-3" /> Pace
                 </div>
-                <div className="text-sm font-bold text-[#93FC04] mt-0.5">
+                <div className="text-sm font-bold text-[var(--accent-brand)] mt-0.5">
                   {formatPace(paceMinPerKm)}
                 </div>
               </div>
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#949494] flex items-center justify-center gap-1">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] flex items-center justify-center gap-1">
                   <Gauge className="h-3 w-3" /> Speed
                 </div>
-                <div className="text-sm font-bold text-[#F5F5F5] mt-0.5">
+                <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                   {speedKmh} km/h
                 </div>
               </div>
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#949494] flex items-center justify-center gap-1">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] flex items-center justify-center gap-1">
                   <Flame className="h-3 w-3" /> Burn
                 </div>
-                <div className="text-sm font-bold text-[#F5F5F5] mt-0.5">
+                <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                   ~{estimatedCalories} kcal
                 </div>
               </div>
@@ -332,7 +332,7 @@ export function RunningTrackerView() {
               placeholder="Session notes..."
             />
 
-            <div className="flex items-start gap-1.5 text-[11px] text-[#949494]">
+            <div className="flex items-start gap-1.5 text-[11px] text-[var(--muted-foreground)]">
               <Info className="h-3.5 w-3.5 shrink-0 mt-0.5" />
               <span>
                 Calorie burn is an approximate body-weight &amp; distance estimate.
@@ -347,12 +347,12 @@ export function RunningTrackerView() {
         </div>
 
         <div className="xl:col-span-7 space-y-8">
-          <div className="border border-[#282828] rounded-2xl p-6 bg-[#181818]">
-            <h2 className="font-display text-xl font-bold uppercase text-[#F5F5F5] mb-4">
+          <div className="border border-[var(--border-subtle)] rounded-2xl p-6 bg-[var(--surface)]">
+            <h2 className="font-display text-xl font-bold uppercase text-[var(--foreground)] mb-4">
               Distance Trend (km)
             </h2>
             {chartData.length === 0 ? (
-              <div className="h-52 flex items-center justify-center text-xs text-[#949494]">
+              <div className="h-52 flex items-center justify-center text-xs text-[var(--muted-foreground)]">
                 Log your first run to see your chart.
               </div>
             ) : (
@@ -374,19 +374,19 @@ export function RunningTrackerView() {
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#181818',
+                        backgroundColor: 'var(--surface)',
                         border: '1px solid #2C2C2C',
                         borderRadius: 12,
                         fontSize: 12,
-                        color: '#F5F5F5',
+                        color: 'var(--foreground)',
                       }}
                     />
                     <Area
                       type="monotone"
                       dataKey="distance"
-                      stroke="#93FC04"
+                      stroke="var(--accent-brand)"
                       strokeWidth={2.5}
-                      fill="#93FC04"
+                      fill="var(--accent-brand)"
                       fillOpacity={0.16}
                     />
                   </AreaChart>
@@ -396,10 +396,10 @@ export function RunningTrackerView() {
           </div>
 
           <div className="space-y-4">
-            <h2 className="font-display text-xl font-bold uppercase text-[#F5F5F5]">
+            <h2 className="font-display text-xl font-bold uppercase text-[var(--foreground)]">
               Running History ({state.runningSessions.length})
             </h2>
-            <div className="divide-y divide-[#282828] border-t border-[#282828]">
+            <div className="divide-y divide-[#282828] border-t border-[var(--border-subtle)]">
               {state.runningSessions
                 .slice()
                 .sort((a, b) => b.date.localeCompare(a.date))
@@ -410,8 +410,8 @@ export function RunningTrackerView() {
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <Activity className="h-4 w-4 text-[#93FC04]" />
-                        <span className="text-sm font-bold text-[#F5F5F5]">
+                        <Activity className="h-4 w-4 text-[var(--accent-brand)]" />
+                        <span className="text-sm font-bold text-[var(--foreground)]">
                           {r.distanceKm} km · {r.durationMinutes} min
                         </span>
                         <Badge variant="muted" className="capitalize">
@@ -423,14 +423,14 @@ export function RunningTrackerView() {
                           </Badge>
                         )}
                       </div>
-                      <div className="text-xs text-[#949494]">
+                      <div className="text-xs text-[var(--muted-foreground)]">
                         {r.date} · Pace {formatPace(r.paceMinPerKm)} · {r.speedKmh}{' '}
                         km/h · ~{r.estimatedCaloriesBurned} kcal
                       </div>
                     </div>
                     <button
                       onClick={() => void deleteRunningSession(r.id)}
-                      className="p-1.5 text-[#949494] hover:text-rose-600 cursor-pointer"
+                      className="p-1.5 text-[var(--muted-foreground)] hover:text-rose-600 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

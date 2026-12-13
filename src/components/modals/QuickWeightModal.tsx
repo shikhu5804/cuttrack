@@ -62,7 +62,7 @@ export function QuickWeightModal({
     >
       <form onSubmit={handleSave} className="space-y-4">
         <div>
-          <label className="block text-xs text-[#949494] mb-1.5">
+          <label className="block text-xs text-[var(--muted-foreground)] mb-1.5">
             Body Weight ({unit})
           </label>
           <Input
@@ -77,7 +77,7 @@ export function QuickWeightModal({
         </div>
 
         <div className="space-y-2">
-          <div className="text-xs font-medium text-[#F5F5F5]">
+          <div className="text-xs font-medium text-[var(--foreground)]">
             Optional Body Measurements (cm)
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -120,7 +120,7 @@ export function QuickWeightModal({
         </div>
 
         <div>
-          <label className="block text-xs text-[#949494] mb-1.5">
+          <label className="block text-xs text-[var(--muted-foreground)] mb-1.5">
             Note (optional)
           </label>
           <Input

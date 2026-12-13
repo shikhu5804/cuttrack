@@ -90,7 +90,7 @@ export function MealLoggerModal({
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div className="w-52">
-              <label className="block text-xs text-[#949494] mb-1">
+              <label className="block text-xs text-[var(--muted-foreground)] mb-1">
                 Meal Section
               </label>
               <Select
@@ -123,10 +123,10 @@ export function MealLoggerModal({
           />
 
           {draftItems.length > 0 && (
-            <div className="space-y-2 border-t border-[#282828] pt-3">
-              <div className="flex items-center justify-between text-xs font-semibold text-[#F5F5F5]">
+            <div className="space-y-2 border-t border-[var(--border-subtle)] pt-3">
+              <div className="flex items-center justify-between text-xs font-semibold text-[var(--foreground)]">
                 <span>Selected Items ({draftItems.length})</span>
-                <span className="text-[#93FC04]">
+                <span className="text-[var(--accent-brand)]">
                   {totals.calories} kcal · P {totals.protein}g · C {totals.carbs}g ·
                   F {totals.fat}g
                 </span>
@@ -135,10 +135,10 @@ export function MealLoggerModal({
                 {draftItems.map((it) => (
                   <div
                     key={it.id}
-                    className="rounded-xl bg-[#161616] border border-[#282828] px-3 py-2 flex items-center justify-between gap-2 text-xs"
+                    className="rounded-xl bg-[var(--surface-muted)] border border-[var(--border-subtle)] px-3 py-2 flex items-center justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0 flex items-center gap-2">
-                      <span className="font-medium text-[#F5F5F5] truncate">
+                      <span className="font-medium text-[var(--foreground)] truncate">
                         {it.name}
                       </span>
                       {it.isEstimated && <Badge variant="muted">Est.</Badge>}
@@ -158,10 +158,10 @@ export function MealLoggerModal({
                             )
                           );
                         }}
-                        className="w-14 rounded-lg bg-[#181818] border border-[#282828] px-1.5 py-0.5 text-right"
+                        className="w-14 rounded-lg bg-[var(--surface)] border border-[var(--border-subtle)] px-1.5 py-0.5 text-right"
                       />
-                      <span className="text-[#949494] w-10">{it.unit}</span>
-                      <span className="font-semibold text-[#93FC04] w-14 text-right">
+                      <span className="text-[var(--muted-foreground)] w-10">{it.unit}</span>
+                      <span className="font-semibold text-[var(--accent-brand)] w-14 text-right">
                         {it.calories} kcal
                       </span>
                       <button
@@ -171,7 +171,7 @@ export function MealLoggerModal({
                             prev.filter((x) => x.id !== it.id)
                           )
                         }
-                        className="text-[#949494] hover:text-rose-600 cursor-pointer"
+                        className="text-[var(--muted-foreground)] hover:text-rose-600 cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -182,13 +182,13 @@ export function MealLoggerModal({
             </div>
           )}
 
-          <div className="flex items-center justify-between pt-2 border-t border-[#282828]">
-            <label className="inline-flex items-center gap-2 text-xs text-[#949494] cursor-pointer">
+          <div className="flex items-center justify-between pt-2 border-t border-[var(--border-subtle)]">
+            <label className="inline-flex items-center gap-2 text-xs text-[var(--muted-foreground)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={saveToFavorites}
                 onChange={(e) => setSaveToFavorites(e.target.checked)}
-                className="accent-[#93FC04]"
+                className="accent-[var(--accent-brand)]"
               />
               Save as Favourite Meal
             </label>

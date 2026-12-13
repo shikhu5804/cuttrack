@@ -128,27 +128,27 @@ export function AnalyticsView() {
   const levelInfo = computeLevelFromXP(state.gamification.xp);
 
   const tooltipStyle = {
-    backgroundColor: '#181818',
+    backgroundColor: 'var(--surface)',
     border: '1px solid #2C2C2C',
     borderRadius: 12,
     fontSize: 12,
-    color: '#F5F5F5',
+    color: 'var(--foreground)',
     boxShadow: 'none',
   };
 
   return (
     <div className="space-y-10">
       {/* Editorial Hero */}
-      <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#282828] pb-8">
+      <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[var(--border-subtle)] pb-8">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#949494]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
             Performance &amp; Weight Trends
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase leading-[0.94] text-[#F5F5F5] mt-2">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase leading-[0.94] text-[var(--foreground)] mt-2">
             PROGRESS YOU{' '}
-            <span className="text-[#93FC04]">CAN SEE.</span>
+            <span className="text-[var(--accent-brand)]">CAN SEE.</span>
           </h1>
-          <p className="text-sm text-[#949494] mt-3">
+          <p className="text-sm text-[var(--muted-foreground)] mt-3">
             {formatWeight(latestWeightKg, unit)} current ·{' '}
             {formatWeight(profile.targetWeightKg, unit)} target · {levelInfo.level} (
             {state.gamification.xp} XP)
@@ -165,7 +165,7 @@ export function AnalyticsView() {
             Log Weight
           </Button>
 
-          <div className="inline-flex items-center rounded-full border border-[#282828] bg-[#181818] p-1">
+          <div className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] p-1">
             {(
               [
                 { id: '7d', label: '7D' },
@@ -180,8 +180,8 @@ export function AnalyticsView() {
                 onClick={() => setRange(f.id)}
                 className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer transition ${
                   range === f.id
-                    ? 'bg-[#93FC04] text-[#111111]'
-                    : 'text-[#949494] hover:text-[#F5F5F5]'
+                    ? 'bg-[#111111] text-[#FFFFFF]'
+                    : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                 }`}
               >
                 {f.label}
@@ -192,41 +192,41 @@ export function AnalyticsView() {
       </section>
 
       {/* Weight & Consistency Metric Strip */}
-      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 border-b border-[#282828] pb-8">
+      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 border-b border-[var(--border-subtle)] pb-8">
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             Current
           </div>
-          <div className="font-display text-3xl font-bold text-[#F5F5F5] mt-1">
+          <div className="font-display text-3xl font-bold text-[var(--foreground)] mt-1">
             {formatWeight(latestWeightKg, unit)}
           </div>
         </div>
 
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             Starting
           </div>
-          <div className="font-display text-3xl font-bold text-[#F5F5F5] mt-1">
+          <div className="font-display text-3xl font-bold text-[var(--foreground)] mt-1">
             {formatWeight(startingWeightKg, unit)}
           </div>
         </div>
 
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             Target
           </div>
-          <div className="font-display text-3xl font-bold text-[#93FC04] mt-1">
+          <div className="font-display text-3xl font-bold text-[var(--accent-brand)] mt-1">
             {formatWeight(profile.targetWeightKg, unit)}
           </div>
         </div>
 
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             Total Change
           </div>
           <div
             className={`font-display text-3xl font-bold mt-1 ${
-              totalDeltaKg <= 0 ? 'text-[#93FC04]' : 'text-[#F5F5F5]'
+              totalDeltaKg <= 0 ? 'text-[var(--accent-brand)]' : 'text-[var(--foreground)]'
             }`}
           >
             {totalDeltaKg > 0 ? '+' : ''}
@@ -235,22 +235,22 @@ export function AnalyticsView() {
         </div>
 
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             7D Avg Intake
           </div>
-          <div className="font-display text-3xl font-bold text-[#F5F5F5] mt-1">
+          <div className="font-display text-3xl font-bold text-[var(--foreground)] mt-1">
             {weeklyAvgCalories > 0 ? `${weeklyAvgCalories}` : '—'}
             {weeklyAvgCalories > 0 && (
-              <span className="text-sm font-normal text-[#949494] ml-1">kcal</span>
+              <span className="text-sm font-normal text-[var(--muted-foreground)] ml-1">kcal</span>
             )}
           </div>
         </div>
 
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             Weekly Adherence
           </div>
-          <div className="font-display text-3xl font-bold text-[#93FC04] mt-1">
+          <div className="font-display text-3xl font-bold text-[var(--accent-brand)] mt-1">
             {weeklyConsistencyPct}%
           </div>
         </div>
@@ -258,24 +258,24 @@ export function AnalyticsView() {
 
       {/* Minimal Editorial Charts */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        <div className="border border-[#282828] rounded-2xl p-6 bg-[#181818]">
+        <div className="border border-[var(--border-subtle)] rounded-2xl p-6 bg-[var(--surface)]">
           <div className="flex items-baseline justify-between mb-5">
             <div>
-              <h2 className="font-display text-xl font-bold uppercase text-[#F5F5F5]">
+              <h2 className="font-display text-xl font-bold uppercase text-[var(--foreground)]">
                 Weight Progress
               </h2>
-              <p className="text-xs text-[#949494] mt-0.5">
+              <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
                 {Math.abs(toDisplayWeightValue(remainingKg, unit))} {unit} remaining to
                 goal
               </p>
             </div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#93FC04]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-brand)]">
               {unit}
             </span>
           </div>
           <div className="h-56 w-full">
             {weightChartData.length === 0 ? (
-              <div className="h-full flex items-center justify-center text-xs text-[#949494]">
+              <div className="h-full flex items-center justify-center text-xs text-[var(--muted-foreground)]">
                 Log weight entries to view trend curve
               </div>
             ) : (
@@ -299,9 +299,9 @@ export function AnalyticsView() {
                     type="monotone"
                     dataKey="weight"
                     name={`Weight (${unit})`}
-                    stroke="#F5F5F5"
+                    stroke="var(--foreground)"
                     strokeWidth={2.5}
-                    dot={{ r: 3.5, fill: '#93FC04', stroke: '#111111', strokeWidth: 1.5 }}
+                    dot={{ r: 3.5, fill: 'var(--accent-brand)', stroke: 'var(--foreground)', strokeWidth: 1.5 }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -309,17 +309,17 @@ export function AnalyticsView() {
           </div>
         </div>
 
-        <div className="border border-[#282828] rounded-2xl p-6 bg-[#181818]">
+        <div className="border border-[var(--border-subtle)] rounded-2xl p-6 bg-[var(--surface)]">
           <div className="flex items-baseline justify-between mb-5">
             <div>
-              <h2 className="font-display text-xl font-bold uppercase text-[#F5F5F5]">
+              <h2 className="font-display text-xl font-bold uppercase text-[var(--foreground)]">
                 Calorie Trends
               </h2>
-              <p className="text-xs text-[#949494] mt-0.5">
+              <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
                 Daily food intake vs exercise burn
               </p>
             </div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#949494]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
               kcal
             </span>
           </div>
@@ -342,13 +342,13 @@ export function AnalyticsView() {
                 <Bar
                   dataKey="calories"
                   name="Intake (kcal)"
-                  fill="#F5F5F5"
+                  fill="var(--foreground)"
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
                   dataKey="burned"
                   name="Burned (kcal)"
-                  fill="#93FC04"
+                  fill="var(--accent-brand)"
                   radius={[4, 4, 0, 0]}
                 />
               </BarChart>
@@ -356,17 +356,17 @@ export function AnalyticsView() {
           </div>
         </div>
 
-        <div className="border border-[#282828] rounded-2xl p-6 bg-[#181818]">
+        <div className="border border-[var(--border-subtle)] rounded-2xl p-6 bg-[var(--surface)]">
           <div className="flex items-baseline justify-between mb-5">
             <div>
-              <h2 className="font-display text-xl font-bold uppercase text-[#F5F5F5]">
+              <h2 className="font-display text-xl font-bold uppercase text-[var(--foreground)]">
                 Protein Intake
               </h2>
-              <p className="text-xs text-[#949494] mt-0.5">
+              <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
                 Target: {targets.proteinGrams}g daily
               </p>
             </div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#93FC04]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-brand)]">
               grams
             </span>
           </div>
@@ -390,9 +390,9 @@ export function AnalyticsView() {
                   type="monotone"
                   dataKey="protein"
                   name="Protein (g)"
-                  stroke="#93FC04"
+                  stroke="var(--accent-brand)"
                   strokeWidth={2}
-                  fill="#93FC04"
+                  fill="var(--accent-brand)"
                   fillOpacity={0.16}
                 />
               </AreaChart>
@@ -400,17 +400,17 @@ export function AnalyticsView() {
           </div>
         </div>
 
-        <div className="border border-[#282828] rounded-2xl p-6 bg-[#181818]">
+        <div className="border border-[var(--border-subtle)] rounded-2xl p-6 bg-[var(--surface)]">
           <div className="flex items-baseline justify-between mb-5">
             <div>
-              <h2 className="font-display text-xl font-bold uppercase text-[#F5F5F5]">
+              <h2 className="font-display text-xl font-bold uppercase text-[var(--foreground)]">
                 Workout &amp; Running Output
               </h2>
-              <p className="text-xs text-[#949494] mt-0.5">
+              <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
                 Daily adherence (%) and running distance (km)
               </p>
             </div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#949494]">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
               % / km
             </span>
           </div>
@@ -433,13 +433,13 @@ export function AnalyticsView() {
                 <Bar
                   dataKey="goalPct"
                   name="Goal Score (%)"
-                  fill="#93FC04"
+                  fill="var(--accent-brand)"
                   radius={[4, 4, 0, 0]}
                 />
                 <Bar
                   dataKey="runKm"
                   name="Run Distance (km)"
-                  fill="#F5F5F5"
+                  fill="var(--foreground)"
                   radius={[4, 4, 0, 0]}
                 />
               </BarChart>
@@ -449,18 +449,18 @@ export function AnalyticsView() {
       </section>
 
       {/* Local Data Insights */}
-      <section className="border-t border-[#282828] pt-8 space-y-4">
+      <section className="border-t border-[var(--border-subtle)] pt-8 space-y-4">
         <div className="flex items-baseline justify-between">
-          <h2 className="font-display text-2xl font-bold uppercase text-[#F5F5F5]">
+          <h2 className="font-display text-2xl font-bold uppercase text-[var(--foreground)]">
             Training &amp; Nutrition Notes
           </h2>
-          <span className="text-xs text-[#949494]">Computed locally from logs</span>
+          <span className="text-xs text-[var(--muted-foreground)]">Computed locally from logs</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {insights.map((ins, i) => (
             <div
               key={i}
-              className="border-l-2 border-[#93FC04] pl-4 py-1 text-sm text-[#F5F5F5] leading-relaxed"
+              className="border-l-2 border-[#111111] pl-4 py-1 text-sm text-[var(--foreground)] leading-relaxed"
             >
               {ins}
             </div>
@@ -469,12 +469,12 @@ export function AnalyticsView() {
       </section>
 
       {/* Milestones & Streaks */}
-      <section className="border-t border-[#282828] pt-8 space-y-5">
+      <section className="border-t border-[var(--border-subtle)] pt-8 space-y-5">
         <div className="flex items-baseline justify-between">
-          <h2 className="font-display text-2xl font-bold uppercase text-[#F5F5F5]">
+          <h2 className="font-display text-2xl font-bold uppercase text-[var(--foreground)]">
             Milestones
           </h2>
-          <span className="text-xs font-semibold text-[#949494]">
+          <span className="text-xs font-semibold text-[var(--muted-foreground)]">
             Longest Streak: {state.gamification.longestStreak}d ·{' '}
             {state.gamification.badges.filter((b) => b.unlockedAt).length}/
             {state.gamification.badges.length} Unlocked
@@ -487,24 +487,24 @@ export function AnalyticsView() {
               key={b.id}
               className={`rounded-2xl border p-4 transition ${
                 b.unlockedAt
-                  ? 'border-[#93FC04] bg-[#93FC04]/10'
-                  : 'border-[#282828] bg-[#181818] opacity-60'
+                  ? 'border-[#111111] bg-[var(--accent-tint)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--surface)] opacity-60'
               }`}
             >
               <div className="flex items-center justify-between">
                 <Award
                   className={`h-4 w-4 ${
-                    b.unlockedAt ? 'text-[#93FC04]' : 'text-[#949494]'
+                    b.unlockedAt ? 'text-[var(--accent-brand)]' : 'text-[var(--muted-foreground)]'
                   }`}
                 />
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#93FC04]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent-brand)]">
                   +{b.xpReward} XP
                 </span>
               </div>
-              <div className="text-sm font-bold text-[#F5F5F5] mt-3">
+              <div className="text-sm font-bold text-[var(--foreground)] mt-3">
                 {b.title}
               </div>
-              <div className="text-xs text-[#949494] mt-1">{b.description}</div>
+              <div className="text-xs text-[var(--muted-foreground)] mt-1">{b.description}</div>
             </div>
           ))}
         </div>

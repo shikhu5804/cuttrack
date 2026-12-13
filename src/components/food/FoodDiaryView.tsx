@@ -142,13 +142,13 @@ export function FoodDiaryView() {
       {/* Editorial Hero */}
       <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
         <div className="space-y-2">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#949494]">
+          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
             FOOD DIARY · {formatDateDisplay(selectedDate).toUpperCase()}
           </div>
-          <h1 className="font-display text-4xl sm:text-6xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#F5F5F5]">
+          <h1 className="font-display text-4xl sm:text-6xl font-extrabold uppercase leading-[0.95] tracking-tight text-[var(--foreground)]">
             EAT SMART.
             <br />
-            STAY <span className="text-[#93FC04]">CONSISTENT.</span>
+            STAY <span className="text-[var(--accent-brand)]">CONSISTENT.</span>
           </h1>
         </div>
 
@@ -158,7 +158,7 @@ export function FoodDiaryView() {
             size="sm"
             onClick={() => setCustomFoodOpen(true)}
           >
-            <Plus className="h-3.5 w-3.5 text-[#93FC04]" />
+            <Plus className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
             Add Custom Food
           </Button>
           <Button
@@ -174,7 +174,7 @@ export function FoodDiaryView() {
           </Button>
           <Link href="/food/micronutrients">
             <Button variant="secondary" size="sm">
-              <Pill className="h-3.5 w-3.5 text-[#93FC04]" />
+              <Pill className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
               Micronutrients
             </Button>
           </Link>
@@ -182,11 +182,11 @@ export function FoodDiaryView() {
       </section>
 
       {/* Prominent Instant Food Search Section */}
-      <section className="rounded-2xl border border-[#282828] bg-[#181818] p-5 sm:p-6 space-y-5">
+      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             ADD TO{' '}
-            <span className="text-[#93FC04]">
+            <span className="text-[var(--accent-brand)]">
               {MEAL_CATEGORY_LABELS[activeCategory].toUpperCase()}
             </span>
           </div>
@@ -198,8 +198,8 @@ export function FoodDiaryView() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
                   activeCategory === cat
-                    ? 'bg-[#93FC04] text-[#111111]'
-                    : 'bg-[#1F1F1F] text-[#949494] hover:text-[#F5F5F5]'
+                    ? 'bg-[#111111] text-[#FFFFFF]'
+                    : 'bg-[var(--surface-hover)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                 }`}
               >
                 {MEAL_CATEGORY_LABELS[cat]}
@@ -215,8 +215,8 @@ export function FoodDiaryView() {
         />
 
         {recentFoods.length > 0 && (
-          <div className="pt-3 border-t border-[#282828] space-y-2">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#949494]">
+          <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
               Recently Added
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -230,9 +230,9 @@ export function FoodDiaryView() {
                       activeCategory
                     )
                   }
-                  className="inline-flex items-center gap-1 rounded-full border border-[#282828] bg-[#181818] px-3 py-1 text-xs text-[#F5F5F5] hover:border-[#93FC04] transition cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1 text-xs text-[var(--foreground)] hover:border-[var(--accent-brand)] transition cursor-pointer"
                 >
-                  <Plus className="h-3 w-3 text-[#93FC04]" />
+                  <Plus className="h-3 w-3 text-[var(--accent-brand)]" />
                   {tpl.name} · {tpl.calories} kcal
                 </button>
               ))}
@@ -244,21 +244,21 @@ export function FoodDiaryView() {
       {/* Saved Favourite Meals */}
       {state.savedFoods.length > 0 && (
         <section className="space-y-3">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#949494]">
-            <Bookmark className="h-3.5 w-3.5 text-[#93FC04]" />
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
+            <Bookmark className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
             Favourite Meals
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {state.savedFoods.map((sf) => (
               <div
                 key={sf.id}
-                className="rounded-xl border border-[#282828] bg-[#181818] px-4 py-3 flex items-center justify-between gap-2"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-4 py-3 flex items-center justify-between gap-2"
               >
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold text-[#F5F5F5] truncate">
+                  <div className="text-xs font-semibold text-[var(--foreground)] truncate">
                     {sf.name}
                   </div>
-                  <div className="text-[11px] text-[#949494] mt-0.5">
+                  <div className="text-[11px] text-[var(--muted-foreground)] mt-0.5">
                     {sf.totalCalories} kcal · P {sf.totalProtein}g · C{' '}
                     {sf.totalCarbs}g · F {sf.totalFat}g
                   </div>
@@ -283,7 +283,7 @@ export function FoodDiaryView() {
                   </Button>
                   <button
                     onClick={() => void deleteSavedFood(sf.id)}
-                    className="p-1 text-[#949494] hover:text-rose-600 cursor-pointer"
+                    className="p-1 text-[var(--muted-foreground)] hover:text-rose-600 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -295,7 +295,7 @@ export function FoodDiaryView() {
       )}
 
       {/* Open Editorial Meal Sections */}
-      <section className="divide-y divide-[#282828] border-t border-[#282828]">
+      <section className="divide-y divide-[#282828] border-t border-[var(--border-subtle)]">
         {MEAL_SECTIONS.map((cat) => {
           const mealsInCat = dayMeals.filter((m) => m.mealType === cat);
           const allItems = mealsInCat.flatMap((m) =>
@@ -313,11 +313,11 @@ export function FoodDiaryView() {
             <div key={cat} className="py-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-baseline gap-3">
-                  <h2 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-[#F5F5F5]">
+                  <h2 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-[var(--foreground)]">
                     {MEAL_CATEGORY_LABELS[cat]}
                   </h2>
                   {catCalories > 0 && (
-                    <span className="text-xs font-semibold text-[#93FC04]">
+                    <span className="text-xs font-semibold text-[var(--accent-brand)]">
                       {catCalories} kcal · {catProtein}g protein
                     </span>
                   )}
@@ -400,14 +400,14 @@ export function FoodDiaryView() {
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
-                              <span className="text-sm font-medium text-[#F5F5F5]">
+                              <span className="text-sm font-medium text-[var(--foreground)]">
                                 {item.name}
                               </span>
                               {item.isEstimated && (
                                 <Badge variant="muted">Est.</Badge>
                               )}
                             </div>
-                            <div className="text-xs text-[#949494] mt-0.5">
+                            <div className="text-xs text-[var(--muted-foreground)] mt-0.5">
                               P {item.protein}g · C {item.carbs}g · F {item.fat}g
                             </div>
                           </div>
@@ -430,12 +430,12 @@ export function FoodDiaryView() {
                                 );
                                 void updateMeal(mealId, { items: nextItems });
                               }}
-                              className="w-14 rounded-lg bg-[#181818] border border-[#282828] px-2 py-1 text-right text-xs font-medium text-[#F5F5F5]"
+                              className="w-14 rounded-lg bg-[var(--surface)] border border-[var(--border-subtle)] px-2 py-1 text-right text-xs font-medium text-[var(--foreground)]"
                             />
-                            <span className="text-xs text-[#949494] w-11">
+                            <span className="text-xs text-[var(--muted-foreground)] w-11">
                               {item.unit}
                             </span>
-                            <span className="text-xs font-bold text-[#F5F5F5] w-16 text-right">
+                            <span className="text-xs font-bold text-[var(--foreground)] w-16 text-right">
                               {item.calories} kcal
                             </span>
                             <button
@@ -443,7 +443,7 @@ export function FoodDiaryView() {
                               onClick={() =>
                                 setExpandedItemId(isExpanded ? null : item.id)
                               }
-                              className="p-1 text-[#949494] hover:text-[#F5F5F5] cursor-pointer"
+                              className="p-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
                               title="Expand micronutrients"
                             >
                               {isExpanded ? (
@@ -457,7 +457,7 @@ export function FoodDiaryView() {
                               onClick={() =>
                                 void handleDeleteFoodItem(mealId, item.id)
                               }
-                              className="p-1 text-[#949494] hover:text-rose-600 cursor-pointer"
+                              className="p-1 text-[var(--muted-foreground)] hover:text-rose-600 cursor-pointer"
                               title="Delete item"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -466,8 +466,8 @@ export function FoodDiaryView() {
                         </div>
 
                         {isExpanded && (
-                          <div className="rounded-xl bg-[#161616] border border-[#282828] p-4 space-y-2.5">
-                            <div className="flex items-center justify-between text-[11px] text-[#949494]">
+                          <div className="rounded-xl bg-[var(--surface-muted)] border border-[var(--border-subtle)] p-4 space-y-2.5">
+                            <div className="flex items-center justify-between text-[11px] text-[var(--muted-foreground)]">
                               <span>Source: {item.dataSource}</span>
                               {item.gramsEquivalent !== undefined && (
                                 <span>Weight: {item.gramsEquivalent}g</span>
@@ -479,10 +479,10 @@ export function FoodDiaryView() {
                                 return (
                                   <div
                                     key={mk.key}
-                                    className="text-[11px] bg-[#181818] rounded-lg border border-[#282828] px-2.5 py-1.5"
+                                    className="text-[11px] bg-[var(--surface)] rounded-lg border border-[var(--border-subtle)] px-2.5 py-1.5"
                                   >
-                                    <div className="text-[#949494]">{mk.label}</div>
-                                    <div className="font-medium text-[#F5F5F5]">
+                                    <div className="text-[var(--muted-foreground)]">{mk.label}</div>
+                                    <div className="font-medium text-[var(--foreground)]">
                                       {val !== undefined
                                         ? `${val} ${mk.unit}`
                                         : 'Data unavailable'}
@@ -504,15 +504,15 @@ export function FoodDiaryView() {
       </section>
 
       {/* Daily Nutrition Totals Footer */}
-      <section className="pt-8 border-t border-[#93FC04]">
+      <section className="pt-8 border-t border-[#111111]">
         <div className="flex flex-wrap items-baseline justify-between gap-4 mb-5">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#949494]">
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
               DAILY TOTALS · {selectedDate}
             </div>
-            <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#F5F5F5] mt-1">
+            <div className="font-display text-3xl sm:text-4xl font-extrabold text-[var(--foreground)] mt-1">
               {summary.caloriesConsumed.toLocaleString()}{' '}
-              <span className="text-[#949494] font-semibold text-xl">
+              <span className="text-[var(--muted-foreground)] font-semibold text-xl">
                 / {targets.dailyCalorieTarget.toLocaleString()} KCAL
               </span>
             </div>
@@ -526,35 +526,35 @@ export function FoodDiaryView() {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
           <div>
-            <div className="text-xs text-[#949494]">Protein</div>
-            <div className="font-display text-2xl font-bold text-[#93FC04]">
+            <div className="text-xs text-[var(--muted-foreground)]">Protein</div>
+            <div className="font-display text-2xl font-bold text-[var(--accent-brand)]">
               {summary.proteinConsumed}g{' '}
-              <span className="text-xs font-normal text-[#949494]">
+              <span className="text-xs font-normal text-[var(--muted-foreground)]">
                 / {targets.proteinGrams}g
               </span>
             </div>
           </div>
           <div>
-            <div className="text-xs text-[#949494]">Carbs</div>
-            <div className="font-display text-2xl font-bold text-[#F5F5F5]">
+            <div className="text-xs text-[var(--muted-foreground)]">Carbs</div>
+            <div className="font-display text-2xl font-bold text-[var(--foreground)]">
               {summary.carbsConsumed}g{' '}
-              <span className="text-xs font-normal text-[#949494]">
+              <span className="text-xs font-normal text-[var(--muted-foreground)]">
                 / {targets.carbsGrams}g
               </span>
             </div>
           </div>
           <div>
-            <div className="text-xs text-[#949494]">Fat</div>
-            <div className="font-display text-2xl font-bold text-[#F5F5F5]">
+            <div className="text-xs text-[var(--muted-foreground)]">Fat</div>
+            <div className="font-display text-2xl font-bold text-[var(--foreground)]">
               {summary.fatConsumed}g{' '}
-              <span className="text-xs font-normal text-[#949494]">
+              <span className="text-xs font-normal text-[var(--muted-foreground)]">
                 / {targets.fatGrams}g
               </span>
             </div>
           </div>
           <div>
-            <div className="text-xs text-[#949494]">Fiber</div>
-            <div className="font-display text-2xl font-bold text-[#F5F5F5]">
+            <div className="text-xs text-[var(--muted-foreground)]">Fiber</div>
+            <div className="font-display text-2xl font-bold text-[var(--foreground)]">
               {summary.micronutrients.fiber !== undefined
                 ? `${summary.micronutrients.fiber}g`
                 : 'Data unavailable'}
@@ -576,7 +576,7 @@ export function FoodDiaryView() {
       >
         <div className="space-y-3">
           {previousUniqueMeals.length === 0 ? (
-            <div className="text-xs text-[#949494] py-4 text-center">
+            <div className="text-xs text-[var(--muted-foreground)] py-4 text-center">
               No previous meals available to copy yet.
             </div>
           ) : (
@@ -587,10 +587,10 @@ export function FoodDiaryView() {
                   className="py-3 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[#F5F5F5] truncate">
+                    <div className="text-xs font-semibold text-[var(--foreground)] truncate">
                       {m.title} ({MEAL_CATEGORY_LABELS[m.mealType]})
                     </div>
-                    <div className="text-[11px] text-[#949494]">
+                    <div className="text-[11px] text-[var(--muted-foreground)]">
                       {m.date} · {m.totalCalories} kcal · P {m.totalProtein}g
                     </div>
                   </div>

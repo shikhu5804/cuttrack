@@ -384,28 +384,28 @@ export function WorkoutTrackerView() {
       {/* Editorial Hero */}
       <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
         <div className="space-y-2">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[#949494]">
+          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
             TRAINING · {formatDateDisplay(selectedDate).toUpperCase()}
           </div>
-          <h1 className="font-display text-4xl sm:text-6xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#F5F5F5]">
+          <h1 className="font-display text-4xl sm:text-6xl font-extrabold uppercase leading-[0.95] tracking-tight text-[var(--foreground)]">
             TRAIN HARD.
             <br />
-            RECOVER <span className="text-[#93FC04]">SMART.</span>
+            RECOVER <span className="text-[var(--accent-brand)]">SMART.</span>
           </h1>
-          <p className="text-sm text-[#949494]">
+          <p className="text-sm text-[var(--muted-foreground)]">
             Your training. Your consistency. Your results.
           </p>
         </div>
 
         {/* Clean GYM / RUNNING / STEPS Switcher */}
-        <div className="flex items-center border-b border-[#282828] gap-6">
+        <div className="flex items-center border-b border-[var(--border-subtle)] gap-6">
           <button
             type="button"
             onClick={() => setSection('gym')}
             className={`pb-2.5 text-xs font-bold uppercase tracking-[0.16em] border-b-2 transition cursor-pointer ${
               section === 'gym'
-                ? 'border-[#93FC04] text-[#F5F5F5]'
-                : 'border-transparent text-[#949494] hover:text-[#F5F5F5]'
+                ? 'border-[#111111] text-[var(--foreground)]'
+                : 'border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
             }`}
           >
             GYM
@@ -415,8 +415,8 @@ export function WorkoutTrackerView() {
             onClick={() => setSection('running')}
             className={`pb-2.5 text-xs font-bold uppercase tracking-[0.16em] border-b-2 transition cursor-pointer ${
               section === 'running'
-                ? 'border-[#93FC04] text-[#F5F5F5]'
-                : 'border-transparent text-[#949494] hover:text-[#F5F5F5]'
+                ? 'border-[#111111] text-[var(--foreground)]'
+                : 'border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
             }`}
           >
             RUNNING
@@ -426,8 +426,8 @@ export function WorkoutTrackerView() {
             onClick={() => setSection('steps')}
             className={`pb-2.5 text-xs font-bold uppercase tracking-[0.16em] border-b-2 transition cursor-pointer ${
               section === 'steps'
-                ? 'border-[#93FC04] text-[#F5F5F5]'
-                : 'border-transparent text-[#949494] hover:text-[#F5F5F5]'
+                ? 'border-[#111111] text-[var(--foreground)]'
+                : 'border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
             }`}
           >
             STEPS / WALKING
@@ -442,18 +442,18 @@ export function WorkoutTrackerView() {
           onClick={() => setSection('gym')}
           className={`text-left rounded-xl border p-4 transition cursor-pointer ${
             section === 'gym'
-              ? 'border-[#93FC04] bg-[#181818]'
-              : 'border-[#282828] bg-[#141414] hover:border-[#3A3A3A]'
+              ? 'border-[#111111] bg-[var(--surface)]'
+              : 'border-[var(--border-subtle)] bg-[var(--surface)] hover:border-[var(--border-strong)]'
           }`}
         >
-          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             <span>1. Gym</span>
-            <Dumbbell className="h-3.5 w-3.5 text-[#93FC04]" />
+            <Dumbbell className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
           </div>
-          <div className="font-display text-2xl font-bold text-[#F5F5F5] mt-1.5">
+          <div className="font-display text-2xl font-bold text-[var(--foreground)] mt-1.5">
             {dayWorkouts.length > 0 ? `${dayGymMinutes} min` : 'No session'}
           </div>
-          <div className="text-xs text-[#93FC04] mt-0.5">
+          <div className="text-xs text-[var(--accent-brand)] mt-0.5">
             ~{dailySummary.workoutCaloriesBurned} kcal burned (est.)
           </div>
         </button>
@@ -463,20 +463,20 @@ export function WorkoutTrackerView() {
           onClick={() => setSection('running')}
           className={`text-left rounded-xl border p-4 transition cursor-pointer ${
             section === 'running'
-              ? 'border-[#93FC04] bg-[#181818]'
-              : 'border-[#282828] bg-[#141414] hover:border-[#3A3A3A]'
+              ? 'border-[#111111] bg-[var(--surface)]'
+              : 'border-[var(--border-subtle)] bg-[var(--surface)] hover:border-[var(--border-strong)]'
           }`}
         >
-          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             <span>2. Running</span>
-            <Activity className="h-3.5 w-3.5 text-[#93FC04]" />
+            <Activity className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
           </div>
-          <div className="font-display text-2xl font-bold text-[#F5F5F5] mt-1.5">
+          <div className="font-display text-2xl font-bold text-[var(--foreground)] mt-1.5">
             {dayRuns.length > 0
               ? `${dailySummary.runningDistanceKm} km · ${dayRunMinutes} min`
               : 'No run logged'}
           </div>
-          <div className="text-xs text-[#93FC04] mt-0.5">
+          <div className="text-xs text-[var(--accent-brand)] mt-0.5">
             ~{dailySummary.runningCaloriesBurned} kcal burned (est.)
           </div>
         </button>
@@ -486,18 +486,18 @@ export function WorkoutTrackerView() {
           onClick={() => setSection('steps')}
           className={`text-left rounded-xl border p-4 transition cursor-pointer ${
             section === 'steps'
-              ? 'border-[#93FC04] bg-[#181818]'
-              : 'border-[#282828] bg-[#141414] hover:border-[#3A3A3A]'
+              ? 'border-[#111111] bg-[var(--surface)]'
+              : 'border-[var(--border-subtle)] bg-[var(--surface)] hover:border-[var(--border-strong)]'
           }`}
         >
-          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[#949494]">
+          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             <span>3. Steps / Walking</span>
-            <Footprints className="h-3.5 w-3.5 text-[#93FC04]" />
+            <Footprints className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
           </div>
-          <div className="font-display text-2xl font-bold text-[#F5F5F5] mt-1.5">
+          <div className="font-display text-2xl font-bold text-[var(--foreground)] mt-1.5">
             {dailySummary.stepsCount.toLocaleString()} steps
           </div>
-          <div className="text-xs text-[#93FC04] mt-0.5">
+          <div className="text-xs text-[var(--accent-brand)] mt-0.5">
             ~{dailySummary.stepCaloriesBurned} kcal burned (est.)
           </div>
         </button>
@@ -509,31 +509,31 @@ export function WorkoutTrackerView() {
           {!workoutActive ? (
             <>
               {/* Clean Workout Overview First */}
-              <div className="rounded-2xl border border-[#282828] bg-[#181818] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#93FC04]">
+                  <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-brand)]">
                     TODAY&apos;S FOCUS
                   </div>
-                  <div className="font-display text-3xl sm:text-4xl font-extrabold uppercase text-[#F5F5F5]">
+                  <div className="font-display text-3xl sm:text-4xl font-extrabold uppercase text-[var(--foreground)]">
                     {todaySplit?.focus || 'STRENGTH SESSION'}
                   </div>
-                  <div className="text-xs text-[#949494] flex flex-wrap gap-4 pt-1">
+                  <div className="text-xs text-[var(--muted-foreground)] flex flex-wrap gap-4 pt-1">
                     <span>
-                      <strong className="text-[#F5F5F5]">
+                      <strong className="text-[var(--foreground)]">
                         {workoutsThisWeek}
                       </strong>{' '}
                       workouts this week
                     </span>
                     <span>·</span>
                     <span>
-                      <strong className="text-[#F5F5F5]">
+                      <strong className="text-[var(--foreground)]">
                         {state.workouts.length}
                       </strong>{' '}
                       total sessions
                     </span>
                     <span>·</span>
                     <span>
-                      <strong className="text-[#F5F5F5]">
+                      <strong className="text-[var(--foreground)]">
                         {totalWorkoutMinutes}
                       </strong>{' '}
                       total minutes
@@ -560,17 +560,17 @@ export function WorkoutTrackerView() {
 
               {/* Recent Gym History */}
               <div className="space-y-4">
-                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#949494]">
+                <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
                   WORKOUT HISTORY
                 </div>
 
                 {state.workouts.length === 0 ? (
-                  <p className="text-sm text-[#949494]">
+                  <p className="text-sm text-[var(--muted-foreground)]">
                     No workouts logged yet. Click &ldquo;Start Workout&rdquo; when
                     ready.
                   </p>
                 ) : (
-                  <div className="divide-y divide-[#282828] border-t border-[#282828]">
+                  <div className="divide-y divide-[#282828] border-t border-[var(--border-subtle)]">
                     {state.workouts
                       .slice()
                       .sort((a, b) => b.date.localeCompare(a.date))
@@ -581,15 +581,15 @@ export function WorkoutTrackerView() {
                         >
                           <div className="space-y-1">
                             <div className="flex items-center gap-2.5">
-                              <Dumbbell className="h-4 w-4 text-[#93FC04]" />
-                              <span className="font-display text-lg font-bold uppercase text-[#F5F5F5]">
+                              <Dumbbell className="h-4 w-4 text-[var(--accent-brand)]" />
+                              <span className="font-display text-lg font-bold uppercase text-[var(--foreground)]">
                                 {wo.musclesTrained?.length
                                   ? wo.musclesTrained.join(' + ')
                                   : wo.title}
                               </span>
                               <Badge variant="muted">{wo.date}</Badge>
                             </div>
-                            <div className="text-xs text-[#949494]">
+                            <div className="text-xs text-[var(--muted-foreground)]">
                               {wo.durationMinutes} min · ~
                               {wo.estimatedCaloriesBurned} kcal burned (approx.)
                               {wo.exercises.length > 0 &&
@@ -597,7 +597,7 @@ export function WorkoutTrackerView() {
                               {wo.notes ? ` · ${wo.notes}` : ''}
                             </div>
                             {wo.exercises.length > 0 && (
-                              <div className="text-xs text-[#F5F5F5] pt-1 space-y-0.5">
+                              <div className="text-xs text-[var(--foreground)] pt-1 space-y-0.5">
                                 {wo.exercises.map((ex) => (
                                   <div key={ex.id}>
                                     {ex.name}: {ex.sets.length} sets (
@@ -627,7 +627,7 @@ export function WorkoutTrackerView() {
                                 setWorkoutNotes(wo.notes || '');
                                 setWorkoutActive(true);
                               }}
-                              className="p-1.5 text-[#949494] hover:text-[#93FC04] cursor-pointer"
+                              className="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
                               title="Edit workout"
                               aria-label="Edit workout"
                             >
@@ -636,7 +636,7 @@ export function WorkoutTrackerView() {
                             <button
                               type="button"
                               onClick={() => void deleteWorkout(wo.id)}
-                              className="p-1.5 text-[#949494] hover:text-rose-600 cursor-pointer"
+                              className="p-1.5 text-[var(--muted-foreground)] hover:text-rose-600 cursor-pointer"
                               title="Delete workout"
                               aria-label="Delete workout"
                             >
@@ -651,21 +651,21 @@ export function WorkoutTrackerView() {
             </>
           ) : (
             /* Dedicated Active Workout Logging Interface */
-            <div className="rounded-2xl border border-[#282828] bg-[#181818] p-6 sm:p-8 space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#282828] pb-4">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-6 sm:p-8 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={() => setWorkoutActive(false)}
-                    className="p-2 rounded-full border border-[#282828] text-[#949494] hover:text-[#F5F5F5] cursor-pointer"
+                    className="p-2 rounded-full border border-[var(--border-subtle)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </button>
                   <div>
-                    <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#93FC04]">
+                    <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-brand)]">
                       ACTIVE SESSION · {selectedDate}
                     </div>
-                    <h2 className="font-display text-2xl font-bold uppercase text-[#F5F5F5]">
+                    <h2 className="font-display text-2xl font-bold uppercase text-[var(--foreground)]">
                       {editingRunId ? 'EDIT RUNNING' : editingWorkoutId ? 'EDIT WORKOUT' : 'LOG YOUR WORKOUT'}
                     </h2>
                   </div>
@@ -678,7 +678,7 @@ export function WorkoutTrackerView() {
 
               {/* Step 1: Select Muscle Groups */}
               <div className="space-y-2">
-                <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#949494]">
+                <label className="block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
                   1. Muscle Groups Trained
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -691,8 +691,8 @@ export function WorkoutTrackerView() {
                         onClick={() => toggleMuscle(m)}
                         className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
                           active
-                            ? 'bg-[#93FC04] text-[#111111] border-[#93FC04]'
-                            : 'bg-[#181818] text-[#949494] border-[#282828] hover:border-[#93FC04]'
+                            ? 'bg-[#111111] text-[#FFFFFF] border-[#111111]'
+                            : 'bg-[var(--surface)] text-[var(--muted-foreground)] border-[var(--border-subtle)] hover:border-[var(--accent-brand)]'
                         }`}
                       >
                         {m}
@@ -705,7 +705,7 @@ export function WorkoutTrackerView() {
               {/* Step 2: Duration & Title/Notes */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#949494] mb-1">
+                  <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">
                     Session Title (optional)
                   </label>
                   <Input
@@ -715,7 +715,7 @@ export function WorkoutTrackerView() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#949494] mb-1">
+                  <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">
                     Duration (minutes)
                   </label>
                   <Input
@@ -729,7 +729,7 @@ export function WorkoutTrackerView() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#949494] mb-1">
+                  <label className="block text-xs font-medium text-[var(--muted-foreground)] mb-1">
                     Workout Notes (optional)
                   </label>
                   <Input
@@ -741,9 +741,9 @@ export function WorkoutTrackerView() {
               </div>
 
               {/* Step 3: Optional Exercise, Sets, Reps & Weights */}
-              <div className="space-y-3 pt-4 border-t border-[#282828]">
+              <div className="space-y-3 pt-4 border-t border-[var(--border-subtle)]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="text-xs font-semibold uppercase tracking-[0.12em] text-[#949494]">
+                  <div className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
                     2. Exercises, Sets, Reps &amp; Weight (Optional)
                   </div>
                   <div className="w-64">
@@ -763,9 +763,9 @@ export function WorkoutTrackerView() {
                       key={ex.id}
                       type="button"
                       onClick={() => addExerciseToLog(ex)}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#282828] bg-[#161616] px-3 py-1 text-xs text-[#F5F5F5] hover:border-[#93FC04] cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-3 py-1 text-xs text-[var(--foreground)] hover:border-[var(--accent-brand)] cursor-pointer"
                     >
-                      <Plus className="h-3 w-3 text-[#93FC04]" />
+                      <Plus className="h-3 w-3 text-[var(--accent-brand)]" />
                       {ex.name}
                     </button>
                   ))}
@@ -776,12 +776,12 @@ export function WorkoutTrackerView() {
                     {loggedExercises.map((ex, exIdx) => (
                       <div
                         key={ex.id}
-                        className="rounded-xl border border-[#282828] bg-[#141414] p-4 space-y-2.5"
+                        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4 space-y-2.5"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-sm font-semibold text-[#F5F5F5]">
+                          <span className="text-sm font-semibold text-[var(--foreground)]">
                             {ex.name}{' '}
-                            <span className="text-xs font-normal text-[#949494]">
+                            <span className="text-xs font-normal text-[var(--muted-foreground)]">
                               ({ex.muscleGroup})
                             </span>
                           </span>
@@ -792,7 +792,7 @@ export function WorkoutTrackerView() {
                                 prev.filter((_, i) => i !== exIdx)
                               )
                             }
-                            className="text-[#949494] hover:text-rose-600 cursor-pointer"
+                            className="text-[var(--muted-foreground)] hover:text-rose-600 cursor-pointer"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -804,7 +804,7 @@ export function WorkoutTrackerView() {
                               key={sIdx}
                               className="grid grid-cols-12 gap-2 items-center text-xs"
                             >
-                              <span className="col-span-2 text-[#949494] font-mono">
+                              <span className="col-span-2 text-[var(--muted-foreground)] font-mono">
                                 Set {s.setNumber}
                               </span>
                               <div className="col-span-4">
@@ -877,7 +877,7 @@ export function WorkoutTrackerView() {
                                     )
                                   )
                                 }
-                                className="col-span-2 text-right text-[#949494] hover:text-rose-600 cursor-pointer"
+                                className="col-span-2 text-right text-[var(--muted-foreground)] hover:text-rose-600 cursor-pointer"
                               >
                                 Remove
                               </button>
@@ -922,7 +922,7 @@ export function WorkoutTrackerView() {
                 )}
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#282828]">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[var(--border-subtle)]">
                 <Button
                   variant="ghost"
                   onClick={() => {
@@ -946,29 +946,29 @@ export function WorkoutTrackerView() {
       {section === 'running' && (
         <div className="space-y-10">
           {/* Running Overview Strip */}
-          <div className="rounded-2xl border border-[#282828] bg-[#181818] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="grid grid-cols-3 gap-8">
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#949494]">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
                   Weekly Distance
                 </div>
-                <div className="font-display text-3xl font-extrabold text-[#93FC04] mt-1">
+                <div className="font-display text-3xl font-extrabold text-[var(--accent-brand)] mt-1">
                   {weeklyRunKm} km
                 </div>
               </div>
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#949494]">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
                   Best Pace
                 </div>
-                <div className="font-display text-3xl font-extrabold text-[#F5F5F5] mt-1">
+                <div className="font-display text-3xl font-extrabold text-[var(--foreground)] mt-1">
                   {formatPace(bestPace)}
                 </div>
               </div>
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#949494]">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
                   Total Runs
                 </div>
-                <div className="font-display text-3xl font-extrabold text-[#F5F5F5] mt-1">
+                <div className="font-display text-3xl font-extrabold text-[var(--foreground)] mt-1">
                   {state.runningSessions.length}
                 </div>
               </div>
@@ -987,10 +987,10 @@ export function WorkoutTrackerView() {
           {runLoggingOpen && (
             <form
               onSubmit={handleSaveRun}
-              className="rounded-2xl border border-[#282828] bg-[#181818] p-6 space-y-4"
+              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-6 space-y-4"
             >
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-xl font-bold uppercase text-[#F5F5F5]">
+                <h2 className="font-display text-xl font-bold uppercase text-[var(--foreground)]">
                   {editingRunId
                     ? 'EDIT RUNNING SESSION'
                     : `LOG RUNNING SESSION (${selectedDate})`}
@@ -1002,7 +1002,7 @@ export function WorkoutTrackerView() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs text-[#949494] mb-1">
+                  <label className="block text-xs text-[var(--muted-foreground)] mb-1">
                     Environment
                   </label>
                   <Select
@@ -1016,7 +1016,7 @@ export function WorkoutTrackerView() {
                   </Select>
                 </div>
                 <div>
-                  <label className="block text-xs text-[#949494] mb-1">
+                  <label className="block text-xs text-[var(--muted-foreground)] mb-1">
                     {runType === 'treadmill'
                       ? 'Distance (km, optional — auto from speed × duration)'
                       : 'Distance (km)'}
@@ -1035,7 +1035,7 @@ export function WorkoutTrackerView() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-[#949494] mb-1">
+                  <label className="block text-xs text-[var(--muted-foreground)] mb-1">
                     Duration (minutes)
                   </label>
                   <Input
@@ -1051,7 +1051,7 @@ export function WorkoutTrackerView() {
               {runType === 'treadmill' && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                   <div>
-                    <label className="block text-xs text-[#949494] mb-1">
+                    <label className="block text-xs text-[var(--muted-foreground)] mb-1">
                       Treadmill Speed (km/h)
                     </label>
                     <Input
@@ -1064,7 +1064,7 @@ export function WorkoutTrackerView() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-[#949494] mb-1">
+                    <label className="block text-xs text-[var(--muted-foreground)] mb-1">
                       Incline (%)
                     </label>
                     <Input
@@ -1107,7 +1107,7 @@ export function WorkoutTrackerView() {
           {/* Clean Running Chart + History */}
           {runChartData.length > 0 && (
             <div className="space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#949494]">
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
                 RUNNING DISTANCE (KM)
               </div>
               <div className="h-52 w-full">
@@ -1128,7 +1128,7 @@ export function WorkoutTrackerView() {
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#181818',
+                        backgroundColor: 'var(--surface)',
                         border: '1px solid #2C2C2C',
                         borderRadius: 12,
                         fontSize: 12,
@@ -1137,9 +1137,9 @@ export function WorkoutTrackerView() {
                     <Area
                       type="monotone"
                       dataKey="distance"
-                      stroke="#93FC04"
+                      stroke="var(--accent-brand)"
                       strokeWidth={2}
-                      fill="#93FC04"
+                      fill="var(--accent-brand)"
                     />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -1148,13 +1148,13 @@ export function WorkoutTrackerView() {
           )}
 
           <div className="space-y-3">
-            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#949494]">
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
               RUNNING HISTORY
             </div>
             {state.runningSessions.length === 0 ? (
-              <p className="text-sm text-[#949494]">No runs logged yet.</p>
+              <p className="text-sm text-[var(--muted-foreground)]">No runs logged yet.</p>
             ) : (
-              <div className="divide-y divide-[#282828] border-t border-[#282828]">
+              <div className="divide-y divide-[#282828] border-t border-[var(--border-subtle)]">
                 {state.runningSessions
                   .slice()
                   .sort((a, b) => b.date.localeCompare(a.date))
@@ -1165,15 +1165,15 @@ export function WorkoutTrackerView() {
                     >
                       <div>
                         <div className="flex items-center gap-2.5">
-                          <Activity className="h-4 w-4 text-[#93FC04]" />
-                          <span className="font-display text-lg font-bold text-[#F5F5F5]">
+                          <Activity className="h-4 w-4 text-[var(--accent-brand)]" />
+                          <span className="font-display text-lg font-bold text-[var(--foreground)]">
                             {r.distanceKm} KM · {r.durationMinutes} MIN
                           </span>
                           <Badge variant="muted" className="capitalize">
                             {r.runningType}
                           </Badge>
                         </div>
-                        <div className="text-xs text-[#949494] mt-0.5">
+                        <div className="text-xs text-[var(--muted-foreground)] mt-0.5">
                           {r.date} · Pace {formatPace(r.paceMinPerKm)} ·{' '}
                           {r.speedKmh} km/h · ~{r.estimatedCaloriesBurned} kcal
                           {r.treadmillInclinePercent !== undefined &&
@@ -1193,7 +1193,7 @@ export function WorkoutTrackerView() {
                             setRunNotes(r.notes || '');
                             setRunLoggingOpen(true);
                           }}
-                          className="p-1.5 text-[#949494] hover:text-[#93FC04] cursor-pointer"
+                          className="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
                           title="Edit run"
                           aria-label="Edit run"
                         >
@@ -1202,7 +1202,7 @@ export function WorkoutTrackerView() {
                         <button
                           type="button"
                           onClick={() => void deleteRunningSession(r.id)}
-                          className="p-1.5 text-[#949494] hover:text-rose-600 cursor-pointer"
+                          className="p-1.5 text-[var(--muted-foreground)] hover:text-rose-600 cursor-pointer"
                           title="Delete run"
                           aria-label="Delete run"
                         >
@@ -1222,17 +1222,17 @@ export function WorkoutTrackerView() {
           {/* Steps Overview & Logger */}
           <form
             onSubmit={handleSaveSteps}
-            className="rounded-2xl border border-[#282828] bg-[#181818] p-6 sm:p-8 space-y-6"
+            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-6 sm:p-8 space-y-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93FC04]">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-brand)]">
                   DAILY STEPS · {selectedDate}
                 </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#F5F5F5] mt-1">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[var(--foreground)] mt-1">
                   Steps / Walking Tracker
                 </h2>
-                <p className="text-xs text-[#949494] mt-0.5">
+                <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
                   Tracked separately from gym and running sessions so activity calories are never double-counted.
                 </p>
               </div>
@@ -1252,7 +1252,7 @@ export function WorkoutTrackerView() {
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
               <div className="md:col-span-5">
-                <label className="block text-xs text-[#949494] mb-1">
+                <label className="block text-xs text-[var(--muted-foreground)] mb-1">
                   Step Count
                 </label>
                 <Input
@@ -1301,20 +1301,20 @@ export function WorkoutTrackerView() {
           {/* Recorded Steps for Selected Date */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#949494]">
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
                 RECORDED STEPS FOR {selectedDate}
               </div>
-              <span className="text-xs font-bold text-[#93FC04]">
+              <span className="text-xs font-bold text-[var(--accent-brand)]">
                 Total: {dailySummary.stepsCount.toLocaleString()} steps · ~{dailySummary.stepCaloriesBurned} kcal (est.)
               </span>
             </div>
 
             {dayStepEntries.length === 0 ? (
-              <p className="text-sm text-[#949494]">
+              <p className="text-sm text-[var(--muted-foreground)]">
                 No step entries logged for {selectedDate} yet.
               </p>
             ) : (
-              <div className="divide-y divide-[#282828] border-t border-[#282828]">
+              <div className="divide-y divide-[#282828] border-t border-[var(--border-subtle)]">
                 {dayStepEntries.map((entry) => {
                   const isEditing = editingStepId === entry.id;
                   return (
@@ -1371,15 +1371,15 @@ export function WorkoutTrackerView() {
                         <>
                           <div>
                             <div className="flex items-center gap-2.5">
-                              <Footprints className="h-4 w-4 text-[#93FC04]" />
-                              <span className="font-display text-lg font-bold text-[#F5F5F5]">
+                              <Footprints className="h-4 w-4 text-[var(--accent-brand)]" />
+                              <span className="font-display text-lg font-bold text-[var(--foreground)]">
                                 {entry.steps.toLocaleString()} STEPS
                               </span>
                               <Badge variant="muted">
                                 ~{entry.estimatedCaloriesBurned} kcal (est.)
                               </Badge>
                             </div>
-                            <div className="text-xs text-[#949494] mt-0.5">
+                            <div className="text-xs text-[var(--muted-foreground)] mt-0.5">
                               {entry.date}
                               {entry.weightKgUsed
                                 ? ` · Estimated at ${entry.weightKgUsed} kg`
@@ -1395,7 +1395,7 @@ export function WorkoutTrackerView() {
                                 setEditingStepCount(entry.steps);
                                 setEditingStepNote(entry.note || '');
                               }}
-                              className="p-1.5 text-[#949494] hover:text-[#93FC04] cursor-pointer"
+                              className="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
                               aria-label="Edit step entry"
                             >
                               <Pencil className="h-4 w-4" />
@@ -1405,7 +1405,7 @@ export function WorkoutTrackerView() {
                               onClick={() =>
                                 void deleteStepEntry(selectedDate, entry.id)
                               }
-                              className="p-1.5 text-[#949494] hover:text-rose-600 cursor-pointer"
+                              className="p-1.5 text-[var(--muted-foreground)] hover:text-rose-600 cursor-pointer"
                               aria-label="Delete step entry"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -1422,13 +1422,13 @@ export function WorkoutTrackerView() {
 
           {/* Step History across Logged Days */}
           <div className="space-y-3">
-            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#949494]">
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
               STEP HISTORY
             </div>
             {stepHistoryLogs.length === 0 ? (
-              <p className="text-sm text-[#949494]">No step history yet.</p>
+              <p className="text-sm text-[var(--muted-foreground)]">No step history yet.</p>
             ) : (
-              <div className="divide-y divide-[#282828] border-t border-[#282828]">
+              <div className="divide-y divide-[#282828] border-t border-[var(--border-subtle)]">
                 {stepHistoryLogs.map((log) => {
                   const total =
                     log.stepEntries?.reduce((s, e) => s + e.steps, 0) ??
@@ -1440,14 +1440,14 @@ export function WorkoutTrackerView() {
                       key={log.date}
                       className="py-3 flex items-center justify-between gap-4 text-sm"
                     >
-                      <span className="text-[#F5F5F5] font-medium">
+                      <span className="text-[var(--foreground)] font-medium">
                         {log.date}
                       </span>
                       <div className="flex items-center gap-4">
-                        <span className="font-bold text-[#F5F5F5]">
+                        <span className="font-bold text-[var(--foreground)]">
                           {total.toLocaleString()} steps
                         </span>
-                        <span className="text-xs text-[#93FC04]">
+                        <span className="text-xs text-[var(--accent-brand)]">
                           ~{estCals} kcal (est.)
                         </span>
                       </div>

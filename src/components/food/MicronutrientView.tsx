@@ -69,7 +69,7 @@ export function MicronutrientView() {
 
   return (
     <div className="space-y-10">
-      <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-[#282828] pb-8">
+      <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-[var(--border-subtle)] pb-8">
         <div>
           <Link href="/food" className="inline-block mb-3">
             <Button variant="ghost" size="sm">
@@ -77,11 +77,11 @@ export function MicronutrientView() {
               Back to Food
             </Button>
           </Link>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#949494]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
             Vitamins &amp; Minerals · {selectedDate}
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase leading-[0.95] text-[#F5F5F5] mt-2">
-            MICRO <span className="text-[#93FC04]">DETAIL.</span>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase leading-[0.95] text-[var(--foreground)] mt-2">
+            MICRO <span className="text-[var(--accent-brand)]">DETAIL.</span>
           </h1>
         </div>
         <Badge variant="green">
@@ -90,9 +90,9 @@ export function MicronutrientView() {
         </Badge>
       </section>
 
-      <div className="border-l-2 border-[#93FC04] pl-4 py-1 flex items-start gap-2.5">
-        <Info className="h-4 w-4 text-[#93FC04] shrink-0 mt-0.5" />
-        <div className="text-xs text-[#949494] space-y-1 leading-relaxed">
+      <div className="border-l-2 border-[#111111] pl-4 py-1 flex items-start gap-2.5">
+        <Info className="h-4 w-4 text-[var(--accent-brand)] shrink-0 mt-0.5" />
+        <div className="text-xs text-[var(--muted-foreground)] space-y-1 leading-relaxed">
           <p>
             Micronutrients are calculated from verified USDA FoodData Central,
             ICMR-NIN Indian Food Composition, and standardized Indian recipe values.
@@ -108,8 +108,8 @@ export function MicronutrientView() {
         </div>
       </div>
 
-      <div className="border border-[#282828] rounded-2xl p-6 bg-[#181818]">
-        <h2 className="font-display text-xl font-bold uppercase text-[#F5F5F5] mb-4">
+      <div className="border border-[var(--border-subtle)] rounded-2xl p-6 bg-[var(--surface)]">
+        <h2 className="font-display text-xl font-bold uppercase text-[var(--foreground)] mb-4">
           % Daily Recommended Intake (Capped at 160%)
         </h2>
         <div className="h-60 w-full">
@@ -133,14 +133,14 @@ export function MicronutrientView() {
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#181818',
+                  backgroundColor: 'var(--surface)',
                   border: '1px solid #2C2C2C',
                   borderRadius: 12,
                   fontSize: 12,
-                  color: '#F5F5F5',
+                  color: 'var(--foreground)',
                 }}
               />
-              <Bar dataKey="pct" fill="#93FC04" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="pct" fill="var(--accent-brand)" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -150,14 +150,14 @@ export function MicronutrientView() {
         {rows.map((r) => (
           <div
             key={r.key}
-            className="border border-[#282828] rounded-2xl p-5 bg-[#181818] space-y-3"
+            className="border border-[var(--border-subtle)] rounded-2xl p-5 bg-[var(--surface)] space-y-3"
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#949494]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
                   {r.category}
                 </div>
-                <div className="text-base font-bold text-[#F5F5F5] mt-0.5">
+                <div className="text-base font-bold text-[var(--foreground)] mt-0.5">
                   {r.label}
                 </div>
               </div>
@@ -181,25 +181,25 @@ export function MicronutrientView() {
             </div>
 
             <div className="flex items-baseline justify-between">
-              <div className="font-display text-2xl font-bold text-[#F5F5F5]">
+              <div className="font-display text-2xl font-bold text-[var(--foreground)]">
                 {r.hasData ? `${r.intake} ${r.unit}` : 'Data unavailable'}
               </div>
-              <div className="text-xs text-[#949494]">
+              <div className="text-xs text-[var(--muted-foreground)]">
                 RDA: {r.rda} {r.unit}
                 {r.upperLimit ? ` · UL: ${r.upperLimit}` : ''}
               </div>
             </div>
 
-            <div className="h-1.5 rounded-full bg-[#242424] overflow-hidden">
+            <div className="h-1.5 rounded-full bg-[var(--surface-hover)] overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all ${
-                  r.exceedsUpper ? 'bg-rose-500' : 'bg-[#93FC04]'
+                  r.exceedsUpper ? 'bg-rose-500' : 'bg-[var(--accent-brand)]'
                 }`}
                 style={{ width: `${Math.min(100, r.pct)}%` }}
               />
             </div>
 
-            <p className="text-[11px] text-[#949494] leading-relaxed">{r.note}</p>
+            <p className="text-[11px] text-[var(--muted-foreground)] leading-relaxed">{r.note}</p>
           </div>
         ))}
       </div>

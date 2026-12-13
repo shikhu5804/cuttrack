@@ -170,17 +170,17 @@ export function HeroPersonalizerSection() {
   return (
     <section
       id="hero-personalizer"
-      className="space-y-6 border-b border-[#282828] pb-10 scroll-mt-24"
+      className="space-y-6 border-b border-[var(--border-subtle)] pb-10 scroll-mt-24"
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#93FC04]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--accent-brand)]">
             Homepage Banner
           </p>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#F5F5F5] mt-1">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[var(--foreground)] mt-1">
             Hero Photo &amp; Headline
           </h2>
-          <p className="text-xs text-[#949494] mt-1">
+          <p className="text-xs text-[var(--muted-foreground)] mt-1">
             Upload your photo (JPG, PNG, WEBP) for instant black-and-white treatment,
             adjust framing, and choose your headline.
           </p>
@@ -204,7 +204,7 @@ export function HeroPersonalizerSection() {
             {processingFile ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              <Upload className="h-3.5 w-3.5 text-[#93FC04]" />
+              <Upload className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
             )}
             {previewUrl ? 'Replace photo' : 'Upload your photo'}
           </Button>
@@ -234,7 +234,7 @@ export function HeroPersonalizerSection() {
       </div>
 
       {/* Live Campaign Preview */}
-      <div className="border border-[#282828] bg-[#0B0B0B] overflow-hidden">
+      <div className="border border-[var(--border-subtle)] bg-[#0B0B0B] overflow-hidden">
         <EditorialHeroBanner
           heroConfig={livePreviewConfig}
           eyebrowLeft={profile.fullName.split(' ')[0].toUpperCase()}
@@ -258,8 +258,8 @@ export function HeroPersonalizerSection() {
         {/* Left: Crop & Position Controls */}
         <div className="lg:col-span-5 space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#949494] flex items-center gap-1.5">
-              <Camera className="h-3.5 w-3.5 text-[#93FC04]" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--muted-foreground)] flex items-center gap-1.5">
+              <Camera className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
               Adjust framing
             </span>
             <div className="flex items-center gap-1.5">
@@ -274,8 +274,8 @@ export function HeroPersonalizerSection() {
                   onClick={() => setObjectPositionX(preset.x)}
                   className={`px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider border transition cursor-pointer ${
                     Math.abs(objectPositionX - preset.x) <= 5
-                      ? 'border-[#93FC04] bg-[#93FC04] text-[#111111]'
-                      : 'border-[#282828] bg-[#161616] text-[#949494] hover:text-[#F5F5F5]'
+                      ? 'border-[#111111] bg-[#111111] text-[#FFFFFF]'
+                      : 'border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                   }`}
                 >
                   {preset.label}
@@ -284,11 +284,11 @@ export function HeroPersonalizerSection() {
             </div>
           </div>
 
-          <div className="space-y-3 border border-[#282828] bg-[#141414] p-4">
+          <div className="space-y-3 border border-[var(--border-subtle)] bg-[var(--surface)] p-4">
             <div>
-              <div className="flex justify-between text-xs text-[#949494] mb-1">
+              <div className="flex justify-between text-xs text-[var(--muted-foreground)] mb-1">
                 <span>Horizontal Position</span>
-                <span className="font-bold text-[#F5F5F5]">
+                <span className="font-bold text-[var(--foreground)]">
                   {objectPositionX}%
                 </span>
               </div>
@@ -298,14 +298,14 @@ export function HeroPersonalizerSection() {
                 max={100}
                 value={objectPositionX}
                 onChange={(e) => setObjectPositionX(Number(e.target.value))}
-                className="w-full accent-[#93FC04] cursor-pointer"
+                className="w-full accent-[var(--accent-brand)] cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-xs text-[#949494] mb-1">
+              <div className="flex justify-between text-xs text-[var(--muted-foreground)] mb-1">
                 <span>Vertical Position (Keep Face Clear)</span>
-                <span className="font-bold text-[#F5F5F5]">
+                <span className="font-bold text-[var(--foreground)]">
                   {objectPositionY}%
                 </span>
               </div>
@@ -315,14 +315,14 @@ export function HeroPersonalizerSection() {
                 max={100}
                 value={objectPositionY}
                 onChange={(e) => setObjectPositionY(Number(e.target.value))}
-                className="w-full accent-[#93FC04] cursor-pointer"
+                className="w-full accent-[var(--accent-brand)] cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-xs text-[#949494] mb-1">
+              <div className="flex justify-between text-xs text-[var(--muted-foreground)] mb-1">
                 <span>Crop Zoom</span>
-                <span className="font-bold text-[#F5F5F5]">
+                <span className="font-bold text-[var(--foreground)]">
                   {zoom.toFixed(2)}x
                 </span>
               </div>
@@ -333,7 +333,7 @@ export function HeroPersonalizerSection() {
                 step={0.05}
                 value={zoom}
                 onChange={(e) => setZoom(Number(e.target.value))}
-                className="w-full accent-[#93FC04] cursor-pointer"
+                className="w-full accent-[var(--accent-brand)] cursor-pointer"
               />
             </div>
           </div>
@@ -342,18 +342,18 @@ export function HeroPersonalizerSection() {
         {/* Right: Motivational Headlines */}
         <div className="lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#949494] flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-[#93FC04]" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--muted-foreground)] flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
               Motivational Headline
             </span>
-            <div className="flex items-center gap-1 border border-[#282828] bg-[#141414] p-0.5">
+            <div className="flex items-center gap-1 border border-[var(--border-subtle)] bg-[var(--surface)] p-0.5">
               <button
                 type="button"
                 onClick={() => setHeadlineMode('preset')}
                 className={`px-3 py-1 text-[10px] font-bold uppercase tracking-wider cursor-pointer ${
                   headlineMode === 'preset'
-                    ? 'bg-[#93FC04] text-[#111111]'
-                    : 'text-[#949494]'
+                    ? 'bg-[#111111] text-[#FFFFFF]'
+                    : 'text-[var(--muted-foreground)]'
                 }`}
               >
                 Presets
@@ -363,8 +363,8 @@ export function HeroPersonalizerSection() {
                 onClick={() => setHeadlineMode('custom')}
                 className={`px-3 py-1 text-[10px] font-bold uppercase tracking-wider cursor-pointer ${
                   headlineMode === 'custom'
-                    ? 'bg-[#93FC04] text-[#111111]'
-                    : 'text-[#949494]'
+                    ? 'bg-[#111111] text-[#FFFFFF]'
+                    : 'text-[var(--muted-foreground)]'
                 }`}
               >
                 Custom
@@ -382,11 +382,11 @@ export function HeroPersonalizerSection() {
                   onClick={() => handleSelectPreset(p.id, p.headline)}
                   className={`text-left p-3 border transition cursor-pointer ${
                     selected
-                      ? 'border-[#93FC04] bg-[#93FC04]/12 text-[#F5F5F5]'
-                      : 'border-[#282828] bg-[#141414] text-[#949494] hover:border-[#93FC04]/60 hover:text-[#F5F5F5]'
+                      ? 'border-[#111111] bg-[var(--accent-tint)] text-[var(--foreground)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--muted-foreground)] hover:border-[var(--accent-border)] hover:text-[var(--foreground)]'
                   }`}
                 >
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#93FC04]">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-brand)]">
                     {p.label}
                   </div>
                   <div className="font-display text-sm font-bold uppercase leading-tight mt-1 whitespace-pre-line">
@@ -398,7 +398,7 @@ export function HeroPersonalizerSection() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#949494]">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
               Headline Text (Use line breaks for multi-line layout; last line renders in white)
             </label>
             <textarea
@@ -409,21 +409,21 @@ export function HeroPersonalizerSection() {
                 setHeadlineText(e.target.value.toUpperCase());
               }}
               placeholder="THERE ARE&#10;NO SHORTCUTS.&#10;ONLY WORK."
-              className="w-full rounded-sm bg-[#161616] border border-[#2C2C2C] px-3.5 py-2.5 text-sm font-display uppercase tracking-wide text-[#F5F5F5] focus:outline-none focus:border-[#93FC04] transition"
+              className="w-full rounded-sm bg-[var(--surface-muted)] border border-[var(--border-strong)] px-3.5 py-2.5 text-sm font-display uppercase tracking-wide text-[var(--foreground)] focus:outline-none focus:border-[var(--accent-brand)] transition"
             />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             {savedBanner ? (
-              <span className="text-xs text-[#93FC04] font-bold flex items-center gap-1.5">
+              <span className="text-xs text-[var(--accent-brand)] font-bold flex items-center gap-1.5">
                 <Check className="h-4 w-4" /> Hero personalization saved
               </span>
             ) : pendingBlob ? (
-              <span className="text-xs text-[#93FC04]">
+              <span className="text-xs text-[var(--accent-brand)]">
                 New B&amp;W portrait ready — click Save Hero Banner to apply.
               </span>
             ) : (
-              <span className="text-xs text-[#949494]">
+              <span className="text-xs text-[var(--muted-foreground)]">
                 Changes sync directly to your profile.
               </span>
             )}
